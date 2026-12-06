@@ -99,9 +99,9 @@ export function MenuPage() {
     <main id="main">
       <h1>Menu</h1>
       {source.kind === 'fallback' && (
-        <p role="status">Live menu unavailable. Showing the built-in demo menu; prices may differ.</p>
+        <p>Live menu unavailable. Showing the built-in demo menu; prices may differ.</p>
       )}
-      {source.kind === 'loading' && <p role="status">Loading menu…</p>}
+      {source.kind === 'loading' && <p>Loading menu…</p>}
 
       <div className="menu-tools">
         <TextField id="menu-search" label="Search dishes" type="search" value={q} onChange={v => update('q', v)} />
