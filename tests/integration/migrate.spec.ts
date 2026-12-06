@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { Pool } from 'pg';
+import pg from 'pg';
+
+const { Pool } = pg;
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -10,7 +12,7 @@ const dir = path.resolve('db/migrations');
 
 test.describe('D02 migrations (isolated test DB only)', () => {
   test.skip(!url, 'DATABASE_URL not set');
-  let pool: Pool;
+  let pool: InstanceType<typeof Pool>;
 
   test.beforeAll(async () => {
     // Destructive reset is allowed only on a database whose name contains "test".
