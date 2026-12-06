@@ -1,8 +1,34 @@
-import { useState, type ComponentType } from 'react';
-import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
+import { useEffect, useState, type ComponentType } from 'react';
+import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { CartProvider, useCart } from './cart';
 import { MENU, RESTAURANT } from './data/menu';
 import { ROUTES, type RouteDef } from './routes';
+
+function SkipLink() {
+  return <a href="#main" className="skip-link">Skip to content</a>;
+}
+
+function Footer() {
+  return (
+    <footer>
+      <p>
+        {RESTAURANT.name} (demo) · Open {RESTAURANT.hours}
+      </p>
+      <nav aria-label="Footer">
+        <Link to="/faq">FAQ and policies</Link> <Link to="/about">About</Link> <Link to="/contact">Contact</Link>
+      </nav>
+      <p>Demo site. Payments are simulated. Contact details appear here once the owner provides them.</p>
+    </footer>
+  );
+}
+
+// Sets the document title per route so each screen has a distinct title.
+function RouteTitle({ title }: { title: string }) {
+  useEffect(() => {
+    document.title = `${title} · ${RESTAURANT.name} (demo)`;
+  }, [title]);
+  return null;
+}
 
 function Header() {
   const { count } = useCart();
@@ -21,7 +47,7 @@ function Header() {
 
 function Home() {
   return (
-    <main>
+    <main id="main">
       <h1>{RESTAURANT.name}</h1>
       <p>Hours: {RESTAURANT.hours}</p>
       <p>Demo site. Payments are simulated. No real orders are taken.</p>
@@ -33,13 +59,14 @@ function Home() {
 function Menu() {
   const { add, subtotal, tax, total, count, clear } = useCart();
   const [notice, setNotice] = useState('');
+  useLocation();
   const placeOrder = () => {
     if (count === 0) return;
     setNotice(`Demo order placed (simulated). Total INR ${total}. No payment taken.`);
     clear();
   };
   return (
-    <main>
+    <main id="main">
       <h1>Menu</h1>
       <ul>
         {MENU.map(item => (
@@ -66,12 +93,25 @@ function Menu() {
 }
 
 // Screens built so far. Every other route renders a labeled placeholder until its phase is built.
-const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P03: Menu };
+const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P03: Menu, P19: Offline };
+
+function Offline() {
+  return (
+    <main id="main">
+      <h1>Something went wrong or you are offline</h1>
+      <p>Your cart is kept on this device. Try again, or browse the menu.</p>
+      <button type="button" onClick={() => window.location.reload()}>
+        Try again
+      </button>{' '}
+      <Link to="/menu">Browse menu</Link> <Link to="/">Home</Link>
+    </main>
+  );
+}
 
 function Placeholder({ def }: { def: RouteDef }) {
   useParams();
   return (
-    <main>
+    <main id="main">
       <h1>{def.title}</h1>
       <p>
         Screen {def.id}: not built yet (planned phase {def.phase}). Access: {def.access}
@@ -84,7 +124,7 @@ function Placeholder({ def }: { def: RouteDef }) {
 
 function NotFound() {
   return (
-    <main>
+    <main id="main">
       <h1>Page not found</h1>
       <Link to="/">Back to home</Link>
     </main>
@@ -95,14 +135,27 @@ export default function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+        <SkipLink />
         <Header />
         <Routes>
           {ROUTES.map(def => {
             const Built = IMPLEMENTED[def.id];
-            return <Route key={def.id} path={def.path} element={Built ? <Built /> : <Placeholder def={def} />} />;
+            return (
+              <Route
+                key={def.id}
+                path={def.path}
+                element={
+                  <>
+                    <RouteTitle title={def.title} />
+                    {Built ? <Built /> : <Placeholder def={def} />}
+                  </>
+                }
+              />
+            );
           })}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <Footer />
       </BrowserRouter>
     </CartProvider>
   );
