@@ -7,6 +7,8 @@ import { TextField } from './design/TextField';
 import { Toast } from './design/Toast';
 import { MENU, RESTAURANT } from './data/menu';
 import { ROUTES, type RouteDef } from './routes';
+import { HomePage, About, Faq } from './pages/Static';
+import { Contact } from './pages/Contact';
 
 function SkipLink() {
   return <a href="#main" className="skip-link">Skip to content</a>;
@@ -46,17 +48,6 @@ function Header() {
       </nav>
       <span aria-live="polite">Cart: {count} items</span>
     </header>
-  );
-}
-
-function Home() {
-  return (
-    <main id="main">
-      <h1>{RESTAURANT.name}</h1>
-      <p>Hours: {RESTAURANT.hours}</p>
-      <p>Demo site. Payments are simulated. No real orders are taken.</p>
-      <Link to="/menu">Browse menu</Link>
-    </main>
   );
 }
 
@@ -122,7 +113,8 @@ function Menu() {
 }
 
 // Screens built so far. Every other route renders a labeled placeholder until its phase is built.
-const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P03: Menu, P19: Offline };
+const Home = () => <HomePage hours={RESTAURANT.hours} />;
+const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P03: Menu, P14: About, P15: Contact, P18: Faq, P19: Offline };
 
 function Offline() {
   return (

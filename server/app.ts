@@ -4,6 +4,7 @@ import type { Pool } from 'pg';
 import { hashToken, newToken } from './auth/tokens';
 import { hashPassword, verifyPassword } from './auth/password';
 import { getPublicBusiness } from './business';
+import { storeContact } from './contact';
 
 const SESSION_HOURS = 8;
 const GUEST_HOURS = 24;
@@ -129,6 +130,12 @@ export function createApp(pool: Pool, opts: { now?: () => Date } = {}) {
     const business = await getPublicBusiness(pool, now());
     if (!business) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Business not configured' } });
     res.json(business);
+  });
+
+  app.post('/api/v1/contact', async (req, res) => {
+    const result = await storeContact(pool, req.body);
+    if (!result.ok) return res.status(400).json({ error: { code: 'VALIDATION', message: 'Check the highlighted fields', fields: result.fields } });
+    res.status(201).json({ id: result.id });
   });
 
   // Guest bearer token (issued server-side for an order or booking reference; not public).
