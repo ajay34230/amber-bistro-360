@@ -1,6 +1,7 @@
 # Next task
 
-- Phase: B02 Roles and architecture.
-- Input: `blueprint/REQUIREMENTS.csv` (filter `section` A, B, G, J), master sections A, B, G, J.
-- Output: `blueprint/B02_architecture.md`, `blueprint/ROLE_MATRIX.csv`, `blueprint/DECISIONS.md`.
-- Gate: every sensitive action has an enforcement location and a negative test.
+- Phase: D01 Domain types and errors.
+- Output: src/domain/money.ts (integer paise helpers), src/domain/errors.ts, unit tests (Vitest or Playwright-free node test via tsx).
+- Gate: unit tests for invalid amount and rounding pass in CI.
+- Then: D02 DB, D03 auth, D04 public shell (already partly done in App.tsx).
+- Resume command: CONTINUE.
