@@ -14,7 +14,8 @@
 | D01 domain (paise, time, errors, states) | done | 726515c failed → fixed 273ba5e success |
 | D02 DB + migrations | done | 659f1a4 failed → fixed df78272 success (69 passed) |
 | D03 auth/sessions | done | 11b0ef4 → 94b5f1d, CI success (serial run) |
-| D04–D76 | not started | — |
+| D04 public shell | done | 25d7f5c failed (duplicate text) → 55cb970 success |
+| D05–D76 | not started | — |
 
 Known gaps:
 - Blueprint B05–B10 are compact summaries, not per-screen specs. Accepted under the controller rule (one compact document).

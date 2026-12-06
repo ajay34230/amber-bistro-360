@@ -9,6 +9,9 @@
 | 659f1a4 | (run) | failure | D02: named import of CJS pg |
 | df78272 | (run) | success | D02: 69 passed, 0 skipped (DB integration against Postgres 16) |
 | 184bd72 | (run) | failure | D03: parallel workers reset shared test DB; users table missing |
-| 94b5f1d | (run) | success | D03 with workers: 1 (serial) |
+| 94b5f1d | (run) | success | D03 with workers: 1 (serial); 81 passed |
+| c00a2ae | (docs) | — | checkpoint only |
+| 25d7f5c | (run) | failure | D04: footer duplicate text, strict locator; 85 passed otherwise |
+| 55cb970 | (run) | success | D04 fixed |
 
 Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
