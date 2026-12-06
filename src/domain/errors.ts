@@ -11,14 +11,16 @@ export type ErrorCode =
   | 'VALIDATION_FAILED';
 
 export class DomainError extends Error {
-  constructor(
-    readonly code: ErrorCode,
-    message: string,
-    readonly field?: string,
-    readonly retryable = false,
-  ) {
+  readonly code: ErrorCode;
+  readonly field?: string;
+  readonly retryable: boolean;
+
+  constructor(code: ErrorCode, message: string, field?: string, retryable = false) {
     super(message);
     this.name = 'DomainError';
+    this.code = code;
+    this.field = field;
+    this.retryable = retryable;
   }
 }
 
