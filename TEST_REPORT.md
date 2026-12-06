@@ -1,12 +1,14 @@
-# Test report (CI evidence)
+# Test report (CI evidence, GitHub Actions)
 
 | Commit | CI run | Result | Notes |
 |---|---|---|---|
 | e0edcda | 47697323325 | success | D00 typecheck + 6 Playwright |
 | 15b883c | 47698042595 | success | B03 route tests (all P/A routes render h1) |
-| 726515c | 47698191558 | failure | D01: DomainError parameter properties rejected by Node strip-only mode |
-| 273ba5e | (queued/success) | success | D01 fix; unit tests pass |
-| 659f1a4 | (run) | failure | D02: pg named import from CJS |
-| df78272 | (run) | success | D02: 69 passed, 0 skipped (4 DB integration tests against Postgres 16) |
+| 726515c | 47698191558 | failure | D01: DomainError parameter properties rejected (Node strip-only) |
+| 273ba5e | (run) | success | D01 fix; unit tests pass |
+| 659f1a4 | (run) | failure | D02: named import of CJS pg |
+| df78272 | (run) | success | D02: 69 passed, 0 skipped (DB integration against Postgres 16) |
+| 184bd72 | (run) | failure | D03: parallel workers reset shared test DB; users table missing |
+| 94b5f1d | (run) | success | D03 with workers: 1 (serial) |
 
-Not run: Firefox, WebKit, real mobile devices, payment sandbox.
+Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.

@@ -10,10 +10,10 @@
 | B05–B09 blueprint | done (compact) | blueprint/BLUEPRINT.md |
 | B10 backend/tests plan | done (compact) | blueprint/BLUEPRINT.md, master section M |
 | B11 coverage audit | PENDING: needs status column in REQUIREMENTS.csv | — |
-| D00 repo/app | done, re-verified | e0edcda CI success; 273ba5e CI success |
-| D01 domain (paise, time, errors, states) | done | 726515c + fix 273ba5e, CI success |
-| D02 DB + migrations | done | 659f1a4 + df78272, CI success, 69 passed, DB tests not skipped |
-| D03 auth/sessions | NOT STARTED | — |
+| D00 repo/app | done, re-verified | e0edcda CI success |
+| D01 domain (paise, time, errors, states) | done | 726515c failed → fixed 273ba5e success |
+| D02 DB + migrations | done | 659f1a4 failed → fixed df78272 success (69 passed) |
+| D03 auth/sessions | done | 11b0ef4 → 94b5f1d, CI success (serial run) |
 | D04–D76 | not started | — |
 
 Known gaps:
