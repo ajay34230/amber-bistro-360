@@ -1,0 +1,12 @@
+{
+  "color": {
+    "bg": "#111318", "surface": "#1C2028", "paper": "#F8F3EA",
+    "gold": "#E8AE58", "cyan": "#58DCE7", "fg": "#F6F2EA", "muted": "#A9B1BD",
+    "ok": "#3FB27F", "error": "#E5484D", "pending": "#E8AE58"
+  },
+  "space": { "unit": 4, "scale": [4, 8, 12, 16, 24, 32] },
+  "radius": { "sm": 10, "md": 16, "lg": 24 },
+  "touchMin": 44,
+  "motion": { "press": [120, 180], "panel": [180, 250], "modal": [250, 350], "camera": [350, 700] },
+  "reducedMotion": "disable float, bob, camera tween, spin"
+}
