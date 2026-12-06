@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useCart } from '../cart';
 import { MENU, RESTAURANT } from '../data/menu';
 import { Button } from '../design/Button';
 import { ConfirmDialog } from '../design/ConfirmDialog';
 import { TextField } from '../design/TextField';
 import { Toast } from '../design/Toast';
+import { formatINR, paise } from '../domain/money';
 
 // P03 standard 2D menu. Uses the published API menu; falls back to the built-in demo copy when the API is unreachable.
 export interface MenuView {
@@ -17,6 +19,7 @@ export interface MenuView {
   soldOut: boolean;
   category: string;
   hasPhoto: boolean;
+  configurable: boolean;
 }
 
 type Source = { kind: 'loading' } | { kind: 'live' } | { kind: 'fallback' };
@@ -24,17 +27,22 @@ const PAGE_SIZE = 12;
 const SORTS = ['name', 'price-asc', 'price-desc'] as const;
 type Sort = (typeof SORTS)[number];
 
-export function toViews(api: { categories: { name: string; items: { slug: string; name: string; description: string; pricePaise: number; veg: boolean; soldOut: boolean; imageRef: string | null }[] }[] }): MenuView[] {
+interface ApiMenuItem {
+  slug: string; name: string; description: string; pricePaise: number; veg: boolean; soldOut: boolean; imageRef: string | null;
+  variants: unknown[]; modifierGroups: unknown[];
+}
+export function toViews(api: { categories: { name: string; items: ApiMenuItem[] }[] }): MenuView[] {
   return api.categories.flatMap(c => c.items.map(i => ({
     slug: i.slug, name: i.name, description: i.description, pricePaise: i.pricePaise, veg: i.veg,
     soldOut: i.soldOut, category: c.name, hasPhoto: i.imageRef !== null,
+    configurable: i.variants.length > 0 || i.modifierGroups.length > 0,
   })));
 }
 
 export function fallbackViews(): MenuView[] {
   return MENU.map(m => ({
     slug: m.id, name: m.name, description: m.description, pricePaise: m.price * 100, veg: m.veg,
-    soldOut: false, category: m.category, hasPhoto: false,
+    soldOut: false, category: m.category, hasPhoto: false, configurable: false,
   }));
 }
 
@@ -50,7 +58,7 @@ export function applyFilters(items: MenuView[], q: string, cat: string, sort: So
 }
 
 export function MenuPage() {
-  const { add, subtotal, tax, total, count, clear } = useCart();
+  const { addLine, subtotal, tax, total, count, clear } = useCart();
   const [params, setParams] = useSearchParams();
   const [items, setItems] = useState<MenuView[]>([]);
   const [source, setSource] = useState<Source>({ kind: 'loading' });
@@ -90,7 +98,7 @@ export function MenuPage() {
 
   const placeOrder = () => {
     if (count === 0 || note.length > 140) return;
-    setNotice(`Demo order placed (simulated). Total INR ${total}. No payment taken.`);
+    setNotice(`Demo order placed (simulated). Total ${formatINR(paise(total))}. No payment taken.`);
     clear();
     setNote('');
   };
@@ -133,12 +141,14 @@ export function MenuPage() {
         {visible.map(item => (
           <li key={item.slug}>
             {item.hasPhoto ? null : <div className="photo-fallback" aria-hidden="true">No photo yet</div>}
-            <strong>{item.name}</strong> ({item.veg ? 'veg' : 'non-veg'}), INR {(item.pricePaise / 100).toFixed(2)}.{' '}
+            <strong>{item.name}</strong> ({item.veg ? 'veg' : 'non-veg'}), {formatINR(paise(item.pricePaise))}.{' '}
             {item.description}{' '}
             {item.soldOut ? (
               <span>Sold out</span>
+            ) : item.configurable ? (
+              <Link to={`/menu/${item.slug}`} aria-label={`Choose options for ${item.name}`}>Choose options</Link>
             ) : (
-              <Button onClick={() => add(item.slug)} aria-label={`Add ${item.name}`}>Add</Button>
+              <Button onClick={() => addLine({ slug: item.slug, name: item.name, unitPaise: item.pricePaise, qty: 1, detail: '' })} aria-label={`Add ${item.name}`}>Add</Button>
             )}
           </li>
         ))}
@@ -149,9 +159,9 @@ export function MenuPage() {
 
       <section aria-labelledby="summary">
         <h2 id="summary">Order summary</h2>
-        <p>Subtotal: INR {subtotal}</p>
-        <p>Tax ({RESTAURANT.taxPercent}%, demo): INR {tax}</p>
-        <p>Total: INR {total}</p>
+        <p>Subtotal: {formatINR(paise(subtotal))}</p>
+        <p>Tax ({RESTAURANT.taxPercent}%, demo): {formatINR(paise(tax))}</p>
+        <p>Total: {formatINR(paise(total))}</p>
         <TextField
           id="kitchen-note"
           label="Note for kitchen (optional)"
