@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amber Bistro 360 — Demo</title>
+<style>
+  :root{--bg:#120d0a;--ink:#f6ead7;--amber:#e0a04a;--panel:rgba(20,14,10,.85);--line:#3a2a1c}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;overflow:hidden}
+  #scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  #ui{position:fixed;left:16px;right:16px;top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;pointer-events:none}
+  .card{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:320px}
+  h1{font-size:18px;margin:0 0 6px;color:var(--amber)}
+  p{margin:0;font-size:14px;line-height:1.4}
+  button{font:inherit;color:var(--bg);background:var(--amber);border:0;border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px;min-width:44px;margin-top:8px}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #fallback{display:none;position:fixed;inset:0;overflow:auto;padding:24px;box-sizing:border-box}
+  #fallback li{margin:0 0 12px;list-style:none;padding:12px;border:1px solid var(--line);border-radius:10px}
+  #fallback ul{padding:0}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D restaurant interior. Drag or use arrow keys to look around. Click a floating dish to order it."></canvas>
+
+<div id="ui">
+  <section class="card" aria-labelledby="t">
+    <h1 id="t">Amber Bistro</h1>
+    <p>Drag or use arrow keys to look around. Click a floating dish to add it to your order. Demo prices are placeholders.</p>
+  </section>
+  <section class="card" aria-label="Order">
+    <p>Order: <span id="cart" aria-live="polite">0 items · ₹0</span></p>
+    <button id="reset" type="button">Reset view</button>
+  </section>
+</div>
+
+<section id="fallback" aria-label="Menu without 3D">
+  <h1>Amber Bistro menu</h1>
+  <p>3D view unavailable. Order from this list.</p>
+  <ul id="menuList"></ul>
+  <p>Order: <span id="cartFb" aria-live="polite">0 items · ₹0</span></p>
+</section>
+
+<script type="module">
+const MENU = [
+  { id: 'pizza',  name: 'Pizza',       price: 299 },
+  { id: 'burger', name: 'Burger',      price: 249 },
+  { id: 'paneer', name: 'Paneer bowl', price: 279 },
+];
+const cart = new Map();
+
+function addToCart(id) {
+  cart.set(id, (cart.get(id) || 0) + 1);
+  renderCart();
+}
+function renderCart() {
+  let count = 0, total = 0;
+  for (const [id, qty] of cart) {
+    const item = MENU.find(m => m.id === id);
+    count += qty; total += qty * item.price;
+  }
+  const text = `${count} items · ₹${total}`;
+  for (const el of document.querySelectorAll('#cart, #cartFb')) el.textContent = text;
+}
+
+function showFallback(reason) {
+  document.getElementById('scene').style.display = 'none';
+  document.getElementById('ui').style.display = 'none';
+  const fb = document.getElementById('fallback');
+  fb.style.display = 'block';
+  const list = document.getElementById('menuList');
+  for (const m of MENU) {
+    const li = document.createElement('li');
+    li.innerHTML = `<strong></strong> — ₹${m.price} <button type="button"></button>`;
+    li.querySelector('strong').textContent = m.name;
+    const btn = li.querySelector('button');
+    btn.textContent = `Add ${m.name}`;
+    btn.addEventListener('click', () => addToCart(m.id));
+    list.appendChild(li);
+  }
+  if (reason) console.warn('3D fallback:', reason);
+}
+
+let THREE;
+try {
+  THREE = await import('three');
+} catch (e) {
+  showFallback('three.js failed to load');
+}
+
+if (THREE) {
+  const canvas = document.getElementById('scene');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  } catch (e) {
+    showFallback('WebGL unavailable');
+  }
+  if (renderer) main(renderer);
+}
+
+function main(renderer) {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setSize(innerWidth, innerHeight, false);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a120c);
+  scene.fog = new THREE.Fog(0x1a120c, 9, 16);
+
+  const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 50);
+  camera.position.set(0, 1.6, 3.2);
+  let yaw = 0, pitch = 0;
+  const applyLook = () => {
+    pitch = Math.max(-1.2, Math.min(1.2, pitch));
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  };
+  applyLook();
+
+  // Room: inside of a box, plus floor.
+  const room = new THREE.Mesh(
+    new THREE.BoxGeometry(8, 3, 8),
+    new THREE.MeshStandardMaterial({ color: 0x2a1d14, side: THREE.BackSide, roughness: 0.9 })
+  );
+  room.position.y = 1.5;
+  scene.add(room);
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(8, 8),
+    new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 0.8 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = 0.001;
+  scene.add(floor);
+
+  // Lights: warm ambient plus pendant lamps.
+  scene.add(new THREE.AmbientLight(0xffe2b8, 0.45));
+  for (const x of [-2.2, 0, 2.2]) {
+    const lamp = new THREE.PointLight(0xffb868, 1.2, 6, 2);
+    lamp.position.set(x, 2.6, 0);
+    scene.add(lamp);
+    const bulb = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 12, 8),
+      new THREE.MeshBasicMaterial({ color: 0xffd9a0 })
+    );
+    bulb.position.copy(lamp.position);
+    scene.add(bulb);
+  }
+
+  // Shared materials and geometry (reuse for performance).
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.7 });
+  const chairMat = new THREE.MeshStandardMaterial({ color: 0x3b2516, roughness: 0.8 });
+  const topGeo = new THREE.CylinderGeometry(0.45, 0.45, 0.05, 24);
+  const legGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.72, 8);
+  const seatGeo = new THREE.BoxGeometry(0.4, 0.05, 0.4);
+  const backGeo = new THREE.BoxGeometry(0.4, 0.5, 0.05);
+
+  // Six tables with two chairs each.
+  const tables = [
+    [-2.2, -1.5], [0, -1.5], [2.2, -1.5],
+    [-2.2, 1.5], [0, 1.5], [2.2, 1.5],
+  ];
+  for (const [x, z] of tables) {
+    const top = new THREE.Mesh(topGeo, woodMat);
+    top.position.set(x, 0.75, z);
+    scene.add(top);
+    const leg = new THREE.Mesh(legGeo, woodMat);
+    leg.position.set(x, 0.36, z);
+    scene.add(leg);
+    for (const dz of [-0.7, 0.7]) {
+      const seat = new THREE.Mesh(seatGeo, chairMat);
+      seat.position.set(x, 0.45, z + dz);
+      scene.add(seat);
+      const back = new THREE.Mesh(backGeo, chairMat);
+      back.position.set(x, 0.75, z + dz + (dz > 0 ? 0.2 : -0.2));
+      scene.add(back);
+    }
+  }
+
+  // Service counter.
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(4, 1.1, 0.6), woodMat);
+  counter.position.set(0, 0.55, -3.2);
+  scene.add(counter);
+
+  // Floating dishes: procedural geometry, click to order.
+  const dishes = [];
+  function makePizza() {
+    const g = new THREE.Group();
+    const add = (geo, color, y, r = 0) => {
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.7 }));
+      m.position.y = y; m.rotation.y = r; g.add(m); return m;
+    };
+    add(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 32), 0xd9a05b, 0.03);
+    add(new THREE.CylinderGeometry(0.37, 0.37, 0.02, 32), 0xb3372b, 0.07);
+    add(new THREE.CylinderGeometry(0.35, 0.35, 0.02, 32), 0xffe08a, 0.09);
+    const pep = new THREE.CylinderGeometry(0.05, 0.05, 0.02, 16);
+    for (const [x, z] of [[0.15, 0.1], [-0.12, 0.14], [0.02, -0.16], [-0.18, -0.08], [0.2, -0.12]]) {
+      const m = add(pep, 0x8b1e1e, 0.11); m.position.x = x; m.position.z = z;
+    }
+    return g;
+  }
+  function makeBurger() {
+    const g = new THREE.Group();
+    const add = (geo, color, y) => {
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.6 }));
+      m.position.y = y; g.add(m); return m;
+    };
+    add(new THREE.CylinderGeometry(0.3, 0.3, 0.08, 32), 0xd98c3f, 0.04);
+    add(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 32), 0x5a2d1a, 0.115);
+    add(new THREE.CylinderGeometry(0.3, 0.3, 0.02, 32), 0xffc83d, 0.16);
+    const top = add(new THREE.SphereGeometry(0.3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), 0xd98c3f, 0.18);
+    top.scale.y = 0.6;
+    return g;
+  }
+  function makePaneer() {
+    const g = new THREE.Group();
+    const plate = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.38, 0.38, 0.03, 32),
+      new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.4 })
+    );
+    plate.position.y = 0.015; g.add(plate);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.3, 0.05, 8, 32),
+      new THREE.MeshStandardMaterial({ color: 0xd9542b, roughness: 0.6 })
+    );
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04; g.add(ring);
+    const cubeGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12);
+    const cubeMat = new THREE.MeshStandardMaterial({ color: 0xfaf6ea, roughness: 0.7 });
+    for (const [x, z] of [[-0.08, 0.05], [0.07, -0.02], [0.0, 0.1]]) {
+      const c = new THREE.Mesh(cubeGeo, cubeMat);
+      c.position.set(x, 0.1, z); g.add(c);
+    }
+    return g;
+  }
+  const builders = { pizza: makePizza, burger: makeBurger, paneer: makePaneer };
+  const dishPos = { pizza: [-0.9, 1.4, -0.2], burger: [0, 1.4, -0.2], paneer: [0.9, 1.4, -0.2] };
+  for (const m of MENU) {
+    const g = builders[m.id]();
+    g.position.set(...dishPos[m.id]);
+    g.userData.dishId = m.id;
+    g.userData.baseY = dishPos[m.id][1];
+    scene.add(g);
+    dishes.push(g);
+  }
+
+  // Look controls: drag and arrow keys.
+  let dragging = null;
+  let dragMoved = false;
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  canvas.addEventListener('pointerdown', e => {
+    dragging = { x: e.clientX, y: e.clientY };
+    dragMoved = false;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) dragMoved = true;
+    yaw -= dx * 0.005;
+    pitch -= dy * 0.005;
+    dragging = { x: e.clientX, y: e.clientY };
+    applyLook();
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (!dragMoved) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hit = raycaster.intersectObjects(dishes, true)[0];
+      if (hit) {
+        let obj = hit.object;
+        while (obj && !obj.userData.dishId) obj = obj.parent;
+        if (obj) addToCart(obj.userData.dishId);
+      }
+    }
+    dragging = null;
+  });
+  addEventListener('keydown', e => {
+    const step = 0.08;
+    if (e.key === 'ArrowLeft') yaw += step;
+    else if (e.key === 'ArrowRight') yaw -= step;
+    else if (e.key === 'ArrowUp') pitch += step;
+    else if (e.key === 'ArrowDown') pitch -= step;
+    else return;
+    e.preventDefault();
+    applyLook();
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    yaw = 0; pitch = 0; applyLook();
+  });
+
+  // Resize.
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+
+  // Loop: pause when tab hidden; bob dishes unless reduced motion.
+  let running = true, t0 = performance.now(), raf = 0;
+  function frame(now) {
+    const t = (now - t0) / 1000;
+    for (const g of dishes) {
+      g.rotation.y = reduceMotion ? 0 : t * 0.4;
+      g.position.y = g.userData.baseY + (reduceMotion ? 0 : Math.sin(t * 1.5 + dishes.indexOf(g)) * 0.04);
+    }
+    renderer.render(scene, camera);
+    if (running) raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { running = false; cancelAnimationFrame(raf); }
+    else if (!running) { running = true; raf = requestAnimationFrame(frame); }
+  });
+  raf = requestAnimationFrame(frame);
+  renderCart();
+}
+</script>
+</body>
+</html>

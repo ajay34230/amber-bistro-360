@@ -1,0 +1,92 @@
+id,type,source_section,core_or_optional,phase,note
+SEC-A,contract,A,core,B00-B11,execution contract rules A1-A16 apply to all phases
+SEC-A1,contract,A.1,core,B00,inspect repo; no overwrite of existing site
+SEC-A2,contract,A.2,core,B00-B11,blueprint before production screens
+SEC-A3,contract,A.3,core,all,one microtask at a time; IDs D12.01 style
+SEC-A4,contract,A.4,core,all,read targeted sections only; no parallel edits on overlapping files
+SEC-A5,contract,A.5,core,all,test first; max 3 repair attempts then record blocker
+SEC-A6,contract,A.6,core,all,requirement->screen->operation->API->state->test trace; no dead controls
+SEC-A7,contract,A.7,core,all,customer/admin UI separated; DOM fallback for 3D
+SEC-A8,contract,A.8,core,all,no heavy effects; free/compatible deps only
+SEC-A9,contract,A.9,core,all,business data editable; demo data labeled; INR/Asia-Kolkata defaults
+SEC-A10,contract,A.10,core,all,server-owned totals, stock, bookings, permissions; paise integers
+SEC-A11,contract,A.11,core,all,no silent edits of issued bills/orders/payments; compensating actions
+SEC-A12,contract,A.12,core,all,idempotency and DB constraints for duplicate-sensitive actions
+SEC-A13,contract,A.13,core,all,guest browse/checkout without forced login; minimal PII
+SEC-A14,contract,A.14,core,all,separate dev/test/prod; no live payments without owner approval
+SEC-A15,contract,A.15,core,all,record commands, exit status, evidence; no invented results
+SEC-A16,contract,A.16,core,all,finish core modules; document any disabled optional module
+SEC-B,scope,B,core,B02,core release scope list
+SEC-B-OPT,scope,B,optional,B02,live payments/delivery partner/loyalty/reviews/events/inventory/scheduling/multi-location/PWA/WebXR
+SEC-B-STACK,architecture,B,core,B02,TS+React+Vite+Router+Three.js WebGL2; Express; PostgreSQL; migrations; Zod
+SEC-B-ARCH,architecture,B,core,B02,layers UI->actions->API->auth->use cases->repos->DB; SSE/polling
+SEC-C,experience,C,core,B05,stylized 14x11m room; coordinates; tables T01-T06; no people
+SEC-C-CAM,camera,C,core,B05/D16,FPV y=1.55 yaw 360 pitch +-65 FOV 45-80; waypoint nav
+SEC-C-HOT,hotspot,C,core,B05/D19,table hotspots; neutral status unless server-backed
+SEC-D,menu,D,core,B06,holographic floating food menu; 2D equivalent required
+SEC-D-DISH,menu,D,core,B06/D21-D25,8 procedural dish recipes; no hallucinated assets
+SEC-D-GLB,menu,D,optional,D29,owner GLB upload adapter; validated; no remote URLs
+SEC-E,visual,E,core,B04,tokens, 4/8 spacing, touch 44px, WCAG 2.2 AA, reduced motion
+SEC-E-RESP,layout,E,core,B03,desktop/tablet/phone breakpoints; 320px no overflow
+SEC-F,screens,F,core,B03/B07-B09,screen catalog P01-P21 and A01-A28 interactions
+SEC-G,data,G,core,B10,UUID entities; money minor units; snapshots; scene-to-business table mapping
+SEC-G-API,api,G,core,B10,REST /api/v1 contract; 409/422/401/403/429/503 codes
+SEC-H,rules,H,core,B07/B08,pricing, order state machine, payment states, reservation holds
+SEC-H-INV,rules,H,core,B09,inventory single source of truth; no double deduction
+SEC-I,crud,I,core,B09,per-entity CRUD and audit matrix
+SEC-J,security,J,core,B10/D72,roles, authz per request, CSRF, rate limits, upload checks, privacy
+SEC-J-A11Y,a11y,J,core,D69,keyboard, screen reader, focus, reduced motion, axe
+SEC-J-SEO,seo,J,core,D71,metadata, JSON-LD, sitemap, noindex private routes
+SEC-J-PERF,performance,J,core,D70,budgets, context loss, dispose, quality tiers
+SEC-K,deliverables,K,core,B00-B11,blueprint file set under docs/blueprint
+SEC-L,roadmap,L,core,B00-D76,phase order B00-B11 then D00-D76
+SEC-N,release,N,core,D75-D76,documentation, release and handoff
+P01,screen,F,core,D07,customer screen
+P02,screen,F,core,D13-D20,customer screen
+P03,screen,F,core,D09,customer screen
+P04,screen,F,core,D10,customer screen
+P05,screen,F,core,D26,customer screen
+P06,screen,F,core,D19,customer screen
+P07,screen,F,core,D11,customer screen
+P08,screen,F,core,D31,customer screen
+P09,screen,F,core,D37,customer screen
+P10,screen,F,core,D35,customer screen
+P11,screen,F,core,D55,customer screen
+P12,screen,F,core,D55,customer screen
+P13,screen,F,core,D38,customer screen
+P14,screen,F,core,D07,customer screen
+P15,screen,F,core,D07,customer screen
+P16,screen,F,optional,D66,customer screen
+P17,screen,F,optional,D64,customer screen
+P18,screen,F,core,D07,customer screen
+P19,screen,F,core,D04,customer screen
+P20,screen,F,core,D39,customer screen
+P21,screen,F,core,D69,customer screen
+A01,screen,F,core,D03,staff screen
+A02,screen,F,core,D41,staff screen
+A03,screen,F,core,D42,staff screen
+A04,screen,F,core,D43,staff screen
+A05,screen,F,core,D44,staff screen
+A06,screen,F,core,D46,staff screen
+A07,screen,F,core,D47,staff screen
+A08,screen,F,core,D48,staff screen
+A09,screen,F,core,D49-D50,staff screen
+A10,screen,F,core,D50,staff screen
+A11,screen,F,core,D51,staff screen
+A12,screen,F,core,D52,staff screen
+A13,screen,F,core,D53,staff screen
+A14,screen,F,core,D54,staff screen
+A15,screen,F,core,D56,staff screen
+A16,screen,F,optional,D64,staff screen
+A17,screen,F,core,D57,staff screen
+A18,screen,F,core,D58,staff screen
+A19,screen,F,optional,D65,staff screen
+A20,screen,F,core,D59,staff screen
+A21,screen,F,core,D60,staff screen
+A22,screen,F,core,D61,staff screen
+A23,screen,F,core,D63,staff screen
+A24,screen,F,optional,D66,staff screen
+A25,screen,F,optional,D66,staff screen
+A26,screen,F,optional,D67,staff screen
+A27,screen,F,core,D63,staff screen
+A28,screen,F,core,D76,staff screen
