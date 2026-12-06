@@ -153,6 +153,13 @@ export function createApp(pool: Pool, opts: { now?: () => Date } = {}) {
   });
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    const e = err as { type?: string; status?: number };
+    if (e?.type === 'entity.parse.failed' || e?.type === 'encoding.unsupported') {
+      return res.status(400).json({ error: { code: 'VALIDATION', message: 'Request body must be valid JSON' } });
+    }
+    if (e?.type === 'entity.too.large') {
+      return res.status(413).json({ error: { code: 'TOO_LARGE', message: 'Request body too large' } });
+    }
     console.error('request failed', err);
     res.status(500).json({ error: { code: 'INTERNAL', message: 'Something went wrong' } });
   });

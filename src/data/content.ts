@@ -2,7 +2,7 @@
 export const HOME_COPY = {
   intro: 'Welcome to Amber Bistro (demo). Explore the room, browse the menu, or reserve a table.',
   ctas: [
-    { to: '/menu', label: 'Browse menu' },
+    { to: '/menu', label: 'See the dishes' },
     { to: '/explore', label: 'Take the 360 tour' },
     { to: '/reserve', label: 'Reserve a table' },
   ],

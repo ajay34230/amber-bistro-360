@@ -52,8 +52,9 @@ test.describe('D07 contact API (isolated test DB only)', () => {
     expect(after).toBe(before);
   });
 
-  test('non-object body is rejected as validation, not a crash', async () => {
-    const res = await post('just a string');
-    expect(res.status).toBe(400);
+  test('non-object or malformed JSON body is rejected as 400, not 500', async () => {
+    expect((await post('just a string')).status).toBe(400);
+    const raw = await fetch(base + '/api/v1/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{bad' });
+    expect(raw.status).toBe(400);
   });
 });
