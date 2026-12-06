@@ -60,6 +60,7 @@ test.describe('D09 standard menu', () => {
   test('price sort from URL orders high to low', async ({ page }) => {
     await mockMenu(page);
     await page.goto('/menu?sort=price-desc');
+    await expect(page.getByRole('button', { name: 'Add Veg biryani' })).toBeVisible();
     const names = await page.locator('.menu-grid li strong').allTextContents();
     expect(names[0]).toBe('Veg biryani');
     expect(names[names.length - 1]).toBe('Chocolate cake slice');
