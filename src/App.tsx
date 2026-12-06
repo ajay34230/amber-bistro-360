@@ -2,7 +2,7 @@ import { useEffect, type ComponentType } from 'react';
 import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
 import { CartProvider, useCart } from './cart';
 import { RESTAURANT } from './data/menu';
-import { ROUTES } from './routes';
+import { ROUTES, type RouteDef } from './routes';
 import { HomePage, About, Faq } from './pages/Static';
 import { Contact } from './pages/Contact';
 import { MenuPage } from './pages/MenuPage';
