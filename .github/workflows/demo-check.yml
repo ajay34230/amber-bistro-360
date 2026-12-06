@@ -1,4 +1,4 @@
-name: demo-check
+name: ci
 on: [push, pull_request]
 jobs:
   test:
@@ -9,5 +9,6 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - run: npm run typecheck
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - run: npm test

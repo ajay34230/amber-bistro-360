@@ -1,0 +1,11 @@
+role,action,allowed,enforcement,negative_test
+guest,view menu,yes,public route,n/a
+guest,place order,yes (simulated),server validates price (D12),tampered total rejected
+guest,read another order,no,order token check (D35),other token returns 404
+customer,edit own profile,yes,session + owner check (D55),edit other id returns 403
+kitchen,view finance,no,role guard (D41),kitchen API finance field absent
+cashier,refund over paid amount,no,server cap (D54),refund > paid returns 422
+host,modify reservation of other table,no,branch scope (D60),cross-branch returns 403
+manager,change other branch menu,no,branch scope (D60),returns 403
+owner,delete last owner,no,last-owner guard (D60),returns 409
+any,call admin API without session,no,auth middleware (D03),returns 401
