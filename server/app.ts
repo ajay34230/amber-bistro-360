@@ -6,6 +6,7 @@ import { hashPassword, verifyPassword } from './auth/password';
 import { getPublicBusiness } from './business';
 import { storeContact } from './contact';
 import { getPublicMenu } from './menu';
+import { createQuote, checkQuote } from './quotes';
 
 const SESSION_HOURS = 8;
 const GUEST_HOURS = 24;
@@ -135,6 +136,18 @@ export function createApp(pool: Pool, opts: { now?: () => Date } = {}) {
 
   app.get('/api/v1/menu', async (_req, res) => {
     res.json(await getPublicMenu(pool));
+  });
+
+  app.post('/api/v1/quotes', async (req, res) => {
+    const r = await createQuote(pool, req.body, now());
+    if (!r.ok) return res.status(r.status).json({ error: { code: r.code, message: r.message, fields: 'fields' in r ? r.fields : undefined } });
+    res.status(201).json(r.quote);
+  });
+
+  app.get('/api/v1/quotes/:id', async (req, res) => {
+    const r = await checkQuote(pool, req.params.id, now());
+    if (!r.ok) return res.status(r.status).json({ error: { code: r.code, message: r.message }, latest: 'latest' in r ? r.latest : undefined });
+    res.json(r.quote);
   });
 
   app.post('/api/v1/contact', async (req, res) => {
