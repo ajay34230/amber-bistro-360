@@ -17,7 +17,8 @@
 | D04 public shell | done | 25d7f5c failed (duplicate text) → 55cb970 success |
 | D05 design primitives | done | 5bd8d58 CI success |
 | D06 business config | done | 3e346ed failed (seed) → f54bc4d CI success |
-| D07–D76 | not started | — |
+| D07 home/about/contact/FAQ | done (staff queue link deferred to A-screens) | 9f1260a failed → 2f1273a CI success |
+| D08–D76 | not started | — |
 
 Known gaps:
 - Blueprint B05–B10 are compact summaries, not per-screen specs. Accepted under the controller rule (one compact document).

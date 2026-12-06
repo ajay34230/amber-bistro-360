@@ -16,5 +16,7 @@
 | 5bd8d58 | (run) | success | D05 design primitives |
 | 3e346ed | (run) | failure | D06: test DB had no business_settings row → 404 |
 | f54bc4d | (run) | success | D06 seed fixed; business integration tests pass |
+| 9f1260a | (run) | failure | D07: malformed JSON → 500; duplicate 'Menu' link name (strict) |
+| 2f1273a | (run) | success | D07 fixed; 102 passed |
 
 Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
