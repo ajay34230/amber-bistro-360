@@ -28,3 +28,8 @@ export function isWithinHours(localHHMM: string, open: string, close: string): b
   if (o >= c) throw new DomainError('INVALID_TIME', 'Overnight windows not supported yet', 'hours');
   return t >= o && t < c;
 }
+
+// Local HH:MM of an instant in a timezone (24-hour clock).
+export function localHHMM(utc: Date, timeZone = 'Asia/Kolkata'): string {
+  return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(utc);
+}

@@ -3,6 +3,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import type { Pool } from 'pg';
 import { hashToken, newToken } from './auth/tokens';
 import { hashPassword, verifyPassword } from './auth/password';
+import { getPublicBusiness } from './business';
 
 const SESSION_HOURS = 8;
 const GUEST_HOURS = 24;
@@ -25,7 +26,8 @@ function unauthorized(res: Response) {
   res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Sign in required' } });
 }
 
-export function createApp(pool: Pool) {
+export function createApp(pool: Pool, opts: { now?: () => Date } = {}) {
+  const now = opts.now ?? (() => new Date());
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
@@ -121,6 +123,12 @@ export function createApp(pool: Pool) {
       return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Not allowed for this branch' } });
     }
     res.json({ ok: true, role: rows[0].role_code });
+  });
+
+  app.get('/api/v1/business', async (_req, res) => {
+    const business = await getPublicBusiness(pool, now());
+    if (!business) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Business not configured' } });
+    res.json(business);
   });
 
   // Guest bearer token (issued server-side for an order or booking reference; not public).
