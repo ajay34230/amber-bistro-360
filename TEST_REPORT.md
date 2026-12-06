@@ -18,5 +18,6 @@
 | f54bc4d | (run) | success | D06 seed fixed; business integration tests pass |
 | 9f1260a | (run) | failure | D07: malformed JSON → 500; duplicate 'Menu' link name (strict) |
 | 2f1273a | (run) | success | D07 fixed; 102 passed |
+| b1969be | (run) | success | D08 menu data; integration menu tests pass |
 
 Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
