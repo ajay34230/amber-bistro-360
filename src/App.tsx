@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, type ComponentType } from 'react';
 import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
 import { CartProvider, useCart } from './cart';
-
 import { RESTAURANT } from './data/menu';
 import { ROUTES } from './routes';
 import { HomePage, About, Faq } from './pages/Static';
