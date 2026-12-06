@@ -23,6 +23,7 @@ test.describe('D06 business config (isolated test DB only)', () => {
     await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
     await migrate(pool, dir);
     await pool.query("INSERT INTO branches (code, name) VALUES ('main', 'Amber Bistro (demo)')");
+    await pool.query("INSERT INTO business_settings (branch_id) SELECT id FROM branches WHERE code = 'main'");
     server = createApp(pool, { now: () => clock }).listen(0);
     await new Promise(r => server.once('listening', r));
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
