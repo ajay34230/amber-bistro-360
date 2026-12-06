@@ -8,3 +8,7 @@ a { color: #E8AE58; }
 button { background: #E8AE58; color: #111318; border: 0; border-radius: 10px; padding: 0 14px; font: inherit; }
 button:disabled { opacity: 0.5; }
 li { margin-bottom: 12px; }
+.btn { min-height: 44px; min-width: 44px; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.dialog { background: #1C2028; border-radius: 16px; padding: 16px; max-width: 420px; width: 100%; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
