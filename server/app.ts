@@ -5,6 +5,7 @@ import { hashToken, newToken } from './auth/tokens';
 import { hashPassword, verifyPassword } from './auth/password';
 import { getPublicBusiness } from './business';
 import { storeContact } from './contact';
+import { getPublicMenu } from './menu';
 
 const SESSION_HOURS = 8;
 const GUEST_HOURS = 24;
@@ -130,6 +131,10 @@ export function createApp(pool: Pool, opts: { now?: () => Date } = {}) {
     const business = await getPublicBusiness(pool, now());
     if (!business) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Business not configured' } });
     res.json(business);
+  });
+
+  app.get('/api/v1/menu', async (_req, res) => {
+    res.json(await getPublicMenu(pool));
   });
 
   app.post('/api/v1/contact', async (req, res) => {
