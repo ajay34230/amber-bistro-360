@@ -21,3 +21,8 @@
 | b1969be | (run) | success | D08 menu data; integration menu tests pass |
 
 Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
+
+| a9b7302 | (run) | success | D09 menu UI tests |
+| 8f03340 | (run) | success | D10 (earlier runs failed on stale INR format assertions; fixed) |
+| 58c0163 | (run) | success | D11 cart |
+| fd7ede8 | (run) | success | D12 quotes integration tests |

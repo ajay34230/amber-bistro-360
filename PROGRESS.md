@@ -19,7 +19,11 @@
 | D06 business config | done | 3e346ed failed (seed) → f54bc4d CI success |
 | D07 home/about/contact/FAQ | done (staff queue link deferred to A-screens) | 9f1260a failed → 2f1273a CI success |
 | D08 menu data | done | b1969be CI success |
-| D09–D76 | not started | — |
+| D09 2D menu | done | a9b7302 CI success |
+| D10 item detail | done | 8f03340 CI success |
+| D11 cart | done | 58c0163 CI success |
+| D12 pricing/quotes (server only; UI not yet wired to quotes) | done | fd7ede8 CI success |
+| D13–D76 | not started | — |
 
 Known gaps:
 - Blueprint B05–B10 are compact summaries, not per-screen specs. Accepted under the controller rule (one compact document).
