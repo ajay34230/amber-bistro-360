@@ -1,14 +1,12 @@
-import { useEffect, useState, type ComponentType } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
 import { CartProvider, useCart } from './cart';
-import { Button } from './design/Button';
-import { ConfirmDialog } from './design/ConfirmDialog';
-import { TextField } from './design/TextField';
-import { Toast } from './design/Toast';
-import { MENU, RESTAURANT } from './data/menu';
-import { ROUTES, type RouteDef } from './routes';
+
+import { RESTAURANT } from './data/menu';
+import { ROUTES } from './routes';
 import { HomePage, About, Faq } from './pages/Static';
 import { Contact } from './pages/Contact';
+import { MenuPage } from './pages/MenuPage';
 
 function SkipLink() {
   return <a href="#main" className="skip-link">Skip to content</a>;
@@ -51,70 +49,8 @@ function Header() {
   );
 }
 
-function Menu() {
-  const { add, subtotal, tax, total, count, clear } = useCart();
-  const [notice, setNotice] = useState('');
-  const [note, setNote] = useState('');
-  const [confirmClear, setConfirmClear] = useState(false);
-  const placeOrder = () => {
-    if (count === 0 || note.length > 140) return;
-    setNotice(`Demo order placed (simulated). Total INR ${total}. No payment taken.`);
-    clear();
-    setNote('');
-  };
-  return (
-    <main id="main">
-      <h1>Menu</h1>
-      <ul>
-        {MENU.map(item => (
-          <li key={item.id}>
-            <strong>{item.name}</strong> ({item.veg ? 'veg' : 'non-veg'}), INR {item.price}. {item.description}{' '}
-            <Button onClick={() => add(item.id)} aria-label={`Add ${item.name}`}>
-              Add
-            </Button>
-          </li>
-        ))}
-      </ul>
-      <section aria-labelledby="summary">
-        <h2 id="summary">Order summary</h2>
-        <p>Subtotal: INR {subtotal}</p>
-        <p>Tax ({RESTAURANT.taxPercent}%, demo): INR {tax}</p>
-        <p>Total: INR {total}</p>
-        <TextField
-          id="kitchen-note"
-          label="Note for kitchen (optional)"
-          value={note}
-          onChange={setNote}
-          maxLength={140}
-          hint="Notes do not guarantee allergen-free preparation. Tell staff about allergies directly."
-        />
-        <Button onClick={placeOrder} disabled={count === 0 || note.length > 140}>
-          Place simulated order
-        </Button>{' '}
-        <Button onClick={() => setConfirmClear(true)} disabled={count === 0}>
-          Clear cart
-        </Button>
-        <ConfirmDialog
-          open={confirmClear}
-          title="Clear cart?"
-          consequence="All items will be removed from your cart. This cannot be undone."
-          confirmLabel="Clear cart"
-          onCancel={() => setConfirmClear(false)}
-          onConfirm={() => {
-            clear();
-            setConfirmClear(false);
-            setNotice('Cart cleared.');
-          }}
-        />
-        <Toast message={notice} />
-      </section>
-    </main>
-  );
-}
-
-// Screens built so far. Every other route renders a labeled placeholder until its phase is built.
 const Home = () => <HomePage hours={RESTAURANT.hours} />;
-const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P03: Menu, P14: About, P15: Contact, P18: Faq, P19: Offline };
+const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P03: MenuPage, P14: About, P15: Contact, P18: Faq, P19: Offline };
 
 function Offline() {
   return (
