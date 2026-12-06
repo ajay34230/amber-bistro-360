@@ -1,0 +1,304 @@
+AMBER BISTRO 360 — MANDATORY DEVELOPMENT SKILLS
+
+Download, inspect, install and configure the following skills and tools for our interactive 3D restaurant website. Make their usage mandatory according to the instructions below.
+
+1. Three.js Scenes Skill
+
+Download:
+https://github.com/tuomashatakka/threejs-scenes-skill/archive/HEAD.zip
+
+Use when:
+
+- Building the complete 3D restaurant interior.
+- Creating entrance, dining areas, reception and service counter.
+- Creating tables, chairs, windows, doors, plants and decorative objects.
+- Implementing 360-degree virtual navigation.
+- Creating interactive hotspots.
+- Positioning objects with correct proportions.
+- Implementing camera movement and collision prevention.
+
+2. Three.js Skills
+
+Download:
+https://github.com/cesartevisual/threejs-skills/archive/HEAD.zip
+
+Use when:
+
+- Creating actual 3D food models.
+- Designing pizza, burgers, paneer dishes, desserts and drinks.
+- Creating geometry, materials and textures.
+- Implementing lighting, reflections and shadows.
+- Importing and optimizing GLB models.
+- Implementing raycasting and object selection.
+- Creating floating holographic dishes.
+- Optimizing GPU and memory usage.
+- Implementing mobile-friendly graphics settings.
+
+3. GSAP Official Skills
+
+Download:
+https://github.com/greensock/gsap-skills/archive/HEAD.zip
+
+Use when:
+
+- Creating cinematic restaurant entrance animations.
+- Moving the camera between restaurant areas.
+- Opening and closing holographic menus.
+- Floating and rotating 3D dishes.
+- Animating food selection and customization.
+- Animating dishes moving towards the shopping cart.
+- Creating page transitions.
+- Animating buttons, cards, notifications and dialogs.
+- Implementing smooth loading animations.
+- Creating reservation and order confirmation animations.
+
+Animations must be meaningful, smooth and lightweight.
+
+4. Impeccable
+
+Download:
+https://github.com/pbakaus/impeccable/archive/HEAD.zip
+
+Use when:
+
+- Designing every website page and interface.
+- Creating premium holographic menu panels.
+- Selecting colors, typography, spacing and layouts.
+- Designing shopping cart and checkout windows.
+- Designing reservation interfaces.
+- Designing customer profiles and order history.
+- Designing admin dashboard and management panels.
+- Designing forms, buttons, tables and notifications.
+- Inspecting and correcting poor visual quality.
+- Ensuring professional desktop, tablet and mobile layouts.
+
+Avoid generic AI-generated designs and unnecessary visual clutter.
+
+5. 3D Web Pack
+
+Download:
+https://github.com/skinnye/3d-web-pack/archive/HEAD.zip
+
+Use when:
+
+- Designing overall 3D website architecture.
+- Implementing complex interactive 3D features.
+- Creating holographic visual effects.
+- Combining HTML interfaces with 3D environments.
+- Implementing advanced camera controls.
+- Creating interactive food demonstrations.
+- Optimizing complex Three.js scenes.
+- Solving difficult rendering problems.
+
+Prefer stable WebGL2 solutions over unnecessary experimental technologies.
+
+6. Open 3D Skills
+
+Download:
+https://github.com/Moh4696/open-3d-skills/archive/HEAD.zip
+
+Use when:
+
+- Creating interactive food showcases.
+- Implementing rotating 3D food previews.
+- Creating cursor-controlled interactions.
+- Implementing touch-controlled model rotation.
+- Showing food ingredients and customization visually.
+- Creating interactive 3D product cards.
+- Improving visual effects and presentation.
+
+7. Superpowers
+
+Download:
+https://github.com/obra/superpowers/archive/HEAD.zip
+
+Use when:
+
+- Inspecting the existing project.
+- Analyzing requirements.
+- Planning every development phase.
+- Implementing new features.
+- Identifying root causes of bugs.
+- Fixing broken functionality.
+- Performing test-driven development.
+- Reviewing architectural decisions.
+- Verifying every completed phase.
+- Performing final software verification.
+
+Never mark a phase complete without actual verification.
+
+8. Agent Browser
+
+Download:
+https://github.com/vercel-labs/agent-browser/archive/HEAD.zip
+
+Use when:
+
+- Opening and inspecting the actual website.
+- Capturing screenshots of the rendered restaurant.
+- Testing 360-degree navigation.
+- Checking actual 3D object positions and appearances.
+- Testing every button, tab, window and menu.
+- Testing food selection and cart functionality.
+- Testing reservations and checkout.
+- Checking browser console errors.
+- Testing different screen resolutions.
+- Inspecting mobile and tablet layouts.
+- Comparing implemented designs against reference images.
+- Performing final end-to-end testing.
+
+Do not rely exclusively on source-code inspection. Inspect the actual rendered website.
+
+9. Frontend Design and Webapp Testing
+
+Download:
+https://github.com/anthropics/skills/archive/HEAD.zip
+
+Extract only:
+
+- skills/frontend-design/
+- skills/webapp-testing/
+
+Use Frontend Design when:
+
+- Creating or redesigning any customer-facing interface.
+- Designing premium menu cards and food details.
+- Creating responsive layouts and accessible interfaces.
+- Designing checkout, reservations and customer accounts.
+
+Use Webapp Testing when:
+
+- Testing any newly implemented functionality.
+- Testing customer and administrator workflows.
+- Testing data validation and error handling.
+- Testing food customization, ordering and payment states.
+- Testing add, edit, delete, modify, hide, restore and search operations.
+- Performing regression testing.
+
+10. Context Mode — Token Optimization
+
+Download:
+https://github.com/mksglu/context-mode/archive/HEAD.zip
+
+Use the free local version when:
+
+- Reading large project files.
+- Inspecting long terminal outputs.
+- Processing browser inspection results.
+- Analyzing large error logs.
+- Searching project documentation.
+- Managing long development sessions.
+- Preserving useful context between tasks.
+- Reducing unnecessary tool output in the model context.
+
+Do not enable paid gateways or external subscriptions.
+
+Preserve exact code, errors and important technical information whenever required.
+
+11. Caveman — Token-Saving Skill
+
+Download:
+https://github.com/JuliusBrussee/caveman/archive/HEAD.zip
+
+Use lightweight mode when:
+
+- Providing routine progress updates.
+- Reporting completed tasks.
+- Writing internal development summaries.
+- Communicating test results.
+- Reporting routine changes.
+- Maintaining development checkpoints.
+
+Keep communication concise without removing important information.
+
+Do not compress source code, technical requirements, security warnings, financial calculations, customer-facing text or essential documentation.
+
+If the skill increases overall token consumption or reduces quality, disable it and report the result.
+
+---
+
+MANDATORY SKILL USAGE MATRIX
+
+Restaurant website task| Required skills
+Project inspection| Superpowers + Context Mode
+Architecture and planning| Superpowers + 3D Web Pack
+Restaurant interior| Three.js Scenes + Three.js Skills
+Furniture and decorations| Three.js Scenes + Three.js Skills
+3D food modelling| Three.js Skills + Open 3D Skills
+Materials and textures| Three.js Skills
+Lighting and shadows| Three.js Skills
+360-degree navigation| Three.js Scenes + GSAP
+Camera movement| Three.js Scenes + GSAP
+Holographic menus| Impeccable + Three.js Skills + GSAP
+Floating food animation| GSAP + Three.js Skills
+Food customization| Open 3D Skills + Three.js Skills
+Premium website interfaces| Impeccable + Frontend Design
+Shopping cart| Superpowers + Impeccable + Webapp Testing
+Checkout and payments| Superpowers + Webapp Testing
+Table reservations| Superpowers + Frontend Design + Webapp Testing
+Order tracking| GSAP + Impeccable + Webapp Testing
+Admin dashboard| Impeccable + Frontend Design
+Kitchen management| Superpowers + Webapp Testing
+Inventory management| Superpowers + Webapp Testing
+Mobile optimization| Three.js Skills + Frontend Design
+Rendering optimization| Three.js Skills + 3D Web Pack
+Bug fixing| Superpowers + Agent Browser
+Visual inspection| Impeccable + Agent Browser
+Functional testing| Agent Browser + Webapp Testing
+Context optimization| Context Mode
+Concise communication| Caveman
+Final verification| Superpowers + Agent Browser + Webapp Testing
+
+STRICT INSTALLATION RULES
+
+1. Download and extract all relevant packages.
+2. Inspect README.md, SKILL.md, dependencies, licenses and installation instructions.
+3. Inspect external scripts before executing them.
+4. Install compatible skills using Claude Code's supported plugin or skill installation methods.
+5. Where necessary, place compatible project-level skills inside .claude/skills/.
+6. Preserve existing installed skills and configurations.
+7. Do not install unnecessary dependencies or duplicate skills.
+8. Create or update CLAUDE.md with the mandatory skill usage matrix.
+9. Maintain SKILLS.md containing installation status, purpose, activation rules and limitations.
+10. Verify skill availability before claiming successful installation.
+
+STRICT TOKEN OPTIMIZATION RULES
+
+1. Never activate every skill simultaneously.
+2. Load only the skill relevant to the current microtask.
+3. Never repeatedly read the entire master development prompt.
+4. Read the current phase and its related requirements only.
+5. Search relevant files before reading complete source files.
+6. Avoid repeatedly inspecting unchanged files.
+7. Reuse existing components, materials, textures and functions.
+8. Modify only necessary code sections.
+9. Avoid unnecessary explanations and repeated summaries.
+10. Use targeted tests before broader regression testing.
+11. Maintain persistent progress and checkpoint files.
+12. Save a complete handover before resetting context.
+13. Record token consumption wherever measurable.
+14. Never sacrifice quality, accuracy, security or testing to save tokens.
+
+STRICT 3D WEBSITE DEVELOPMENT RULES
+
+- Follow our original Amber Bistro 360 master prompt and reference images.
+- Complete one small development task at a time.
+- Build actual interactive 3D environments, not static images pretending to be 3D.
+- Do not add people or unnecessarily complicated models.
+- Use lightweight procedural geometry and optimized assets.
+- Maintain correct object proportions and placement.
+- Prevent objects from floating unintentionally, clipping or overlapping.
+- Implement realistic-looking but computationally inexpensive lighting.
+- Provide adjustable graphics quality and an accessible 2D fallback.
+- Ensure ordering works even without the 3D environment.
+- Optimize for mobile, tablet, desktop and low-specification devices.
+- Inspect rendered screenshots after meaningful visual changes.
+- Never leave broken buttons, incomplete windows or disconnected functions.
+- Preserve existing working functionality.
+- Use free tools and dependencies only.
+- Never fabricate installation, testing or completion results.
+- Complete, test, fix and verify each phase before automatically proceeding wherever supported.
+
+First install and verify the skills. Then inspect the existing restaurant project, read the original master prompt and reference images, and resume development from its verified progress.
+
+Do not unnecessarily restart or rebuild completed functionality.
