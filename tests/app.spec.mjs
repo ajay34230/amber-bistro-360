@@ -11,7 +11,7 @@ test('menu: add item updates cart and summary', async ({ page }) => {
   await page.getByRole('button', { name: 'Add Margherita pizza' }).click();
   await expect(page.getByText('Cart: 1 items')).toBeVisible();
   await expect(page.getByText('Subtotal: INR 299.00')).toBeVisible();
-  await expect(page.getByText('Total: INR 313.96')).toBeVisible();
+  await expect(page.getByText('Total: INR 313.95')).toBeVisible();
 });
 
 test('simulated order clears cart and says no payment taken', async ({ page }) => {
