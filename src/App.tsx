@@ -17,7 +17,7 @@ function Footer() {
       <nav aria-label="Footer">
         <Link to="/faq">FAQ and policies</Link> <Link to="/about">About</Link> <Link to="/contact">Contact</Link>
       </nav>
-      <p>Demo site. Payments are simulated. Contact details appear here once the owner provides them.</p>
+      <p>Contact details appear here once the owner provides them.</p>
     </footer>
   );
 }
