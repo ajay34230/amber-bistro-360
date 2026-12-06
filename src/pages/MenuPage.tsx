@@ -20,7 +20,7 @@ export interface MenuView {
 }
 
 type Source = { kind: 'loading' } | { kind: 'live' } | { kind: 'fallback' };
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 12;
 const SORTS = ['name', 'price-asc', 'price-desc'] as const;
 type Sort = (typeof SORTS)[number];
 
