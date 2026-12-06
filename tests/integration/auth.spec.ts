@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import pg from 'pg';
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { migrate } from '../../server/db/migrate';
 import { createApp, issueGuestToken } from '../../server/app';
 import { hashPassword } from '../../server/auth/password';
+import { hashToken } from '../../server/auth/tokens';
 
 const { Pool } = pg;
 const url = process.env.DATABASE_URL;
@@ -103,15 +103,14 @@ test.describe('D03 auth (isolated test DB only)', () => {
     expect((await fetch(base + '/api/v1/auth/me', { headers: { cookie: 'amber_session=bogus' } })).status).toBe(401);
   });
 
-  test('logout needs CSRF; with CSRF it revokes the session', async () => {
+  test('logout without or with wrong CSRF is 403 and keeps the session', async () => {
     const login = await post('/api/v1/auth/login', { email: 'manager@test.local', password: PASSWORD });
     const cookie = cookieOf(login);
-    const { csrfToken } = await login.json().catch(async () => ({ csrfToken: '' }));
     const noCsrf = await fetch(base + '/api/v1/auth/logout', { method: 'POST', headers: { cookie } });
-    expect(noCsrf.status).toBe(401 === noCsrf.status ? 401 : 403);
+    expect(noCsrf.status).toBe(403);
     const wrong = await fetch(base + '/api/v1/auth/logout', { method: 'POST', headers: { cookie, 'x-csrf-token': 'wrong' } });
-    expect([401, 403]).toContain(wrong.status);
-    void csrfToken;
+    expect(wrong.status).toBe(403);
+    expect((await fetch(base + '/api/v1/auth/me', { headers: { cookie } })).status).toBe(200);
   });
 
   test('logout with valid CSRF revokes session; reuse is denied', async () => {
@@ -127,7 +126,7 @@ test.describe('D03 auth (isolated test DB only)', () => {
     const login = await post('/api/v1/auth/login', { email: 'manager@test.local', password: PASSWORD });
     const cookie = cookieOf(login);
     const token = cookie.split('=')[1];
-    await pool.query("UPDATE sessions SET expires_at = now() - interval '1 minute' WHERE token_hash = encode(sha256($1::bytea), 'hex')", [Buffer.from(token)]);
+    await pool.query("UPDATE sessions SET expires_at = now() - interval '1 minute' WHERE token_hash = $1", [hashToken(token)]);
     expect((await fetch(base + '/api/v1/auth/me', { headers: { cookie } })).status).toBe(401);
   });
 
@@ -158,4 +157,3 @@ test.describe('D03 auth (isolated test DB only)', () => {
   });
 });
 
-void readFileSync;
