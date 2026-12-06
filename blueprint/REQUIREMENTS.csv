@@ -1,0 +1,852 @@
+id,section,source_line,core_or_optional,screens,text
+REQ-0001,MISSION,L1,core,,AMBER BISTRO 360 — COMPLETE 3D RESTAURANT WEBSITE MASTER PROMPT
+REQ-0002,MISSION,L2,core,,"Version 1.0 | Research baseline: 6 December 2026 | Web, mobile and desktop"
+REQ-0003,MISSION,L3,core,,Working brand: Amber Bistro (editable; replace with the actual restaurant name).
+REQ-0004,MISSION,L6,core,,"Act as a senior full-stack web engineer, Three.js developer, product designer, restaurant operations specialist, database engineer, accessibility engineer, security reviewer and QA lead."
+REQ-0005,MISSION,L6,core,,"Build a complete restaurant website that feels like entering a real restaurant, choosing a table, viewing food floating in an interactive 3D holographic menu and ordering without leaving the experience."
+REQ-0006,MISSION,L6,core,,"Make the environment creative, stylized, attractive and deliberately achievable with AI-generated code and simple geometry."
+REQ-0007,MISSION,L6,core,,"Do NOT attempt photorealism, humans, animated chefs, crowd simulation, complex physics or cinematic ray tracing."
+REQ-0008,MISSION,L6,core,,"The 3D experience is an enhancement to a real, accessible restaurant business website, not a game or an image pretending to be interactive."
+REQ-0009,MISSION,L6,core,,"Use one coherent product, one source of menu/order/reservation truth, one design system."
+REQ-0010,MISSION,L6,core,,The customer experience and staff operations must be connected to a real backend for production.
+REQ-0011,MISSION,L6,core,,A local demo may be delivered first but must be unmistakably labeled as a demo and cannot claim to take actual restaurant orders or bookings.
+REQ-0012,A,L9,core,,"Inspect the existing repo, tree, dependencies, lockfile, tests, assets, deployment and current working workflows before editing."
+REQ-0013,A,L9,core,,"If an existing production site is present, make a separate branch/copy before changes; never overwrite the original."
+REQ-0014,A,L9,core,,"If no Git, make a safe local snapshot."
+REQ-0015,A,L9,core,,"Do not commit secrets, credentials, personal data or huge generated assets."
+REQ-0016,A,L9,core,,Do not publish or push without authorization.
+REQ-0017,A,L10,core,,"First produce an implementation blueprint: complete screen catalog, route map, UI wireframes, action registry, state machines, schema, permissions, test plan and requirements trace."
+REQ-0018,A,L10,core,,The phase B00–B11 gates must pass before implementing production screens.
+REQ-0019,A,L10,core,,Do not merely print plans in chat; create persistent files.
+REQ-0020,A,L11,core,,Execute one microtask at a time.
+REQ-0021,A,L11,core,,"Each microtask should have one observable result, normally 1–3 source files (plus tests/docs) and an explicit test."
+REQ-0022,A,L11,core,,"Split every phase below into smaller tasks as needed; assign stable IDs such as D12.01, D12.02."
+REQ-0023,A,L11,core,,Do not attempt an entire site in one generation.
+REQ-0024,A,L12,core,,"Before every microtask read docs/NEXT_TASK.md, relevant phase/requirements, relevant interface contracts and current files, not a huge duplicated history."
+REQ-0025,A,L12,core,,"Read the entire master in chunks during planning, index requirements and reference their IDs."
+REQ-0026,A,L12,core,,"If using a small model, never paste the full prompt repeatedly: use a bounded 4–8k token context only if the model and runner can handle it."
+REQ-0027,A,L12,core,,"Read targeted file sections, output small patches, use a fresh context after saving progress."
+REQ-0028,A,L12,core,,No parallel edits on overlapping files.
+REQ-0029,A,L13,core,,"Define test before implementation, inspect existing behavior, write minimal correct code, run relevant tests/lint/build, inspect resulting UI where possible, fix failures, save evidence, then move automatically to the next ready task if the agent actually supports a loop."
+REQ-0030,A,L13,core,,Otherwise stop at a checkpoint and resume with CONTINUE.
+REQ-0031,A,L13,core,,Never pretend to continue asynchronously.
+REQ-0032,A,L13,core,,"Maximum three materially different repair attempts per blocker before recording exact error, logs, attempted fixes and dependencies; continue only independent work."
+REQ-0033,A,L13,core,,Do not silently weaken requirements.
+REQ-0034,A,L14,core,,Every feature must trace requirement -> screen/action -> domain operation -> authorized API -> database/state change -> test.
+REQ-0035,A,L14,core,,"For pure display actions, explicitly record N/A for data mutation."
+REQ-0036,A,L14,core,,"Every icon, card, chip, tab, link, 3D hotspot, keyboard shortcut, gesture, modal and notification action must work or be absent."
+REQ-0037,A,L14,core,,"No dummy checkout, dead buttons, broken routes, fake reviews, fabricated stock, fake paid state, fake live ETAs, fake reservations, fake data in production, or success toast before the authoritative operation succeeds."
+REQ-0038,A,L15,core,,"Keep customer and admin UI separated, consistent, responsive and accessible."
+REQ-0039,A,L15,core,,"Do not use a 3D canvas for required form fields, menu text, keyboard focus, checkout or critical information."
+REQ-0040,A,L15,core,,Use real semantic HTML.
+REQ-0041,A,L15,core,,"Support touch, mouse, keyboard, screen readers, reduced motion and no-WebGL fallback."
+REQ-0042,A,L15,core,,"Do not require VR headset, native app, high-end GPU, WebGPU or downloads beyond normal web assets."
+REQ-0043,A,L16,core,,"Do not sacrifice core ordering, usability, security or accounting to achieve visual polish."
+REQ-0044,A,L16,core,,"Never add gratuitous particles, blur, heavy shadow maps, real-time mirrors, complex water, thousands of meshes or continuous render loops on static pages."
+REQ-0045,A,L16,core,,Test on actual mid-range Android and iOS when available.
+REQ-0046,A,L16,core,,"Avoid paid assets, paid SDKs, paid hosting or payment activation unless approved."
+REQ-0047,A,L16,core,,Open-source dependencies must have compatible licenses.
+REQ-0048,A,L16,core,,Real deployment/transactions may incur costs; disclose rather than promise free forever.
+REQ-0049,A,L17,core,,"All business details, names, location, menu, prices, taxes, offers, currency, language, open hours, service modes, capacity and contact details are editable by authorized staff."
+REQ-0050,A,L17,core,,Seed examples must be marked demo; production must start with owner-reviewed data.
+REQ-0051,A,L17,core,,No invented legal or nutritional claims.
+REQ-0052,A,L17,core,,Do not assume a fixed tax percentage.
+REQ-0053,A,L17,core,,"India defaults: INR, Asia/Kolkata, English/Hindi; owner can configure."
+REQ-0054,A,L17,core,,Food safety/allergen data must come from restaurant staff.
+REQ-0055,A,L18,core,,"Treat prices, totals, customer permissions, discount eligibility, stock, kitchen availability, payment and booking confirmation as server-owned data."
+REQ-0056,A,L18,core,,Recompute on server with exact integer minor units (paise).
+REQ-0057,A,L18,core,,"Never trust a browser-supplied total, role, status, table ID ownership or discount."
+REQ-0058,A,L18,core,,"Access controls apply on every request, not just navigation."
+REQ-0059,A,L18,core,,No backdoor admin or publicly writable database.
+REQ-0060,A,L19,core,,"Issued bills, accepted orders, paid records, stock movements and audit history are not silently edited or deleted."
+REQ-0061,A,L19,core,,"Use explicit authorized cancellation, amendments, refunds, credit notes or compensating adjustments."
+REQ-0062,A,L19,core,,Master items can be archived/restored; deletion only for dependency-free drafts with confirmation.
+REQ-0063,A,L19,core,,"Hide changes visibility, not historical totals or security."
+REQ-0064,A,L19,core,,Never use undo for committed payments without compensating server action.
+REQ-0065,A,L20,core,,Use honest state machines and concurrency controls.
+REQ-0066,A,L20,core,,"Repeated requests, retries, reloads and double clicks must not create duplicate orders, reservations, charges, refunds, stock deductions or tickets."
+REQ-0067,A,L20,core,,Implement durable idempotency and database constraints.
+REQ-0068,A,L20,core,,Do not confirm delivery or payment from a frontend callback alone.
+REQ-0069,A,L20,core,,Do not overbook tables or sell unavailable items.
+REQ-0070,A,L21,optional,,"Customer can browse anonymously, optionally create account; guest checkout and reservation should not force login."
+REQ-0071,A,L21,core,,Collect only necessary contact/address fields.
+REQ-0072,A,L21,core,,"Do not force signup, marketing opt-in, GPS, cookies or notification permission."
+REQ-0073,A,L21,core,,"Never put sensitive data in URLs, cache, analytics, logs or exported links."
+REQ-0074,A,L21,core,,Give appropriate account privacy/retention controls.
+REQ-0075,A,L22,core,,"Keep separate development, test and production environments."
+REQ-0076,A,L22,core,,"Never enable live payment keys, mail/SMS sending, real bookings, external ordering/POS or paid service until owner approves credentials and test results."
+REQ-0077,A,L22,core,,Never execute destructive database resets against production.
+REQ-0078,A,L22,core,,Treat user-generated content and imported files as untrusted.
+REQ-0079,A,L23,core,,"At the end of every microtask record actual commands, exit status, changed files, test IDs, pass/fail/not-run, screenshot paths (if captured), known limitations and next task."
+REQ-0080,A,L23,core,,Store logs concisely.
+REQ-0081,A,L23,core,,"Do not invent screenshots, metrics, token counts, commit IDs or passing tests."
+REQ-0082,A,L23,core,,"When a physical device or payment merchant account is unavailable, mark that acceptance gate pending with instructions."
+REQ-0083,A,L24,core,,"Deliver actual runnable source, working deployment configuration, seed data, migrations, docs, test evidence and a production readiness report."
+REQ-0084,A,L24,core,,"No claim of 100% bug-free, legal compliance or universal browser support."
+REQ-0085,A,L24,optional,,Finish all enabled core modules; optional features may be disabled only if the scope/owner decision and UI visibility are documented.
+REQ-0086,A,L24,core,,No inaccessible placeholder menus for disabled modules.
+REQ-0087,B,L27,core,,"Core release: responsive public site, 360° explorable stylized 3D restaurant, floating 3D dishes plus equivalent 2D menu, item modifiers, guest cart/checkout, dine-in verified table QR ordering, takeaway, configurable delivery, real order tracking, table reservations, staff console, kitchen display, menu/asset CRUD, hours/capacity, refunds/receipts, customer contact, basic business reports, security, SEO, accessibility, performance and deployment."
+REQ-0088,B,L27,optional,,"Optional features (behind feature flags, complete if enabled): payment gateway live mode, delivery partner, loyalty, verified reviews, events/catering, ingredient inventory, staff scheduling, multi-location, PWA installation, WebXR/AR."
+REQ-0089,B,L27,core,,"For features requiring business approval or external credentials, implement contracts and sandbox adapter first; expose no live claims until tested."
+REQ-0090,B,L27,core,,Core demo uses explicitly labeled simulated data/test payments; separate production build removes demo entry points.
+REQ-0091,B,L28,core,,"Default stack for a NEW project: TypeScript, React, Vite, React Router, CSS variables/design system, Three.js WebGLRenderer (WebGL2), one renderer/canvas for the immersive experience; prefer direct Three.js scene modules with React lifecycle integration for simplicity, or existing React Three Fiber if already installed and stable (do not mix two render systems)."
+REQ-0092,B,L28,core,,"Node.js LTS with lightweight Express REST API, PostgreSQL for production and test integration, checked SQL migrations (choose one migration library and pin), Zod or equivalent runtime validation, secure session cookies, server-side authorization."
+REQ-0093,B,L28,core,,"Use existing equivalent stack if already functional; write a decision record, do not blindly rewrite."
+REQ-0094,B,L28,core,,Frontend and API served same origin where practical.
+REQ-0095,B,L28,core,,"Use a single modular monolith initially; no microservices, game engine, mandatory cloud or custom physics."
+REQ-0096,B,L28,core,,Development Docker Compose may start local database/backend; document non-Docker alternatives.
+REQ-0097,B,L28,core,,"Storage adapter for public images/models and private attachments; local dev filesystem, authorized production object storage if needed."
+REQ-0098,B,L28,core,,Do not store binary assets as massive JSON/base64 in source.
+REQ-0099,B,L28,core,,"Local data adapters for preview, real server repository for production; no localStorage-only production commerce."
+REQ-0100,B,L28,core,,"Guest cart may use versioned localStorage/IndexedDB for non-sensitive selections; never store payment secrets, authentication tokens or unnecessary personal data there."
+REQ-0101,B,L29,core,,"Architecture layers: semantic React UI -> application actions/query cache -> typed API -> auth/validation -> use cases (pricing, inventory, reservation, fulfillment, payment) -> transactions/repositories -> DB."
+REQ-0102,B,L29,core,,"Separate 3D visual scene from menu, cart and order domain; scene selects stable item/table IDs and dispatches shared actions."
+REQ-0103,B,L29,core,,Use event/outbox for notifications or kitchen updates;
+REQ-0104,B,L29,core,,"SSE or polling with reconnection/backoff, no mandatory WebSocket for MVP."
+REQ-0105,B,L29,core,,Server time is authoritative; all absolute timestamps stored UTC; convert using business timezone; use explicit local service date for opening windows.
+REQ-0106,B,L29,core,,Use revision fields/ETags for concurrent admin edits.
+REQ-0107,B,L29,core,,"API errors use stable codes, field errors, correlation ID, retryability and safe messages."
+REQ-0108,B,L30,core,,"Suggested paths: src/routes/public, src/routes/staff, src/components, src/design, src/scene, src/scene/geometry, src/scene/foods, src/domain, src/api, src/state; server/routes, server/services, server/repositories, server/auth, server/payments, server/jobs, db/migrations, assets or public/media, tests/unit, tests/integration, tests/e2e, docs."
+REQ-0109,B,L30,core,,"Use package manager lockfile, .env.example (no secrets), npm scripts for dev/build/lint/typecheck/test/e2e/db:migrate/db:seed."
+REQ-0110,B,L30,core,,Version actual dependencies; verify compatibility and licenses before choosing.
+REQ-0111,B,L30,core,,"CI runs typecheck, lint, unit/integration, build and available browser tests on isolated test DB."
+REQ-0112,B,L30,core,,No unreviewed dependency upgrades mid-phase.
+REQ-0113,C,L33,core,,"The reference image communicates art direction, not required photorealism or a finished site."
+REQ-0114,C,L33,core,,"Build a stylized low-poly/soft-rounded 3D bistro, empty of people, with warm amber lights and cyan holographic interfaces."
+REQ-0115,C,L33,core,,The scene must genuinely respond to navigation.
+REQ-0116,C,L33,core,,Keep realistic proportions but simplified geometry.
+REQ-0117,C,L33,core,,"Default floor footprint 14m wide x 11m deep, ceiling 3.6m, y-up meters, central aisle >= 1.5m; actual dimensions configurable and not represented as measured real premises unless verified."
+REQ-0118,C,L33,core,,"Example coordinate system x=-7..7, z=-5.5..5.5, floor y=0."
+REQ-0119,C,L33,core,,Door/entrance at z=5.5.
+REQ-0120,C,L33,core,,"Rear counter centered x=0,z=-4.7."
+REQ-0121,C,L33,core,,"Left window wall x=-7, right wall with booth seating."
+REQ-0122,C,L33,core,,"Four regular two/four-seat tables on left/right at x=±3.6,z=-1.2 and 2.3; two booths near rear corners where layout allows."
+REQ-0123,C,L33,core,,Keep paths unobstructed.
+REQ-0124,C,L33,core,,Add table IDs T01–T06 (actual IDs stable and separately configurable).
+REQ-0125,C,L33,optional,,"Scene zones entrance, main dining, booth corner, counter and optional small patio only if physically plausible."
+REQ-0126,C,L33,core,,No off-map destinations or inaccessible walk markers.
+REQ-0127,C,L34,core,,"Furniture recipes: floor one plane or thin box with simple baked tile texture, walls thin boxes, ceiling plane and beams, windows translucent or opaque tinted panes (no real-time reflections), tables cylinder/box tops on pedestal or legs, chairs rounded boxes/cylinders, benches simple cushions, counter stacked boxes with slatted trim or baked texture, shelves boxes with colored cylinders/bottles, pendant fixtures emissive disks or cones, planters cylinders with stylized leaf planes/spheres, plates thin cylinders, cups hollow-looking cylinders, decorative framed food art using licensed or owned images."
+REQ-0128,C,L34,core,,"Reuse geometries/materials; repeated chairs, table legs, wall slats and decorative items can be instanced or merged where appropriate."
+REQ-0129,C,L34,core,,Use matte materials with restrained roughness/metalness.
+REQ-0130,C,L34,optional,,"Lighting: hemisphere/ambient, one directional light, limited local light sources, emissive strips and simple contact shadows; optional single small shadow map on high quality."
+REQ-0131,C,L34,core,,No ray tracing or heavy screen-space reflection.
+REQ-0132,C,L34,core,,Background city/garden represented by gradients or simple flat images/low-poly geometry.
+REQ-0133,C,L34,core,,"Brand sign using DOM, texture or simple geometry; never generate a text-heavy texture that replaces accessible content."
+REQ-0134,C,L34,core,,"Scene data-driven so layouts can be regenerated from JSON, not manually edit thousands of vertices."
+REQ-0135,C,L34,core,,Use seeded procedural placement to produce stable visuals.
+REQ-0136,C,L34,core,,All furniture collision bounds defined.
+REQ-0137,C,L35,core,,"Camera: first-person viewpoint at y=1.55m, 360° yaw around vertical axis, pitch clamped approximately ±65° to avoid flipping, FOV 60° default adjustable 45–80°; scroll/pinch adjusts FOV, not browser zoom trapping."
+REQ-0138,C,L35,core,,Do not use orbit controls that circle the entire room from outside.
+REQ-0139,C,L35,optional,,"Mouse/touch drag rotates view; keyboard arrows/WASD optional with clear focus, no interception in inputs or modal; touch directional pad plus drag; click/tap accessible waypoint to move along collision-safe segments, smooth 350–700ms with reduced-motion instant alternative."
+REQ-0140,C,L35,core,,Use named camera anchors in JSON with position and yaw/pitch.
+REQ-0141,C,L35,core,,"Build explicit navigation graph with safe corridors, raycast only pickable objects; distinguish drag from tap threshold."
+REQ-0142,C,L35,core,,"Mobile scroll can escape canvas; immersive mode only when entered, no forced pointer lock."
+REQ-0143,C,L35,core,,"Camera never exits walls/ceiling, clips through furniture or teleports into a table."
+REQ-0144,C,L35,core,,"Seated view anchors beside/at each table, y≈1.15m; back to nearest safe aisle."
+REQ-0145,C,L35,optional,,"360° means actual full yaw from a viewpoint; optional bird's-eye map is a separate view, not the default."
+REQ-0146,C,L35,core,,"Provide reset view, fullscreen with browser support check, leave fullscreen, pause animation, toggle sound (off by default; user gesture), quality auto/low/medium/high, 2D mode, map/hotspot toggle, location names, help."
+REQ-0147,C,L35,core,,"Fullscreen unsupported: omit or explain, no fake success."
+REQ-0148,C,L35,optional,,No permission request for device orientation by default; optional gyro if implemented and granted; always have manual controls.
+REQ-0149,C,L35,core,,Pause rendering when tab hidden or tour closed.
+REQ-0150,C,L35,core,,"Restore location when navigating back, without reloading cart."
+REQ-0151,C,L36,core,,"Hotspots: table ID, occupancy/capacity and actual booking status from backend only when user supplies a time/party size; otherwise show neutral 'Explore table', not falsely 'available now'."
+REQ-0152,C,L36,core,,"Table click opens table card with capacity, zone, accessibility/seating notes, View from seat, Reserve (preselect table preference not guaranteed), Dine-in menu (browse; actual table ordering requires verified QR/session), Close."
+REQ-0153,C,L36,core,,Floor arrows move camera; counter hotspot opens menu; sign opens about/hours; map markers select zone.
+REQ-0154,C,L36,core,,All hotspots duplicated in a semantic list usable by keyboard and assistive tech.
+REQ-0155,C,L36,optional,,"Minimap uses lightweight 2D SVG from same scene layout, shows position and heading, zoom/reset optional."
+REQ-0156,C,L36,core,,No people in scene or promotional UI.
+REQ-0157,C,L36,core,,"Real restaurant photos only if supplied and licensed, distinguish illustrative virtual layout."
+REQ-0158,D,L39,core,,"Use a central 'Food Showcase' anchored in front of camera when opened (roughly 1.7–2.2m from seated or standing viewpoint), not an unrelated huge visual panel blocking all navigation."
+REQ-0159,D,L39,core,,Pause locomotion while focused on dish; close returns exact camera position.
+REQ-0160,D,L39,optional,,"Build one visible primary 3D dish on floating plate, optional two simplified preview silhouettes/thumbnails, not three expensive renderers."
+REQ-0161,D,L39,core,,"Render actual geometry, not a static photo pretending to rotate."
+REQ-0162,D,L39,optional,,A shallow emissive cyan ring/platform and a subtle translucent cylinder/outline create hologram illusion; optional sparse scanline via CSS/shader with reduced motion off.
+REQ-0163,D,L39,core,,Primary dish opaque and appetizing warm palette; avoid making food itself unreadable blue wireframe.
+REQ-0164,D,L39,core,,"Real HTML item title, image alternative, dietary text, allergen info, price and buttons positioned outside/over canvas with CSS, accessible focus."
+REQ-0165,D,L39,optional,,"Choose categories in bottom dock, swipe/arrow through dishes in category, select search result, favourite toggle if enabled, reset model orientation, pause rotation, zoom control (bounded), drag to rotate model independent of camera, view 2D photo, full details, Customize, Add to cart."
+REQ-0166,D,L39,core,,"Show quantity stepper (min 1, max server policy), displayed starting price vs configured total, clear stock/time restrictions."
+REQ-0167,D,L39,core,,Hover is enhancement; no required hover on mobile.
+REQ-0168,D,L39,core,,"Open menu from top nav, counter, table or direct URL /menu?view=3d&item=slug."
+REQ-0169,D,L39,core,,All paths operate on shared menu/cart store.
+REQ-0170,D,L39,core,,"Change category or selected item with short 160–250ms fade/slide, keep previous model until next loads or show low-cost fallback."
+REQ-0171,D,L39,optional,,"Idle float amplitude 0.04–0.08m, 3–4s loop, optional slow yaw ~15°/s; disable on drag, reduce motion, low power or offscreen."
+REQ-0172,D,L39,core,,"Add to cart animates a small icon/confirmation toward cart without blocking, screen reader live announcement; wait for cart state update."
+REQ-0173,D,L39,core,,Model errors never block ordering.
+REQ-0174,D,L39,core,,Show 'Illustrative 3D preview; actual presentation may vary' when appropriate.
+REQ-0175,D,L40,core,,"Procedural dish factory: stable schema {type, scale, plate, palette, toppings, variants, seed}; use primitive geometries and repeatable functions; share materials; do not bake UI text into assets."
+REQ-0176,D,L40,core,,Mandatory first 8 sample dishes (owner can replace):
+REQ-0177,D,L41,core,,"- Pizza: flattened crust cylinder with browned torus edge, cheese disc, tomato discs, basil leaves; slices via wedge geometry only if needed; customization toggles matching topping meshes when visually supportable."
+REQ-0178,D,L42,core,,"- Burger: upper half-sphere bun, lower flattened cylinder, lettuce wavy ring, patty cylinder, cheese thin rotated square, tomato discs, small sesame ellipsoids instanced."
+REQ-0179,D,L42,core,,Veg patty sample; actual dietary classification from verified catalog.
+REQ-0180,D,L43,core,,"- Paneer tikka: 6 rounded cubes with simple grill stripes/seasoning, alternating capsicum/onion shapes on plate or skewers, garnish."
+REQ-0181,D,L44,core,,- Biryani: shallow bowl and mound of many low-cost instanced rice grains (cap count ~150–250) with vegetables and herbs; no thousands of unique meshes.
+REQ-0182,D,L44,core,,Use textured mound on low mode.
+REQ-0183,D,L45,core,,"- Pasta: short curved tubes or low-segment cylinders instanced, sauce-colored material, basil leaves and cheese flecks."
+REQ-0184,D,L45,core,,"Cap count; choose one procedural recipe, not physics simulation."
+REQ-0185,D,L46,core,,- Dosa: thin folded cone/rolled sheet and two small bowls for chutney and sambar.
+REQ-0186,D,L47,optional,,"- Cake: wedge of layered cylinders/boxes, icing band, garnish and optional scoop using low-segment sphere."
+REQ-0187,D,L48,core,,"- Coffee/mocktail: cup or glass cylinder with opaque beverage surface, handle torus segment, straw/simple foam disc; don't rely on expensive transparent liquid simulation."
+REQ-0188,D,L49,optional,,"Additional items use template family (sandwich, bowl, noodles, fries, soup, ice cream) or optional owner-supplied GLB/glTF."
+REQ-0189,D,L49,core,,Every live item has either verified 3D asset or clearly labeled 2D fallback; never silently display wrong dish.
+REQ-0190,D,L49,core,,"Admin mapping selects recipe and config, previews rotate/scale/origin, uploads licensed GLB plus cover image, removes/replaces asset with confirmation, validates file size/mime and model bounds, records source/license/alt text."
+REQ-0191,D,L49,core,,"Use lazy loading, cancellation and caching."
+REQ-0192,D,L49,optional,,Optional GLTFLoader and KTX2/mesh compression where actually supported; do not require external models or Blender to build core.
+REQ-0193,D,L49,core,,No arbitrary embedded script or remote model URL allowed.
+REQ-0194,D,L49,core,,"Scale models to a consistent display bounding box, preserve aspect ratio and stable lighting, center on plate."
+REQ-0195,D,L49,core,,Dispose models when changing scene and references no longer used.
+REQ-0196,D,L49,core,,Do not generate false nutritional data from mesh or image.
+REQ-0197,E,L52,core,,"Brand: warm amber/cream and deep charcoal; restrained cyan for holograms, green for verified positive states, red for errors, amber for pending."
+REQ-0198,E,L52,core,,"Example tokens: background #111318, surface #1C2028, paper #F8F3EA, gold #E8AE58, cyan #58DCE7, foreground #F6F2EA, muted #A9B1BD; verify contrasts and adjust."
+REQ-0199,E,L52,optional,,Use system font or licensed locally hosted sans; optional serif headings on public marketing.
+REQ-0200,E,L52,core,,No remote font required.
+REQ-0201,E,L52,core,,"4/8px spacing scale, radius 10/16/24, subtle elevation, minimum 44px practical touch target, WCAG 2.2 AA target and visible focus."
+REQ-0202,E,L52,core,,"Motion durations 120–180ms press/hover, 180–250ms panel, 250–350ms modal, 350–700ms camera; honor prefers-reduced-motion and app override."
+REQ-0203,E,L52,core,,"No artificial loading delay, blocking splash, scroll hijack, excessive glowing text."
+REQ-0204,E,L52,core,,Toast with clear text and appropriate live region; critical errors inline persist.
+REQ-0205,E,L52,core,,"Skeleton only when loading, no fake status."
+REQ-0206,E,L52,core,,"Use standard buttons, links, labeled inputs and accessible dialogs; keyboard Escape closes top layer, focus trap/restore, back navigation works, unsaved edits confirmation, no disappearing close button."
+REQ-0207,E,L52,optional,,Dark immersive mode and optional light reading mode; staff UI defaults professional light with dark toggle.
+REQ-0208,E,L53,core,,"Desktop (>=1200px): header ~68px, logo left, Home / Explore 360 / Menu / Reserve / About / Contact center, right search, cart badge, account."
+REQ-0209,E,L53,core,,Order CTA visible.
+REQ-0210,E,L53,optional,,"Public home hero includes preview/poster with 'Enter 360° restaurant' and 'Browse menu' side by side, today's actual hours and service modes, featured dishes, how ordering works, restaurant information, genuine photos/reviews if enabled, footer."
+REQ-0211,E,L53,core,,"Immersive route: canvas fills available viewport under header; left slim vertical controls (view/map, help, sound, quality, exit), bottom center zone dock + camera directional pad, center floating dish when menu active, right drawer 320–380px for item detail or cart, not both covering scene."
+REQ-0212,E,L53,core,,Drawer close and collapse.
+REQ-0213,E,L53,core,,Bottom category dock horizontally scrollable if necessary; top/floating controls remain clear of safe areas.
+REQ-0214,E,L53,core,,"Use one overlay stack, z-index tokens, no overlapping controls."
+REQ-0215,E,L53,core,,"Staff: 240px sidebar (collapse to icons with labels), sticky top bar breadcrumb, location, staff profile, search, notifications; content tables and detail panels."
+REQ-0216,E,L53,core,,Kitchen screen has full-width high-contrast station columns with large controls.
+REQ-0217,E,L54,core,,"Tablet (768–1199px): header shorter; navigation condensed, cart/account retained."
+REQ-0218,E,L54,core,,"Tour overlays collapse into a bottom sheet or right sheet depending orientation, map collapsible."
+REQ-0219,E,L54,core,,"Grid 2–3 columns, tables scroll horizontally with clear first column or card alternative."
+REQ-0220,E,L54,core,,Staff sidebar collapsible.
+REQ-0221,E,L54,core,,"Phone (320–767px): header 56px with logo, cart badge, menu button; nav drawer lists Home/Explore/Menu/Reserve/About/Contact/My Orders/Settings; sticky bottom public action row Menu, Explore, Cart, Reserve as appropriate."
+REQ-0222,E,L54,core,,Do not force mobile users into 3D;
+REQ-0223,E,L54,core,,"2D menu default if low capability, with explicit 3D option."
+REQ-0224,E,L54,core,,"On immersive screen keep canvas full-width, small top controls, compact map toggle, bottom zone strip, thumb-friendly rotate/move buttons; menu/item/cart as accessible bottom sheets max ~80–90vh with drag handle plus explicit Close, scroll content, sticky Add to cart."
+REQ-0225,E,L54,core,,On narrow screens show one item at a time; avoid side panels taking entire width accidentally.
+REQ-0226,E,L54,core,,"Respect browser safe areas, dynamic viewport, virtual keyboard, text zoom, landscape, orientation change, iOS viewport quirks."
+REQ-0227,E,L54,core,,No horizontal overflow of public content at 320px.
+REQ-0228,E,L54,core,,Screen reader users can choose standard menu/zone list directly.
+REQ-0229,F,L57,core,,Use IDs below.
+REQ-0230,F,L57,core,,"For every listed button produce registry row with placement, label, icon, role, visibility, enabled condition, inputs, validation, destination, data mutation, permission, confirmation, loading, success/error, keyboard/touch, motion, analytics if consented, test ID."
+REQ-0231,F,L57,core,,"Every route handles loading, empty, error, retry, offline/stale, permission, invalid link, unavailable and not found states as applicable."
+REQ-0232,F,L57,core,,"Modal stacking: only one actionable modal at a time; confirm before discarding dirty fields; preserve return URL, focus and cart."
+REQ-0233,F,L58,core,P01 P02 P03 P09,"P01 / HOME: header links above; primary Enter 360 -> P02, Browse menu -> P03, Reserve -> P09."
+REQ-0234,F,L58,core,P04,Hero uses optimized image/illustration and no blocking canvas; featured item cards open P04; quick Add only for no-required-modifier item else P04.
+REQ-0235,F,L58,optional,P16,"Hours label from service config, location/contact anchors, optional event cards -> P16."
+REQ-0236,F,L58,core,,"Footer menu, reservations, hours, address, call, email, social URLs only if configured, terms/privacy/cancellation/refund/accessibility."
+REQ-0237,F,L58,core,,Don't show fabricated ratings/testimonials.
+REQ-0238,F,L58,core,,Scroll to sections with reduced motion.
+REQ-0239,F,L59,core,P02,"P02 /explore: camera controls, map toggle, zone buttons, table hotspots, menu open, reset view, sound mute, quality selector, fullscreen, help, 2D switch, Back."
+REQ-0240,F,L59,core,P05 P06 P07,"Menu overlay P05, table card P06, cart drawer P07, exit confirmation only if losing unsaved customization; cart persists."
+REQ-0241,F,L59,core,,"If WebGL unsupported/context lost/asset failure, show nonblocking fallback with zone cards/static images, conventional menu and Reserve."
+REQ-0242,F,L59,core,,Never require walking to reach order flow.
+REQ-0243,F,L60,core,P03,"P03 /menu: top heading/open status, search input with clear and debounce, category tabs/chips (All, starters, main, pizza, beverages, desserts etc from DB), diet filters veg/nonveg/vegan as verified, allergen preference filter clearly not guarantee, sort recommended/price/name, toggle 2D/3D, list/grid."
+REQ-0244,F,L60,optional,,"Each card image/alt, item title, short description, price/from-price, dietary label, sold-out/time badge, optional verified rating, View details/3D, Add or Customize; category empty message + reset filters."
+REQ-0245,F,L60,optional,,"Search name, synonyms, category and ingredients where verified; no filtering out allergens as safety guarantee."
+REQ-0246,F,L60,core,,Pagination/infinite list with accessible load more.
+REQ-0247,F,L60,core,,Item deeplink /menu/:slug; show removed/archived item unavailable and browse alternatives.
+REQ-0248,F,L61,optional,P04,"P04 /menu/:slug or item sheet: hero image or 3D preview, title, size/serving, ingredient/allergen details, cross-contact caveat, verified dietary tags and nutrition if supplied/required, price breakdown; select variant radio, required/optional modifier groups (min/max, counts, disabled choices), spice level if offered, remove/add ingredients only among kitchen-approved options, free-text notes with length limit and safety caveat, +/- quantity, total, Add to Cart/Update Cart, Cancel/Back, Favourite (if enabled)."
+REQ-0249,F,L61,core,,Changes to modifiers recompute displayed total and preview where supported; server validates.
+REQ-0250,F,L61,core,,Do not promise allergen-free preparation based on notes.
+REQ-0251,F,L61,core,,"If out of stock or outside service time disable Add, show reason/alternative."
+REQ-0252,F,L61,core,,On edit cart line preserve original until save.
+REQ-0253,F,L61,core,,Missing 3D model uses image.
+REQ-0254,F,L61,core,,Keyboard controls and live price announcement.
+REQ-0255,F,L62,core,P05,"P05 floating menu: central rotating plate, item title/price/serving, category dock, Previous/Next, Search opens accessible list, Rotate/reset/zoom/pause, Details/Customize, quantity, Add to cart, View 2D, Close."
+REQ-0256,F,L62,core,,On mobile sheet includes same functions; touch rotation does not move room camera; scene restores focus and camera on exit.
+REQ-0257,F,L62,core,,Exact behavior in section D.
+REQ-0258,F,L62,core,P05,P05 never owns independent cart or prices.
+REQ-0259,F,L63,core,P06,"P06 table card: table label and zone, seats, accessibility notes, illustrative layout disclaimer;"
+REQ-0260,F,L63,core,P03 P05 P09,"Explore seat, Reserve this table preference -> P09 with table prefill, Browse menu -> P05/P03;"
+REQ-0261,F,L63,core,,"Start dine-in order only with verified table session (otherwise prompt scan/enter approved table code), close."
+REQ-0262,F,L63,core,,Status unavailable only when backed by scoped reservation/occupancy data; no customer identity disclosure.
+REQ-0263,F,L63,core,,Do not leak staff floor occupancy details unnecessarily.
+REQ-0264,F,L64,core,P04 P07,"P07 /cart or drawer: lines image/name/variant/modifiers/notes/quantity/price, edit -> P04, increment/decrement, remove (undo only before submission), clear cart confirmation, restore unsent cart, coupon input apply/remove, mode selector (Dine-in, Pickup, Delivery), branch selector if multiple locations, summary subtotal/discount/tax/fees/total, Continue browsing, Checkout."
+REQ-0265,F,L64,core,,"Revalidate availability/price/coupon with server on checkout; show changed lines and accept new quote, remove unavailable items or edit."
+REQ-0266,F,L64,core,,Switching mode/branch triggers revalidation and explicit explanation.
+REQ-0267,F,L64,core,,Empty cart CTA; invalid coupon inline; loading locks only relevant action.
+REQ-0268,F,L64,core,,Preserve cart through reload without personal info.
+REQ-0269,F,L64,core,,Cart count is actual total item quantity.
+REQ-0270,F,L65,optional,P08,"P08 /checkout: step sections or single responsive page; contact name/phone/email (minimum needed, validate and explain), service mode, verified table session OR pickup time/location OR delivery address/pincode/instructions/contactless option, ASAP/scheduled slot, notes, coupon summary, payment method (cash/pay at counter or configured online provider), terms/refund policy acknowledgement if required, optional unchecked marketing consent, server quote expiry and breakdown, Place order with double-click protection."
+REQ-0271,F,L65,core,,Edit links return to corresponding section without losing values.
+REQ-0272,F,L65,core,,Server creates order atomically with idempotency; payment initiation and order ID handled separately.
+REQ-0273,F,L65,core,,"If offline show not submitted, keep cart, no queue for auto-submit money/booking without explicit user action."
+REQ-0274,F,L65,core,,Show failure/retry by same key; unknown outcome query status.
+REQ-0275,F,L65,core,,Payment pending page with refresh/retry safe flow; never create a second order due to lost response.
+REQ-0276,F,L65,core,,Payment success only server-confirmed.
+REQ-0277,F,L65,core,P10,Confirmation -> P10; cancel checkout returns to cart; pending order link retained via safe token/session.
+REQ-0278,F,L66,optional,P09,"P09 /reserve: branch/date/time zone/party size/time selection, available slots via backend, preference for zone/table, accessibility/occasion notes optional, minimal contact details, policy and deposit if approved, review summary, Confirm reservation, Cancel/back."
+REQ-0279,F,L66,optional,,"Date changes reload availability, disabled past/out-of-hours/sold-out slots, alternate slots/waitlist if supported."
+REQ-0280,F,L66,core,,"Table map based on current quote but server assignment final; hold countdown when used, expiration releases table, preserve form, reselect."
+REQ-0281,F,L66,core,,Bookings overlap check includes duration/buffer and assigned combination.
+REQ-0282,F,L66,core,,"Confirmation reference + Manage booking, add to calendar via .ics if useful, contact details, policy."
+REQ-0283,F,L66,core,,Modify/cancel through authenticated or secure high-entropy token link; re-check availability and policy atomically; failed change preserves original booking.
+REQ-0284,F,L66,core,,No fake booking confirmations.
+REQ-0285,F,L67,core,P10,"P10 /orders/:publicRef: secure guest access token/session or signed-in owner of order only, status timeline, order number, date, branch, mode, items and immutable price breakdown, payment state, actual ETA range if known, pickup address/verified table, contact support, Receipt download/print, eligible Cancel request, Reorder (revalidate current menu), Refresh and connection indicator."
+REQ-0286,F,L67,core,,Status updates SSE or polling with backoff; reconnect and reload authoritative state.
+REQ-0287,F,L67,core,,No arbitrary 'driver GPS' or fake progress timer.
+REQ-0288,F,L67,core,,Payment retry only if eligible; refunds display actual pending/confirmed amount.
+REQ-0289,F,L67,core,,Show invalid token generic error not another customer's data.
+REQ-0290,F,L68,core,P11,"P11 /my-orders: signed-in history filters date/mode/status, pagination, Open order, Receipt, Reorder, eligible review; guest track by secure link, do not allow guessable order-number lookup alone."
+REQ-0291,F,L68,optional,P12,"P12 /account: sign in, sign up if enabled, verify contact via approved provider if configured, logout, profile edit, saved addresses CRUD, favourites add/remove, notification preferences, privacy access/delete request, password change/reset (real token flow, no fake OTP)."
+REQ-0292,F,L68,core,,Guest may skip.
+REQ-0293,F,L68,core,,Address delete requires confirm if appropriate; cannot change historical order address.
+REQ-0294,F,L68,core,,Delete account explains retention requirements and revokes sessions; historical financial records preserved/anonymized as law permits.
+REQ-0295,F,L68,core,P13,"P13 /my-reservations: upcoming/past, detail, Modify/Cancel as policy allows, calendar, contact, waitlist status; guest manage through secure link."
+REQ-0296,F,L68,core,P14,"P14 /about: restaurant story, genuine images, accessibility/facilities, address, hours, special closures, real contact links, CTA menu/tour/reserve."
+REQ-0297,F,L68,optional,P15,"P15 /contact: call/email, optional map link using actual owner coordinates/address, contact form with subject/message/contact and privacy, real submission record and spam protection; success only after save."
+REQ-0298,F,L68,optional,P16,"P16 /events (optional): event list, filters, details/catering request with date/headcount/budget/contact, not confirmed until staff accepts; hide if disabled."
+REQ-0299,F,L68,optional,P17,"P17 /offers (optional): genuine coupons, eligibility, terms, copy/apply code; no fake urgency."
+REQ-0300,F,L68,core,P18,"P18 /faq and policy pages: allergen notice, service modes, reservation/cancellation/refund, delivery, payment, privacy, terms, accessibility, actual owner-reviewed content."
+REQ-0301,F,L68,core,P19,"P19 /offline-or-error: 404, offline, API failure, no WebGL, maintenance; link Home/Menu, retry, contact; keep cart; no dead end."
+REQ-0302,F,L68,optional,P20,"P20 QR entry /table/:token: validate high-entropy table QR or rotating session token on server, show branch/table, confirm location, optional staff-activated short session/code, Join session, browse menu, add to cart, submit dine-in order."
+REQ-0303,F,L68,core,,Invalid/expired/revoked/table disabled shows clear recoverable error.
+REQ-0304,F,L68,core,,Public virtual table selection is not authorization to send live dine-in orders.
+REQ-0305,F,L68,optional,,QR scan via phone camera app/browser URL; optional in-browser scanner only with permission and fallback.
+REQ-0306,F,L68,core,,"QR does not prove physical presence by itself; staff verification/activation policy, rate limiting and abuse handling required."
+REQ-0307,F,L68,core,,Multiple guests can submit independent rounds linked to session; no overwrite of other guests' carts.
+REQ-0308,F,L68,core,,"Waiter request and Request bill only if verified session and staff workflow exists, throttled, visible status."
+REQ-0309,F,L68,optional,P21,"P21 optional accessibility/settings: language, reduce motion, sound, quality, 2D default, cookie preference, data-saver; persist non-sensitive preferences and reset."
+REQ-0310,F,L71,optional,A01,"A01 /staff/login: credentials, password reset if supported, show/hide password, error/lockout, MFA for admin if implemented, no default credentials in production."
+REQ-0311,F,L71,core,A02,"A02 dashboard: actual daily/weekly/custom range, branch, gross sales/net/refunds/confirmed collections/orders/avg order value/open bookings/stock alerts; card click filtered list, refresh, export authorized report."
+REQ-0312,F,L71,core,,"Distinguish pending payments, unpaid, cancelled; show currency/time basis and comparisons, no fake trends."
+REQ-0313,F,L71,core,A03,"A03 Orders board: filters branch, service mode, status, date, search reference/contact (permission limited); tabs New/Accepted/Preparing/Ready/Served/Picked up/Out for delivery/Completed/Cancelled/All; list/table, live refresh indicator, card detail, Accept/Reject reason, change prep ETA, assign station/staff, mark ready, serve/hand over/dispatch, cancel request, receipt, contact, refund permission, bulk actions only safe compatible states."
+REQ-0314,F,L71,core,A04,"A04 order detail: immutable line snapshots, modifier/notes/allergy flags visible to authorized staff, payment history, customer contact masked by role, timeline/audit, add permitted extra round/item or amendment with reprice and confirmation, reject unavailable item with customer consent/refund path, cancel eligible line/order, print KOT/reprint same reference, receipt, refund partial/full if permitted, staff notes internal vs public."
+REQ-0315,F,L71,core,,No direct delete of accepted order.
+REQ-0316,F,L72,optional,A05,"A05 Kitchen display (/staff/kitchen): station filters, columns Queued/Cooking/Ready, order cards with age from actual timestamps, table/pickup/delivery and due time, quantities/modifiers/allergy notes, Start, Mark item ready, Mark whole ticket ready only if all items ready or explicit manager override with audit, Recall mistaken completion with reason/state check, priority flag only authorized, optional sound off until user action, reconnect indicator, print fallback."
+REQ-0317,F,L72,core,,No prices/contact unless role authorized.
+REQ-0318,F,L72,core,,Reprints not new food tickets.
+REQ-0319,F,L72,core,A06,"A06 Floor & sessions: 2D table map same layout IDs as 3D, occupancy based on actual staff session, selected service time filter, open table session, seat guest, transfer/merge/split table session only with transaction validation, request bill, mark cleaning, close session after settlement or authorized reason, open/close QR ordering, regenerate/revoke QR tokens, print QR card, inspect associated orders, manual walk-in."
+REQ-0320,F,L72,core,,Table unavailable/maintenance not auto-sold.
+REQ-0321,F,L73,core,A07,"A07 Reservations: calendar/day list/timeline with branch/zone/status filters, date prev/next/today, search guest, add walk-in/phone booking, assign table, edit party/time/preferences, confirm/reject requests, seat, complete, cancel, no-show with policy, waitlist promote after staff confirmation, block time/zone, export minimal required data."
+REQ-0322,F,L73,core,,Concurrency check every assignment.
+REQ-0323,F,L73,core,A08,"A08 Table/zone editor: add table stable ID, label, shape, seats, min/max party, joinable group, zone, accessibility notes, width/position/rotation, status; add/edit/archive zone, table reorder, duplicate draft, drag position with keyboard alternative, collision/overlap checks, 2D/3D preview, save draft/publish layout atomically, rollback to previous version, QR generate/revoke/print."
+REQ-0324,F,L73,core,,Active or booked tables cannot be deleted or capacity reduced without resolution.
+REQ-0325,F,L73,core,,No need full CAD editor; initial layout JSON and validated form/2D drag enough.
+REQ-0326,F,L74,core,A09,"A09 Menu manager: tabs categories/items/modifiers/availability/assets, list/search/filter/diet/status/branch, Add category, Edit, reorder, hide, archive, restore, dependency-safe delete, duplicate; item list Add/Edit/Duplicate/Publish/Unpublish/Mark sold out/Restore available/Schedule availability/Archive/Restore; bulk category move/price update with preview and confirmation, bulk sold-out with clear count, CSV import/export with dry run, selection clears safely."
+REQ-0327,F,L74,core,,"Draft/publish semantics, revisions."
+REQ-0328,F,L74,optional,A10,"A10 Item editor: name/slug/description/translations/category/variant prices in INR/minor units, tax class, portion/units, allergens/ingredients/diet labels/nutrition verified or unknown, photos alt/crop, 3D recipe/asset, modifier groups, prep station, service modes, availability windows, optional count, sort order, featured flag;"
+REQ-0329,F,L74,core,,"Save draft, Preview 2D/3D, Publish, Cancel, duplicate draft, archive, delete draft, version history/rollback as new revision."
+REQ-0330,F,L74,core,,"Inline validations: required unique slug, no negative price, option min<=max, applicable labels, valid asset, no unsafe publication of missing mandatory owner data."
+REQ-0331,F,L74,core,,Published revisions don't rewrite existing orders.
+REQ-0332,F,L74,core,A11,"A11 Modifier library: group add/edit/duplicate/archive/reorder, required min/max, choices with price delta and availability, defaults, per-option quantity, incompatible combinations, link/unlink items; warn dependencies, test preview, archive historical data."
+REQ-0333,F,L74,core,A12,"A12 Availability & stock: item-level toggle, quantity adjust with reason, schedule restock, menu hours by category/mode, special closure/pause orders, capacity per slot, bulk pause/resume; separate published/hidden from sold out."
+REQ-0334,F,L74,optional,A19,Optional ingredient stock in A19; avoid double deduction.
+REQ-0335,F,L75,core,A13,"A13 Asset & 3D studio: media library searchable, upload photo/GLB only approved types and caps; preview model rotate/zoom, choose procedural food family, configure color/toppings/scale/origin within safe bounds, alt text/license/source, associate items, replace, remove association, delete unused asset with confirm, archive used asset, image fallback, scene layout/version preview, light/quality presets."
+REQ-0336,F,L75,core,,"Validate asset size, geometry count and textures, no SVG scripts/untrusted URL, object storage access policy, old published assets retained if needed."
+REQ-0337,F,L75,core,A14,"A14 Payments/refunds: filter payment state/method/date, detail provider references masked, reconcile pending by trusted provider query, record manually received cash with role/reason, retry authorized refunds with idempotency, partial refund validation vs remaining captured amount, export settlement, discrepancies queue."
+REQ-0338,F,L75,core,,Never manually mark gateway-paid without verified source.
+REQ-0339,F,L75,core,A15,"A15 Customers: only necessary fields, search authorized, history with consent/access, contact preference, notes (non-sensitive), merge duplicates only if safe, privacy export/deletion request, anonymize where lawful, no bulk marketing by default."
+REQ-0340,F,L75,optional,A16,"A16 Offers/loyalty (optional): coupon CRUD, code uniqueness, valid dates/time/branch/mode/min spend/cap/eligibility/stackability/usage limit, preview calculation, pause/resume/archive, redemption ledger; loyalty opt-in, earn/redeem/reverse on refund, audit balance, no fake spin-to-win."
+REQ-0341,F,L75,core,A17,"A17 Content/settings: brand logo/colors, home copy, banner, real hours/contact/social links, photos, services, privacy/policy texts, restaurant license fields as applicable, translations, SEO meta, publish preview, save draft, rollback as revision; validate safe URLs and sanitize rich text."
+REQ-0342,F,L75,optional,A18,"A18 Fulfillment: delivery zones by pincode or verified radius/address adapter, fees/min/max, service hours/holiday exceptions, pickup lead times/capacity, prep times and max future scheduling, enable/disable modes, pause ordering, contact/dispatch instructions, save/test quote preview; owner-approved external map/partner optional."
+REQ-0343,F,L75,optional,A19,"A19 Inventory (optional): ingredients/SKUs, units and conversion, recipe mapping, suppliers, purchase receipts, waste, stock adjustment reason, reorder alerts, lot/expiry if needed, movement ledger and valuation basis; add/edit/archive/restore, record count, export; use transactionally linked orders/cancellations and only restock if actually recoverable, no silent stock deletion."
+REQ-0344,F,L75,core,A20,"A20 Reports: net/gross/tax/refund/discount/fees, payment methods, sales by category/item/time/mode/branch, top items, orders/avg order value, prep times, bookings/no-shows/occupancy, estimated costs/margin only if cost data; date filters/comparison, chart + table + drilldown, export PDF/CSV, permission and timezone."
+REQ-0345,F,L75,core,,No claim audited profit.
+REQ-0346,F,L75,core,A21,"A21 Staff/roles: add/invite staff via approved flow, assign branch/role, edit permission policy, deactivate/reactivate, reset access, revoke sessions, audit changes; protect last owner and prevent privilege escalation."
+REQ-0347,F,L75,optional,,Optional duty schedule/attendance separate.
+REQ-0348,F,L75,core,A22,"A22 Notifications/support: staff inbox for order/reservation/payment/stock/contact/waiter request, mark read/unread, filter, acknowledge/assign/resolve, snooze where safe, contact replies through approved adapter, retry failed delivery; hide personal data from previews, never hide critical alerts with mute."
+REQ-0349,F,L75,optional,A23,"A23 Settings/security: service defaults, currency/timezone, tax config effective dates, receipt templates, payment sandbox/live mode (live only explicit owner confirmation), integration health, roles, backup/export/restore procedures, audit log search/date/entity/actor/export authorized, feature flags, data retention, session controls, accessibility preferences."
+REQ-0350,F,L75,optional,A24,"A24 Events/catering (optional): enquiry queue, add/edit events, capacity, quotes, deposits, accept/reject/cancel, publish/unpublish/archived; use actual booking conflict checks."
+REQ-0351,F,L75,optional,A25,"A25 Reviews (optional): verified completed-order review, moderation pending/published/rejected with reason, owner reply, report, hide spam not honest criticism, no fabricated reviews or rating manipulation."
+REQ-0352,F,L75,optional,A26,"A26 Delivery dispatch (optional if in-house delivery enabled): assign driver, contact limited to assigned delivery, mark dispatched/delivered with actual evidence, failed attempt/retry/cancel, dispatch history; no fake GPS."
+REQ-0353,F,L75,optional,A27,"A27 Backup/maintenance: authorized backup create/download, last successful backup, restore staging preview, checksums/schema/record counts, confirm and rollback, schedule via server jobs if supported, status/errors; no raw public DB dumps."
+REQ-0354,F,L75,core,A28,"A28 Help/release: staff guide, keyboard shortcuts, known issues, report problem, actual version/health, logout."
+REQ-0355,F,L75,core,,"Every staff route checks role and branch scope; all bulk operations preview records/count, explain failures and audit changes."
+REQ-0356,G,L78,core,,"Use stable UUIDs (or existing reliable IDs), foreign keys, uniqueness, check constraints, indexes by branch/status/date and transaction boundaries."
+REQ-0357,G,L78,core,,Never use display names as primary keys.
+REQ-0358,G,L78,core,,"All mutable masters have version, status, created/updated timestamps and actor."
+REQ-0359,G,L78,core,,"Monetary fields are integer minor units, currency code, tax policy revision; quantity uses appropriate integer/decimal units."
+REQ-0360,G,L78,core,,Do not store floats for money.
+REQ-0361,G,L78,core,,Server derives total.
+REQ-0362,G,L78,core,,Key records:
+REQ-0363,G,L79,core,,"- Organization, location/branch, business settings, locale, business timezone, contact, hours, special closure, fulfillment policy and time-slot capacity; branch scope explicit even if only one location in initial UI."
+REQ-0364,G,L80,core,,"- User, credential hash/identity, staff membership, role, permissions, sessions, contact verification/reset token hashes, customer profile, address, consent/preferences, privacy requests."
+REQ-0365,G,L80,core,,Store minimal PII and separate public reference from internal ID.
+REQ-0366,G,L80,core,,Staff sessions and customer guest access separated.
+REQ-0367,G,L80,core,,"Guest tokens high entropy, revocable, expiring where appropriate; never guessable lookup."
+REQ-0368,G,L81,optional,,"- Menu, menu revision, category, item, item revision, variant, tax class, ingredient/allergen facts, nutrition/portion source and verified date, translation, modifier group/choice, allowed group mapping, availability windows, stock limit, stock movement, asset, recipe configuration, public media version."
+REQ-0369,G,L81,core,,Menu item snapshot retains name/price/modifiers/tax at order time; never recompute historical bills from today's menu.
+REQ-0370,G,L82,core,,"- Scene layout version, zone, table, table geometry, camera anchor, walk graph edges, table combination, table availability/maintenance, QR token hash/version, table session and authorized join."
+REQ-0371,G,L82,core,,"Scene IDs map to real business table IDs, no arbitrary client ID trust."
+REQ-0372,G,L82,core,,A visual layout version and business table mapping publish atomically; maintain old links or return clear moved/invalid state.
+REQ-0373,G,L83,core,,"- Cart as ephemeral client state or server draft; quote with expiry, location, fulfillment mode, line selections, effective price, tax, discount/fees, slot and currency."
+REQ-0374,G,L83,core,,"Order, order item snapshot, modifier snapshot, order event, fulfillment assignment, order note, kitchen ticket and item state."
+REQ-0375,G,L83,core,,Separate customer-visible timeline from internal notes.
+REQ-0376,G,L83,core,,"Source (web/QR/staff), mode, session, contact snapshot, slot, quote and idempotency key."
+REQ-0377,G,L83,core,,Order refs unique per location and public identifiers unguessable where needed.
+REQ-0378,G,L84,core,,"- Payment attempt, provider order/payment ID, amount, currency, state, verified event, webhook event ID, refund attempt, receipt/credit note, cash settlement, reconciliation exception."
+REQ-0379,G,L84,core,,Unique provider identifiers and idempotency keys.
+REQ-0380,G,L84,core,,Transaction log append-oriented; a refund never creates negative stock without physical return policy.
+REQ-0381,G,L85,optional,,"- Reservation, allocation(s), slot/hold expiry, assigned table(s), party size, start/end buffer, guest contact, preferences, booking event, optional deposit/refund, waitlist request."
+REQ-0382,G,L85,core,,Table occupancy session separate from future reservation availability.
+REQ-0383,G,L85,core,,"Use DB-level exclusion/lock/transaction strategy to prevent overlapping active allocations; capacity for joinable tables must be transactional, no check-then-insert race."
+REQ-0384,G,L85,core,,"Use server UTC and explicit timezone, expire holds server-side independent of browser countdown."
+REQ-0385,G,L86,optional,,"- Optional coupon, rule, redemption/reservation, loyalty balance/movement, review, response, event/catering enquiry, ingredient, recipe quantities, supplier, purchase, waste, stock count, driver assignment."
+REQ-0386,G,L86,optional,,Coupon caps and loyalty cannot be bypassed with simultaneous requests; reserve/release on relevant state.
+REQ-0387,G,L87,core,,"- Notification/outbox with unique event key, delivery attempts, retry backoff, dead letter and redacted payload; staff alert, contact request, audit log, job run, backup manifest."
+REQ-0388,G,L87,core,,No SMS/email push without configured approved provider and consent/transactional need.
+REQ-0389,G,L87,core,,Local in-app status remains functional without paid notifications.
+REQ-0390,G,L89,core,,REST API minimum (choose consistent version prefix /api/v1; document OpenAPI request/response/error/permissions).
+REQ-0391,G,L89,core,,"Public read: GET /business, /locations, /menu?location&mode, /menu/items/:slug, /scene, /hours, /availability?partySize&date&location, /fulfillment/slots, /policies."
+REQ-0392,G,L89,core,,Menu public responses exclude drafts and private staff fields.
+REQ-0393,G,L89,core,,"Mutations: POST /quotes (validated item IDs and selections), POST /orders with idempotency key and quote ID, GET /orders/:publicRef (authorized), POST /orders/:ref/cancel-request, POST /payments/:order/initiate, GET /payments/:attempt/status; provider-specific signed POST /webhooks/:provider;"
+REQ-0394,G,L89,core,,"POST /reservations/holds, POST /reservations, PATCH /reservations/:ref/modify, POST /reservations/:ref/cancel;"
+REQ-0395,G,L89,core,,"POST /table-sessions/join, POST /table-sessions/:id/request-service;"
+REQ-0396,G,L89,core,,POST /contact.
+REQ-0397,G,L89,core,,"Guest token exchange via secure same-site cookie or safe explicit token, remove sensitive token from URL and redact logs/referrers."
+REQ-0398,G,L89,core,,No cross-user order lookup by numeric ID.
+REQ-0399,G,L89,optional,,Customer auth/profile/order list/address/favourites and privacy routes if enabled.
+REQ-0400,G,L89,core,,"Staff APIs: scoped list/detail/create/update/archive/restore master endpoints; explicit /publish, /status, /accept, /reject, /assign, /ready, /complete, /refund, /stock-adjust, /qr-revoke, /restore-version actions with state/permission/revision validation."
+REQ-0401,G,L89,core,,Reservation and floor session routes; reports and exports; signed/authorized asset upload.
+REQ-0402,G,L89,core,,Return pagination and query validation; use 409 for stale revision/conflict;
+REQ-0403,G,L89,core,,"422 field validation, 401/403 appropriate auth, 429 rate limit, 503 temporary service, safe errors."
+REQ-0404,G,L89,core,,Never expose raw SQL/stack trace.
+REQ-0405,G,L89,core,,OpenAPI contract and mock/test fixture must match actual implementation.
+REQ-0406,H,L92,optional,,"Pricing: sum selected variant base price plus valid modifier deltas multiplied by quantity, apply eligible discounts under documented stacking and rounding policy, compute configured tax basis and optional packaging/service/delivery fees, show grand total and currency."
+REQ-0407,H,L92,core,,"Round at documented boundaries, snapshot all components, preserve inclusive/exclusive tax configuration and effective dates."
+REQ-0408,H,L92,core,,"Do not assume all food taxed at one rate, do not implement arbitrary compulsory tips or hidden fees."
+REQ-0409,H,L92,optional,,Optional tip explicitly opt-in and removable.
+REQ-0410,H,L92,core,,"Quote server validates branch, mode, item schedule, variant/modifier constraints, limits, capacity, coupon and time; return changes with line reasons and new quote."
+REQ-0411,H,L92,core,,"If cart price changes, require customer acceptance."
+REQ-0412,H,L92,core,,"Example test only: 2 x (₹200 + ₹30 modifier) = ₹460, ₹40 discount = ₹420, ₹30 delivery fee = ₹450 before tax; configure fixture tax=0, total ₹450."
+REQ-0413,H,L92,core,,Recompute exact paise.
+REQ-0414,H,L92,core,,"Negative quantity, unknown item, stale quote and invalid coupon fail."
+REQ-0415,H,L92,core,,Never derive price from 3D model or user-edited browser data.
+REQ-0416,H,L93,core,,Order: DRAFT/QUOTE (not a sale) -> SUBMITTED or AWAITING_PAYMENT (according to mode) -> PAID/PAYMENT_PENDING independently of fulfillment -> ACCEPTED -> PREPARING -> READY -> SERVED (dine-in) / PICKED_UP (pickup) / OUT_FOR_DELIVERY -> DELIVERED (delivery) -> COMPLETED.
+REQ-0417,H,L93,core,,REJECTED/CANCELLED branch from allowed states; cancellation request not equivalent to cancellation.
+REQ-0418,H,L93,core,,"State transition table defines permitted actor, preconditions, transaction, payment and stock effects, customer notification and audit."
+REQ-0419,H,L93,core,,Do not collapse payment and kitchen status.
+REQ-0420,H,L93,core,,Orders may be accepted before cash received according to policy; never route unpaid online-only order to kitchen unless explicit business rule.
+REQ-0421,H,L93,core,,"When paid order rejected, create authorized refund workflow and communicate actual status."
+REQ-0422,H,L93,core,,"Edits to accepted order use versioned amendment/extra order round and explicit reprice/reconciliation; kitchen sees changed lines, not duplicate ticket."
+REQ-0423,H,L93,core,,Staff must resolve partially prepared order with documented reason.
+REQ-0424,H,L93,core,,No automatic approval for allergy note without staff review if policy requires.
+REQ-0425,H,L93,core,,"ETA estimate based on configured prep and real staff updates, no invented live driver tracking."
+REQ-0426,H,L94,core,,"Payment: CREATED -> INITIATED -> PENDING -> AUTHORIZED/CAPTURED as provider supports, FAILED/EXPIRED; refund states REQUESTED -> PROCESSING -> SUCCEEDED/FAILED with partial totals."
+REQ-0427,H,L94,core,,Payment provider server creates amount/currency-bound order; browser opens hosted checkout or sandbox.
+REQ-0428,H,L94,core,,"Verify signature and authoritative provider status/amount/currency/order linkage, capture policy; webhook raw-body signature verification and event dedup, query provider on uncertain callbacks; don't trust screenshot, URL, client success or manually supplied payment ID."
+REQ-0429,H,L94,core,,No storing PAN/CVV/UPI PIN.
+REQ-0430,H,L94,core,,Cash/pay at counter not 'paid' until staff confirms with authorization and audit.
+REQ-0431,H,L94,core,,Repeated callback cannot duplicate fulfillment.
+REQ-0432,H,L94,core,,Reconciliation job and admin exception view.
+REQ-0433,H,L94,core,,Never retry a charge/refund blindly; query previous attempt.
+REQ-0434,H,L94,core,,Live payments off until merchant credentials/owner approval/test cases.
+REQ-0435,H,L94,core,,Issue receipt only from committed records; tax invoice fields/config reviewed by owner/accountant; corrections linked.
+REQ-0436,H,L94,core,,Refund policy visible before payment; never promise instant bank settlement.
+REQ-0437,H,L95,optional,,Reservation: request/quote -> HOLD (optional TTL) -> CONFIRMED only when transaction/required deposit passes -> SEATED -> COMPLETED;
+REQ-0438,H,L95,core,,CANCELLED/NO_SHOW/EXPIRED.
+REQ-0439,H,L95,core,,"If restaurant manually approves, show REQUESTED pending, not confirmed."
+REQ-0440,H,L95,core,,"Server checks table capacity, allowed combination, service hours, buffers, availability and overlapping intervals using DB transaction/constraints."
+REQ-0441,H,L95,core,,Hold release job plus query-time expiry; expired hold cannot confirm.
+REQ-0442,H,L95,core,,Modification atomically reserves new allocation before releasing old within transaction; failure preserves prior.
+REQ-0443,H,L95,core,,Party size/time changes may alter deposit/policy and need explicit accept.
+REQ-0444,H,L95,core,,Cancellation/no-show handled with configured cutoff and verified refund rules.
+REQ-0445,H,L95,core,,Waitlist is request not booking; notification does not guarantee slot.
+REQ-0446,H,L95,core,,"Guest booking time displayed in restaurant timezone; avoid browser timezone drift, midnight/service-day and DST tests where relevant."
+REQ-0447,H,L95,core,,Example fixture: table 4 seats booking 18:00–19:30 + 15min buffer; reject overlap 19:00; allow 19:45 if no other conflict; concurrent two requests for one allocation must yield exactly one confirmation.
+REQ-0448,H,L96,optional,,"Inventory: define item stock or optional ingredient stock source of truth, not both accidentally decrementing same sale."
+REQ-0449,H,L96,core,,Reserve/check quantities atomically on order according to policy; release unpaid abandoned holds; accepted kitchen use/waste and refunds tracked separately.
+REQ-0450,H,L96,core,,Sold out/hidden/published/temporarily closed are distinct.
+REQ-0451,H,L96,core,,Never automatically restock prepared food on refund.
+REQ-0452,H,L96,core,,Stock movements append with actor/reason/source; reports explain negative inventory policy and reconcile count.
+REQ-0453,H,L96,core,,Modifiers can sell out independently.
+REQ-0454,H,L96,core,,Capacity for pickup/delivery slots enforced server-side with transactional counters and expiry.
+REQ-0455,H,L97,core,,Kitchen: each order/round has unique ticket; split by prep station; states queued -> cooking -> ready; all relevant items ready before whole order ready unless authorized audited exception.
+REQ-0456,H,L97,core,,Changes/cancellations propagate line deltas.
+REQ-0457,H,L97,core,,Print/reprint same ticket ref and mark copy; actual browser print dialog not evidence printer succeeded.
+REQ-0458,H,L97,core,,"Poll or SSE event replay with version and full refresh, never assume connection = delivery."
+REQ-0459,H,L97,core,,Kitchen view caches no sensitive data offline beyond approved session; if disconnected display stale and block unsafe transitions until revalidated.
+REQ-0460,H,L97,optional,,Optional local print adapter not mandatory.
+REQ-0461,H,L98,core,,Table QR: table codes are not order authentication by themselves; active table session staff activation/short-lived join code or equivalent policy.
+REQ-0462,H,L98,core,,"Revoke on session close, rate-limit, no automatic open session from virtual table selection."
+REQ-0463,H,L98,core,,"Request service/bill creates deduped staff ticket, acknowledged/resolved states, real notification."
+REQ-0464,H,L98,core,,"Staff can merge/split only after verifying orders/payment allocation, preserve immutable original lines."
+REQ-0465,H,L98,core,,No customer can modify another table's cart/order.
+REQ-0466,H,L99,optional,,"Delivery: branch zones (postal codes or verified map adapter), minimum order/fee/lead time, service area check, optional saved address, scheduled slots, contact instructions; no location permission required."
+REQ-0467,H,L99,optional,,In-house staff dispatch status only if enabled and actual driver action; third-party integration optional and must be truthful.
+REQ-0468,H,L99,core,,"If delivery disabled hide option, no fake availability."
+REQ-0469,H,L99,core,,Do not offer alcohol ordering by default; additional legal controls required if owner explicitly expands scope.
+REQ-0470,I,L102,core,,"For every entity define allowed roles, state constraints, dependencies, confirmation, API/test and audit."
+REQ-0471,I,L102,core,,Minimum matrix (expand to per-screen rows):
+REQ-0472,I,L103,core,,"- Category/item/variant/modifier: add, view, edit, duplicate, reorder, publish/unpublish, hide/show, mark sold out/restore, schedule, archive/restore, delete unused draft, bulk import/export/update with preview."
+REQ-0473,I,L103,core,,Historical order references immutable.
+REQ-0474,I,L103,core,,Item availability cannot be overridden by visual preview.
+REQ-0475,I,L104,core,,"- Asset/recipe/layout/zone/table: add/upload, view/rotate/zoom, edit/configure, duplicate draft, link/unlink, reorder, publish version, rollback as new revision, archive/restore, delete unused only, regenerate/revoke QR, print."
+REQ-0476,I,L104,core,,Preserve dependencies and table reservations; delete forbidden for active/used table until migrated safely.
+REQ-0477,I,L105,core,,"- Cart: add, view, customize/edit, increase/decrease, remove, clear, undo unsent removal, coupon apply/remove, change mode, save/restore non-sensitive draft, checkout."
+REQ-0478,I,L105,core,,No delete posted order from cart.
+REQ-0479,I,L106,core,,"- Orders: create, view, filter/search, accept/reject, prepare/ready/serve/dispatch/complete, cancel request/authorized cancel, amend with reason, refund, reprint/export receipt, contact, reorder as new cart."
+REQ-0480,I,L106,core,,Hard delete N/A.
+REQ-0481,I,L106,core,,"Retry via idempotent key, not new order."
+REQ-0482,I,L107,core,,"- Reservation: request, view, modify, cancel, confirm/decline, assign/reassign, seat, no-show, complete, waitlist, block slot, reminder, export, add calendar; no hard delete of confirmed history."
+REQ-0483,I,L107,core,,Expired hold cleanup is system action.
+REQ-0484,I,L108,optional,,"- Payment/refund: initiate, view, verify/reconcile, retry safe, record cash, authorize/issue partial or full refund, print/export, dispute review if supported; no direct edit/delete paid amount."
+REQ-0485,I,L108,core,,Never expose secret data.
+REQ-0486,I,L109,core,,"- Customer/address/favourite: edit own profile, add/edit/delete address, favourite/unfavourite, opt in/out, export/delete request, staff authorized view; no arbitrary staff deletion of financial history."
+REQ-0487,I,L109,optional,,Review/report/reply/moderate optional; no fake rating.
+REQ-0488,I,L110,core,,"- Staff: add/invite, edit role/branch, activate/deactivate, reset/revoke session, view own permissions, audit, filter/export limited."
+REQ-0489,I,L110,core,,"Protect last owner, role elevation approval, no default admin."
+REQ-0490,I,L111,core,,"- Inventory: add/edit/archive item, purchase/receive, stock count/adjust, waste, movement history, supplier add/edit/archive, threshold/reminder, export."
+REQ-0491,I,L111,core,,"Corrections compensate, no rewrite posted movements."
+REQ-0492,I,L112,optional,,"- Coupon/loyalty: create/edit version, preview, apply/remove, pause/resume, archive/restore, report redemptions, award/redeem/reverse ledger, delete unused draft only; expiry/usage caps enforced."
+REQ-0493,I,L112,core,,No hidden charges or forced marketing.
+REQ-0494,I,L113,optional,,"- Content/settings: create/edit draft, preview, publish, reorder, hide optional sections, rollback, upload/remove assets, change hours, closure, pause service, enable approved mode, locale, accessibility, tax policy revisions, integration enable/disable with confirmation."
+REQ-0495,I,L113,core,,Required legal/contact data cannot accidentally disappear.
+REQ-0496,I,L114,core,,"- Staff inbox/contact: submit, read, mark unread, filter, assign, acknowledge, resolve, snooze noncritical, retry configured delivery, archive where retention allows; no hiding unresolved critical issue."
+REQ-0497,I,L115,core,,"- Reports: view, filter, compare, drill down, clear filters, export PDF/CSV, print, save view, share only authorized; no edit report values."
+REQ-0498,I,L115,core,,"Backup: create, verify, list, download authorized, restore staging/confirm/rollback, schedule, retention and safe deletion of obsolete backups."
+REQ-0499,I,L116,core,,"Actions not meaningful or unsafe must be explicitly N/A with reason. 'Delete', 'remove', 'hide', 'cancel', 'archive', 'refund' are not interchangeable."
+REQ-0500,I,L116,core,,Hide is presentation only.
+REQ-0501,I,L116,core,,Confirm destructive irreversible changes; use clear consequence text rather than generic 'Are you sure?'.
+REQ-0502,I,L116,core,,Soft deletion for master records only when history requires; respect privacy requests and legal retention.
+REQ-0503,J,L119,optional,,"Roles: anonymous browse/guest with scoped order/booking token; registered customer own data; waiter own branch/table workflow; kitchen assigned station/branch no unnecessary PII/finance; cashier collection/receipt with limited refund policy; host bookings/floor; manager branch operations, refunds as permission allows; owner admin all authorized locations; support/report-only role optional."
+REQ-0504,J,L119,core,,"Deny by default, verify object-level authorization on every API and export."
+REQ-0505,J,L119,core,,"Use vetted auth libraries, Argon2id/bcrypt/scrypt as appropriate with documented settings, secure HttpOnly SameSite cookies, TLS, CSRF protection for cookie mutations, rate limits login/OTP/booking/order/contact/QR, session expiry/rotation and logout revocation."
+REQ-0506,J,L119,core,,"No secrets in frontend/VITE_ variables except public identifiers; env secret manager in prod; no broad CORS, unsafe eval or raw HTML."
+REQ-0507,J,L119,core,,"Sanitize content, use prepared queries, CSP/security headers, validation, upload MIME/magic/size/dimensions, safe filenames, no arbitrary URL fetching/SSRF, malware review as appropriate."
+REQ-0508,J,L119,core,,Do not serve private invoice/contact exports publicly; short-lived scoped access.
+REQ-0509,J,L119,core,,"Dependency audit/lockfile/license review; document exceptions, fix serious findings."
+REQ-0510,J,L119,core,,"OWASP authz, payment, webhook checklists."
+REQ-0511,J,L119,core,,Do not disable auth for testing production; use fixtures/test DB.
+REQ-0512,J,L119,core,,Audit actor/branch/entity/action/reason/changes/time without secrets or unnecessary PII.
+REQ-0513,J,L119,core,,"Privacy retention, data access/export/delete workflow, cookie/marketing consent where needed; no unauthorized analytics/tracking, no claim blanket legal compliance."
+REQ-0514,J,L119,core,,"Verify local Indian tax, privacy, restaurant licensing and food labeling obligations with actual owner/adviser before live;"
+REQ-0515,J,L119,core,,"FSSAI FAQ identifies specific covered establishments and online display requirements, do not generalize exact thresholds or invent calorie values."
+REQ-0516,J,L119,core,,"Show verified veg/nonveg, allergens, portion/nutrition where appropriate/required, explicit unknown and cross-contact notice, contact restaurant; never guarantee allergen-free from filter or AI-generated asset."
+REQ-0517,J,L120,core,,"Accessibility: WCAG 2.2 AA target, semantic heading structure/landmarks, skip link, text labels for icons, visible focus, keyboard navigation and logical focus order, touch target spacing, color not only status cue, adequate contrast, reflow/zoom, forms with error summary and inline association, aria-live for async cart/status, accessible dialog focus trap and return, reduced motion, no flashing, sound user initiated, captions/text alternative for audio/video."
+REQ-0518,J,L120,core,,All 3D actions required for ordering replicated in DOM; screen reader does not need to parse canvas.
+REQ-0519,J,L120,core,,"Accessibility switch directly accessible, standard menu checkout usable without JS 3D (with appropriate web app hydration fallback)."
+REQ-0520,J,L120,core,,"Test keyboard only, axe automated checks, manual screen-reader tests on actual devices when possible, document limitations."
+REQ-0521,J,L120,core,,No claim compliance solely from automated scan.
+REQ-0522,J,L121,core,,"SEO/public: meaningful titles/descriptions, canonical URLs, robots, sitemap for public routes, OpenGraph/social preview, Restaurant/LocalBusiness JSON-LD using actual name,address,hours,menu URL, telephone, cuisine if supplied."
+REQ-0523,J,L121,core,,Do not add invented review stars.
+REQ-0524,J,L121,core,,"Server-render or prerender important public pages/menu metadata where practical; ensure readable text before 3D downloads, crawlable category/item links, 404 status, mobile responsive."
+REQ-0525,J,L121,core,,Private staff/account/order tracking and cart/checkout noindex and not publicly crawlable; no PII in structured data.
+REQ-0526,J,L121,optional,,"Real contact/hours/location consistent across pages, location map optional link not mandatory SDK."
+REQ-0527,J,L121,core,,"Use legitimate content, no copied brand photos or competitor logos."
+REQ-0528,J,L122,core,,"3D browser strategy: WebGL2 feature detect (Three.js WebGLRenderer requires it), don't require WebGPU."
+REQ-0529,J,L122,core,,"Chrome/Edge/Firefox desktop, Safari/WebKit, Android Chrome and iOS Safari target; exact support depends on device/driver/browser."
+REQ-0530,J,L122,core,,Test real low/mid-range phone including iQOO-class if available.
+REQ-0531,J,L122,core,,One canvas per tour; lazy-load Three.js and assets only on explicit Explore/3D selection; standard menu and checkout never wait for scene.
+REQ-0532,J,L122,core,,"Prefer static hero WebP/AVIF and optimized image sizes, content responsive, load on demand."
+REQ-0533,J,L122,optional,,"Quality presets: low DPR cap 1.0, no dynamic shadows, simplified geometry and no expensive postprocessing; medium DPR cap 1.25, simple lighting; high cap 1.5–2 based on profiling, optional single shadow and subtle effects."
+REQ-0534,J,L122,core,,Auto chooses conservative default and downshifts on sustained slow frames; user may override; no hardware fingerprinting beyond necessary local performance check.
+REQ-0535,J,L122,core,,"Use InstancedMesh for repeated geometry, shared materials/texture atlases, frustum culling, selective raycasting, avoid per-frame allocations and state updates, compress images/models, cache with reference counts, dispose geometries/materials/textures/render targets/listeners, cancel loaders, stop RAF on route unmount/hidden tab."
+REQ-0536,J,L122,core,,Render on demand when still; animate only when needed.
+REQ-0537,J,L122,core,,"Handle webglcontextlost with event and fallback, restore or offer retry, keep cart."
+REQ-0538,J,L122,core,,"Resize observer/camera aspect, DPR changes, orientation and touch."
+REQ-0539,J,L122,core,,Avoid unsupported shader features.
+REQ-0540,J,L122,core,,"Test context loss, missing GLB, network slow/offline, mobile thermal/memory constraints, repeated navigation without leaks."
+REQ-0541,J,L122,core,,No huge video backgrounds or hundreds of lights.
+REQ-0542,J,L123,core,,"Initial performance budgets (targets, not claims): non-3D first route <=250KB gzipped JS excluding images if feasible; lightweight initial poster <=250KB; initial room assets including geometry/textures ideally <=3MB transfer; lazy food assets <=500KB each where possible (procedural food often smaller), total active scene under ~100k triangles and ~100 draw calls on low mode, primary food preview ~5k–15k triangles, max 1 active heavy dish, 30 fps target on supported mid-range device at low preset, 60fps aspiration desktop, no forced high quality."
+REQ-0543,J,L123,core,,"Use renderer.info and measured frame timings, memory estimates, bundle analyzer and network waterfall; tune budgets using actual results, document deviations."
+REQ-0544,J,L123,core,,"Core Web Vitals public non-3D goal LCP <=2.5s, INP <=200ms, CLS <=0.1 at 75th percentile where field data available; lab checks are proxies not field evidence."
+REQ-0545,J,L123,core,,Test slow network.
+REQ-0546,J,L123,core,,"If 3D slows checkout, fallback/disable it rather than sacrifice order reliability."
+REQ-0547,J,L123,core,,Assets not required to be photorealistic.
+REQ-0548,J,L123,core,,No promise of universal performance.
+REQ-0549,J,L124,optional,,"PWA optional: install manifest, versioned cache static public assets, offline menu snapshot with timestamp/stale label and cart draft only; never cache private customer/staff APIs or automatically submit money/booking when reconnecting without user consent."
+REQ-0550,J,L124,core,,Revalidate all values.
+REQ-0551,J,L124,core,,"Show not connected vs confirmed, update service worker safely and preserve cart."
+REQ-0552,J,L124,core,,Offline site browsing is not offline live reservation or delivery.
+REQ-0553,K,L127,core,,Create docs/blueprint/00_INDEX.md;
+REQ-0554,K,L127,core,,REQUIREMENTS.csv (one atomic requirement per row with source/phase/screen/action/test/state);
+REQ-0555,K,L127,core,,SCREEN_CATALOG.csv;
+REQ-0556,K,L127,core,,NAVIGATION.md and route graph;
+REQ-0557,K,L127,core,,ROLE_MATRIX.csv;
+REQ-0558,K,L127,core,,"DESIGN_TOKENS.json and DESIGN_SYSTEM.md; screens/Pxx.md and Axx.md for every route, dialog/sheet/complex component;"
+REQ-0559,K,L127,core,,ACTIONS.csv;
+REQ-0560,K,L127,core,,ANIMATIONS.csv;
+REQ-0561,K,L127,core,,ACCESSIBILITY.md;
+REQ-0562,K,L127,core,,"SCENE_SPEC.md (dimensions, props, recipes, anchors, collision graph and fallback);"
+REQ-0563,K,L127,core,,ASSET_REGISTER.csv (source/license/size/alt);
+REQ-0564,K,L127,core,,DATA_DICTIONARY.md;
+REQ-0565,K,L127,core,,API_CONTRACT.yaml;
+REQ-0566,K,L127,core,,BUSINESS_RULES.md;
+REQ-0567,K,L127,core,,SECURITY.md;
+REQ-0568,K,L127,core,,TEST_PLAN.md and TEST_FIXTURES.md;
+REQ-0569,K,L127,core,,PERFORMANCE_BUDGET.md;
+REQ-0570,K,L127,core,,DEPLOYMENT.md;
+REQ-0571,K,L127,core,,PROGRESS.md;
+REQ-0572,K,L127,core,,DECISIONS.md;
+REQ-0573,K,L127,core,,KNOWN_ISSUES.md;
+REQ-0574,K,L127,core,,NEXT_TASK.md.
+REQ-0575,K,L127,core,,"Each screen spec includes desktop/tablet/mobile text wireframe or lightweight prototype, data sources, exact placements and every relevant state."
+REQ-0576,K,L127,core,,Use stable IDs and avoid copying full descriptions into context.
+REQ-0577,K,L127,core,,All blueprints reviewed for contradictions and dependencies.
+REQ-0578,K,L127,optional,,B phases are planning only; optional non-production prototype separated from working code.
+REQ-0579,K,L128,core,,"B00 Baseline: inspect repository and tools, establish existing features/backup; record owner unknowns, scope, default brand, delivery modes, payment sandbox, target device, build capability."
+REQ-0580,K,L128,core,,"Gate: actual inventory and decisions documented, no invented tool access."
+REQ-0581,K,L129,optional,,"B01 Requirements trace: split master into atomic IDs, mark core vs optional/approval; create trace and phase dependency graph."
+REQ-0582,K,L129,core,,Gate: every section and screen has requirement ID and no orphan requirement.
+REQ-0583,K,L130,core,,"B02 Roles and architecture: permissions for public/guest/staff/customer, trust boundaries, stack selection, data flows, route guards; role matrix and threat scenarios."
+REQ-0584,K,L130,core,,Gate: every sensitive action has enforcement location and negative test.
+REQ-0585,K,L131,core,,"B03 Navigation and responsive layout: all P and A routes, tabs, drawers, dialogs, back/close links, deep links, mobile/desktop layouts, fallbacks; route map and wireframes."
+REQ-0586,K,L131,core,,"Gate: every route reachable by allowed role, no dead end."
+REQ-0587,K,L132,core,,"B04 Design tokens and interaction primitives: palette, typography, spacing, components, states, motion, accessibility, keyboard/focus; examples."
+REQ-0588,K,L132,core,,Gate: contrast/touch/reduced motion and form behaviors specified.
+REQ-0589,K,L133,core,,"B05 Scene and camera plan: room dimension/geometry/material/light recipes, anchor graph, map, collisions, table IDs, quality tiers, performance budgets, fallback."
+REQ-0590,K,L133,core,,"Gate: validate coordinates and every route/anchor reachable, no furniture intersection."
+REQ-0591,K,L134,core,,"B06 Floating food plan: 8 procedural recipes, GLB mapping, shared catalog ID, camera/food interaction, category selector, variant/quantity, HTML overlay, photo fallback."
+REQ-0592,K,L134,core,,Gate: each dish has real geometry plan and item action mapping.
+REQ-0593,K,L135,core,P03 P10 P20,"B07 Customer commerce: P03–P10/P20 screens, cart, quotes, modes, payment states, order tracking, QR, error/edge states, fixtures;"
+REQ-0594,K,L135,core,,API and server rules.
+REQ-0595,K,L135,core,,"Gate: no fake orders, price authority, duplicate prevention documented."
+REQ-0596,K,L136,core,P09 P11 P19 P21,"B08 Reservations/account/content: P09/P11–P19/P21, table holds, time constraints, guest tokens, privacy, contact and SEO; every field/action."
+REQ-0597,K,L136,core,,Gate: concurrent reservation and modify failure cases specified.
+REQ-0598,K,L137,optional,A01 A28,"B09 Staff operations: A01–A28 screens, role/branch, menu editor, floor, KDS, orders/refunds, settings/report/backup, optional flags;"
+REQ-0599,K,L137,core,,CRUD and action registry.
+REQ-0600,K,L137,core,,Gate: every control traces to real API/use case or documented display-only action.
+REQ-0601,K,L138,core,,"B10 Backend, security and tests: schema/ERD/constraints, API contracts, state tables, idempotency, auth, upload, payment sandbox, release tests and performance, deployment; verify independent fixtures."
+REQ-0602,K,L138,core,,"Gate: every action/test and transaction defined, owner unknowns marked."
+REQ-0603,K,L139,core,,"B11 Blueprint coverage audit: compare trace against all requirements, review route/action/field/state/animation/permission registries, no missing or orphan controls, write signoff with actual status and blockers."
+REQ-0604,K,L139,optional,,"Gate: complete core blueprint (not owner approval of unspecified facts), optional scope recorded."
+REQ-0605,K,L139,core,,Automatically begin D00 only when accepted internally; external/owner dependent gates remain blocked until authorized.
+REQ-0606,L,L142,core,,Each D phase below is a small vertical slice or tightly scoped infrastructure change.
+REQ-0607,L,L142,core,,"Before coding, break it into numbered microtasks for schema/API/UI/test separately where useful."
+REQ-0608,L,L142,core,,Each gate has a deterministic verification.
+REQ-0609,L,L142,core,,Do not implement all admin modules in one pass.
+REQ-0610,L,L142,core,,"If dependency is unverified, do not mark dependent work complete."
+REQ-0611,L,L142,core,,Use existing approved stack decisions and keep the original app functioning.
+REQ-0612,L,L143,core,,"D00 Repository setup: initialize or branch, lock dependencies, env example, dev scripts, CI placeholders only if real commands, docs."
+REQ-0613,L,L143,core,,"Gate: fresh install/build or explicit environment blocker, baseline tests recorded."
+REQ-0614,L,L144,core,,"D01 Domain types and errors: IDs, money, timestamps, enums, validation helpers, error format."
+REQ-0615,L,L144,core,,"Gate: unit tests invalid amount/time, exact paise and transitions."
+REQ-0616,L,L145,core,,"D02 DB and migrations: database connection, migration runner, branches/settings, users/roles, migration test; test DB isolated."
+REQ-0617,L,L145,core,,"Gate: migrate empty and upgrade fixture, no destructive fallback."
+REQ-0618,L,L146,core,,"D03 Auth sessions: guest token and staff login/logout, password hashing/session store, CSRF/rate limit, role middleware."
+REQ-0619,L,L146,core,,Gate: expired/invalid sessions and unauthorized branch requests denied.
+REQ-0620,L,L147,core,,"D04 Public shell: header/footer/navigation, responsive routes, loading/error/404 and metadata, no dummy nav."
+REQ-0621,L,L147,core,,"Gate: every implemented route opens, keyboard and mobile width check."
+REQ-0622,L,L148,core,,"D05 Design primitives: buttons, fields, cards, tabs, chips, drawer, modal, toast, focus, skeleton, confirm and reduced motion."
+REQ-0623,L,L148,core,,Gate: keyboard/focus/contrast checks and reusable component tests.
+REQ-0624,L,L149,core,,"D06 Business config: owner-reviewed content fields, hours/timezone/closure, mode flags, public read endpoint."
+REQ-0625,L,L149,core,,Gate: open/closed and midnight/holiday fixtures; no invented real details.
+REQ-0626,L,L150,core,,"D07 Home/about/contact: real editable sections and calls, menu/tour/reserve CTAs, contact form validation/store and staff queue link;"
+REQ-0627,L,L150,core,,"Gate: real form save and error, no fake submission."
+REQ-0628,L,L151,core,,"D08 Menu data: categories/items/variants/modifiers/nutrition/asset refs, schema and public published query, seed examples."
+REQ-0629,L,L151,core,,"Gate: drafts hidden, orderable status separate, snapshot schema."
+REQ-0630,L,L152,core,P03,"D09 Standard 2D menu: P03 grid, search/filter/category/sort/empty states, pagination, image fallback."
+REQ-0631,L,L152,core,,"Gate: keyboard and direct URL, search results/stock/time correctness."
+REQ-0632,L,L153,core,P04,"D10 Item detail: P04 variants, modifiers and validation, diet/allergen/portion info, quantity and notes."
+REQ-0633,L,L153,core,,"Gate: min/max required, invalid/sold-out options rejected, no misleading allergen guarantees."
+REQ-0634,L,L154,core,,"D11 Cart: shared state, add/edit/remove/clear/quantity, draft persistence/versioning, mode change, empty and conflicts."
+REQ-0635,L,L154,core,,"Gate: reload, independent configurations, duplicate prevention, no PII persisted."
+REQ-0636,L,L155,core,,"D12 Pricing/quotes: server computes exact totals, fees/tax/coupon stub disabled until enabled, stale/changed quote, snapshot."
+REQ-0637,L,L155,core,,Gate: independent arithmetic fixtures and tampered client total ignored/rejected.
+REQ-0638,L,L156,core,,"D13 Scene runtime: lazy Three.js import, one renderer, canvas responsive, feature detection, lifecycle, quality config and fallback route."
+REQ-0639,L,L156,core,,"Gate: no-WebGL standard menu works, route cleanup, no scene on ordinary home/menu unless requested."
+REQ-0640,L,L157,core,,"D14 Room geometry: floor/walls/ceiling/door/windows/counter, proportions and materials, basic lighting."
+REQ-0641,L,L157,core,,"Gate: visible actual scene without assets, no people, low triangle budget."
+REQ-0642,L,L158,core,,"D15 Furniture factory: table/chair/booth/planter/pendant/shelf primitives, instancing, data layout, stable IDs."
+REQ-0643,L,L158,core,,"Gate: six table anchors mapped, furniture bounds correct, repeated material reuse."
+REQ-0644,L,L159,core,,"D16 Camera yaw/pitch: first-person 360 yaw, mouse/touch drag, keyboard focus, FOV controls, reset and resize."
+REQ-0645,L,L159,core,,"Gate: full rotation, no flipping, touch not trapped, no camera control inside text fields."
+REQ-0646,L,L160,core,,"D17 Movement and collision: waypoint graph, safe transitions, clamp boundaries, mobile arrows, reduced motion."
+REQ-0647,L,L160,core,,"Gate: every anchor reachable, no crossing furniture/walls; test drag vs click."
+REQ-0648,L,L161,core,,"D18 Zone/minimap: 2D SVG map, heading/position, zone shortcuts, map toggle and accessible list."
+REQ-0649,L,L161,core,,Gate: map/camera synced; keyboard selects same destination; fallback static zones.
+REQ-0650,L,L162,core,P06,"D19 Table hotspots: raycast and DOM list, P06, seated camera, verified table preference, reserve/browse links."
+REQ-0651,L,L162,core,,"Gate: no false availability, actual table ID, keyboard equivalence."
+REQ-0652,L,L163,core,,"D20 Tour controls: fullscreen feature detect, quality, sound consent, help, exit, camera return, no-WebGL/asset failure."
+REQ-0653,L,L163,core,,"Gate: actual unsupported fullscreen handling, focus and tab visibility; cart preserved."
+REQ-0654,L,L164,core,,"D21 Food factory foundation: plate, pedestal/ring, recipe schema, scale/bounds, shared materials, lifecycle, single active primary model."
+REQ-0655,L,L164,core,,"Gate: rotate/center geometry, dispose safely."
+REQ-0656,L,L165,core,,D22 Pizza/burger recipes: procedural geometry and variant topping mapping; low mode.
+REQ-0657,L,L165,core,,"Gate: distinguishable models, no external assets, valid bounding box and performance stats."
+REQ-0658,L,L166,core,,D23 Paneer/biryani recipes: instanced toppings/rice cap and low-cost mound; palette/scale.
+REQ-0659,L,L166,core,,"Gate: controlled draw calls, selected catalog IDs correct."
+REQ-0660,L,L167,core,,"D24 Pasta/dosa recipes: simplified tube/cylinder or fold geometry, bowls, garnish; avoid physics."
+REQ-0661,L,L167,core,,"Gate: model visible from all intended angles, no clipping."
+REQ-0662,L,L168,optional,,"D25 Cake/beverage recipes: layered wedge, cup/glass/foam, simple transparency only; optional generic family."
+REQ-0663,L,L168,core,,"Gate: recognizable geometry, material reuse and disposal."
+REQ-0664,L,L169,core,P05,"D26 Floating showcase UI: P05 category dock, previous/next, title/price/quantity, open/close, accessible details and 2D switch."
+REQ-0665,L,L169,core,P03 P04,"Gate: same item/cart store as P03/P04, route restoration."
+REQ-0666,L,L170,core,,"D27 Dish interaction: float/rotate, drag independent of room, reset/zoom/pause, reduced motion, model swap transitions."
+REQ-0667,L,L170,core,,"Gate: no room rotation while manipulating dish, no render loop after close."
+REQ-0668,L,L171,core,,"D28 3D-to-cart: variants/modifiers, Add/Update, feedback and actual line total, image/model fallback, no silent mismatches."
+REQ-0669,L,L171,core,,Gate: 2D and 3D same quote and cart after reload.
+REQ-0670,L,L172,optional,,"D29 GLB/media adapter: optional GLTFLoader, size/type limits, bounding box normalization, loading/error, safe asset source and disposal."
+REQ-0671,L,L172,core,,Gate: valid sample GLB plus corrupt/missing asset fallback; no arbitrary remote load.
+REQ-0672,L,L173,core,,"D30 Fulfillment policy: pickup/delivery/dine-in modes, hours, zones, fees, capacity slots, server validation."
+REQ-0673,L,L173,core,,"Gate: outside zone, closed mode, past slot and concurrent slot capacity tests."
+REQ-0674,L,L174,core,P08,"D31 Checkout form: P08 contact, time, address/session, review and server quote, accessible errors, offline state."
+REQ-0675,L,L174,core,,"Gate: invalid fields, stale quote, no order without server ack."
+REQ-0676,L,L175,core,,"D32 Order persistence: atomic order and immutable lines/events, idempotency, unique reference, stock/capacity reservation as designed."
+REQ-0677,L,L175,core,,"Gate: duplicate/concurrent POST creates one order, failure rollback, unauthorized read denied."
+REQ-0678,L,L176,core,,"D33 Cash/pay at counter: separate payment state, staff confirm with permission, receipt foundation."
+REQ-0679,L,L176,core,,"Gate: unpaid not paid, exact amount, repeat action no duplicate."
+REQ-0680,L,L177,core,,"D34 Sandbox payment adapter: hosted checkout server order/signature/webhook, pending/query/retry and refund contracts; live flag off."
+REQ-0681,L,L177,core,,"Gate: invalid signature/amount, replay/out-of-order event and lost callback tests with sandbox or mocked provider clearly labeled; no real charge."
+REQ-0682,L,L178,core,P10,"D35 Customer order tracking: P10 secure ref, timeline, status polling/SSE, reconnect, receipt/reorder/cancel request."
+REQ-0683,L,L178,core,,Gate: other user's order denied; unknown response resolves by idempotency; no fake ETA.
+REQ-0684,L,L179,core,,"D36 Reservation data: tables/combinations, duration/buffer, holds, availability query and DB concurrency."
+REQ-0685,L,L179,core,,"Gate: simultaneous booking, expired hold, overlap, timezone fixtures."
+REQ-0686,L,L180,core,P09,"D37 Reservation UI: P09 date/party/slots/preference, review, booking confirmation, unavailable alternative and secure manage link."
+REQ-0687,L,L180,core,,"Gate: server confirmation only, invalid time and capacity handling."
+REQ-0688,L,L181,optional,,"D38 Modify/cancel reservation: atomic reallocation preserving original on failure, policy/refund states, calendar and optional waitlist request."
+REQ-0689,L,L181,core,,"Gate: failed change intact, cancel replay safe, waitlist not confirmed."
+REQ-0690,L,L182,core,P20,"D39 Table sessions/QR: staff activate/close, token issuance/revoke, guest join P20, rate limits, verified table order mode."
+REQ-0691,L,L182,core,,Gate: revoked/expired or unverified virtual table can't send live order.
+REQ-0692,L,L183,core,,"D40 Dine-in service actions: independent order rounds, request waiter/bill, staff acknowledge/resolve, throttling and receipt/session link."
+REQ-0693,L,L183,core,,"Gate: duplicate service request dedup, no cross-table access."
+REQ-0694,L,L184,core,A01 A02,"D41 Staff shell/dashboard: A01/A02 role nav, actual metric queries, permission gates, branch selector."
+REQ-0695,L,L184,core,,"Gate: owner/cashier/kitchen visibility differences, metric fixture totals."
+REQ-0696,L,L185,core,A03,"D42 Orders board: A03 filtered tabs, details, Accept/Reject, prep ETA, audited state transitions."
+REQ-0697,L,L185,core,,Gate: invalid transition denied and customer sees real status.
+REQ-0698,L,L186,core,A04,"D43 Order amendments/cancellation: A04 change/add rounds, customer consent where required, stock and kitchen delta, refunds linked."
+REQ-0699,L,L186,core,,Gate: history preserved and paid totals not silently changed.
+REQ-0700,L,L187,core,A05,"D44 Kitchen queue: station split and tickets, A05 queued/cooking/ready/recall, real age/status, polling/reconnect."
+REQ-0701,L,L187,core,,Gate: all-item readiness and duplicate ticket prevention.
+REQ-0702,L,L188,core,,"D45 Printing/receipt: KOT printable CSS/PDF, receipt snapshot, print/reprint label, report failure honestly."
+REQ-0703,L,L188,core,,"Gate: reprint same ID and totals, no sale/deduction repeated."
+REQ-0704,L,L189,core,A06,"D46 Floor staff: A06 table sessions, occupancy, cleaning, transfer/merge/split rules, QR print/revoke."
+REQ-0705,L,L189,core,,"Gate: booked/occupied state integrity, no unpaid close without allowed override."
+REQ-0706,L,L190,core,A07,"D47 Reservation staff: A07 calendar/list, walk-in, assign/seat/no-show/cancel, slot blocks."
+REQ-0707,L,L190,core,,"Gate: concurrency and role scope, customer sees correct status."
+REQ-0708,L,L191,core,A08,"D48 Table layout editor: A08 forms/2D drag+keyboard, collision checks, preview/publish/rollback, dependency protection."
+REQ-0709,L,L191,core,,"Gate: invalid overlap or active capacity change rejected, public scene reflects published version."
+REQ-0710,L,L192,core,A09,"D49 Category CRUD: A09 category draft/edit/reorder/publish/hide/archive/restore/delete unused, dependencies."
+REQ-0711,L,L192,core,,"Gate: published menu updates, used category protected."
+REQ-0712,L,L193,core,A09 A10,"D50 Item CRUD: A09/A10 fields, variants, versions, preview/publish/duplicate, dietary source, history."
+REQ-0713,L,L193,core,,Gate: historical order unchanged after price edit; required data validation.
+REQ-0714,L,L194,core,A11,"D51 Modifier CRUD: A11 groups/choices min/max, mapping, defaults, availability, dependency archive."
+REQ-0715,L,L194,core,,Gate: invalid constraints and sold-out option rejection.
+REQ-0716,L,L195,core,A12,"D52 Availability manager: A12 item count, sold out/restock, time windows and bulk pause, actual order check."
+REQ-0717,L,L195,core,,"Gate: concurrent last item, hidden vs sold out, scheduled restock tests."
+REQ-0718,L,L196,core,A13,"D53 Media studio: A13 upload/preview/configure/replace/remove, 3D recipe mapping, alt/license and safe file handling."
+REQ-0719,L,L196,core,,Gate: invalid type/size/bounds and used asset delete denied.
+REQ-0720,L,L197,core,A14,"D54 Payment/refund console: A14 verified state, manual cash, partial/full refunds, reconciliation and audit."
+REQ-0721,L,L197,core,,"Gate: refund cap, duplicate event and role denial, sandbox test."
+REQ-0722,L,L198,core,P11 P12 P13,"D55 Customer account: P11/P12/P13 sign in/profile/address/favourite/history, secure guest access, reset only if real provider configured."
+REQ-0723,L,L198,core,,Gate: IDOR negative tests and guest checkout remains possible.
+REQ-0724,L,L199,core,A15 A22,"D56 Privacy and contact ops: A15/A22 customer data access/export/deletion request, consent/preferences, contact assignment/reply only approved."
+REQ-0725,L,L199,core,,"Gate: unauthorized export denied, audit/retention behavior verified."
+REQ-0726,L,L200,core,A17,"D57 Content and hours: A17 editable home/about/contact/brand/menu translations, closures, policy and version preview/publish."
+REQ-0727,L,L200,core,,Gate: real public read update and unsafe URL/rich text validation.
+REQ-0728,L,L201,core,A18,"D58 Fulfillment admin: A18 zones/fees/min/max/lead time/capacity/mode/pause, quote preview."
+REQ-0729,L,L201,core,,"Gate: settings apply effective revision, old order snapshots unchanged."
+REQ-0730,L,L202,core,A20,"D59 Basic reports: A20 sales/net/refunds/discount/tax/order count/AOV/mode/item, chart/table/drilldown, date/branch."
+REQ-0731,L,L202,core,,"Gate: independent fixture and timezone boundary, no invented profit."
+REQ-0732,L,L203,core,A21,"D60 Staff and security admin: A21 role/branch membership, deactivate/revoke, audit, last owner protection;"
+REQ-0733,L,L203,optional,A23,A23 session and feature flag controls.
+REQ-0734,L,L203,core,,Gate: role escalation and cross-branch negative tests.
+REQ-0735,L,L204,core,A22,"D61 Staff inbox: A22 order/reservation/payment/contact/service alerts, mark read, acknowledge/assign/resolve, retry adapter only if configured."
+REQ-0736,L,L204,core,,"Gate: idempotent notification, privacy and no fake external send."
+REQ-0737,L,L205,core,,"D62 Imports/exports: CSV menu import preview/schema/map/duplicate validation/atomic apply, PDF/CSV reports/receipt, formula injection prevention, safe filenames, Unicode/Hindi."
+REQ-0738,L,L205,core,,"Gate: malicious formula escaped, invalid rows do not corrupt data, export totals match."
+REQ-0739,L,L206,core,A23 A27,"D63 Settings and backups: A23/A27 tax/policy effective dates, receipt/locale, DB/media backup with manifest, restore staging/checksum/rollback, authorized ops."
+REQ-0740,L,L206,core,,"Gate: restore fixture exact counts/totals, wrong/corrupt backup fails safely."
+REQ-0741,L,L207,optional,A16 P17,"D64 Optional coupons/loyalty: A16/P17 if owner enabled; rule engine, usage caps, redemption/reversal, real offer display, no forced marketing."
+REQ-0742,L,L207,core,,"Gate: concurrent coupon cap, expired rules, refund reversal."
+REQ-0743,L,L207,core,,Otherwise hidden with documented scope.
+REQ-0744,L,L208,optional,A19,"D65 Optional ingredient inventory: A19 supplier/recipe/movements/count/waste/cost, low stock, report."
+REQ-0745,L,L208,core,,"Gate: no duplicate decrement, cancellation/waste rules, independent stock fixture; disable if not authorized."
+REQ-0746,L,L209,optional,A24 P16,"D66 Optional events/reviews: P16/A24 event/catering enquiry, policy and capacity;"
+REQ-0747,L,L209,core,A25,"A25 verified review moderation, owner response."
+REQ-0748,L,L209,core,,Split into separate microtasks/flags.
+REQ-0749,L,L209,core,,"Gate: no unverified review, enquiry not confirmed, conflict check."
+REQ-0750,L,L210,optional,A26,"D67 Optional delivery dispatch/multi-location: A26 real assignment/status; organization/location data scopes, separate stock/menu/hours, approved partner adapter only."
+REQ-0751,L,L210,core,,"Gate: cross-branch data isolation, actual status, no fake GPS; single-location remains simple."
+REQ-0752,L,L211,optional,,"D68 Optional notifications/PWA: transactional email/SMS provider sandbox only if approved, preferences/outbox retry; manifest/cache static public menu with stale indicator, offline draft only."
+REQ-0753,L,L211,core,,"Gate: no private cache, no auto-submit, provider failure honest."
+REQ-0754,L,L212,core,,"D69 Accessibility polish: full keyboard navigation, screen reader labels/focus, mobile sheets, reduced motion, standard fallback, translations."
+REQ-0755,L,L212,core,,"Gate: axe + manual audit where tools available, record failures; no missing accessible equivalent."
+REQ-0756,L,L213,core,,"D70 Browser/performance: bundle split, geometry/material reuse, quality adaptation, texture/model compression if applicable, context loss/recovery, memory cleanup, resize/visibility."
+REQ-0757,L,L213,core,,"Gate: actual renderer stats and lab measurements, browser matrix, no false device benchmarks."
+REQ-0758,L,L214,core,,"D71 SEO and public content: metadata, Restaurant JSON-LD, sitemap/robots/canonical, actual contact/hours, crawlable menu, noindex private routes."
+REQ-0759,L,L214,core,,Gate: validate markup/URLs and no fake ratings/PII.
+REQ-0760,L,L215,core,,"D72 Security review: OWASP access control, CSRF, rate limit, webhook verification, XSS/SQL injection, upload, secrets, dependencies, audit/retention."
+REQ-0761,L,L215,core,,Gate: negative tests and serious findings resolved or release blocked.
+REQ-0762,L,L216,core,,"D73 Reliability and regression: unit/integration/E2E suite on isolated DB, timeouts, duplicate submits, stale revisions, payment/booking race, offline and browser context loss."
+REQ-0763,L,L216,core,,"Gate: actual pass/fail reports, no disabled failing tests."
+REQ-0764,L,L217,core,,"D74 End-to-end UX audit: inspect every screen, field, click, tab, modal, route, gesture, back and data effect against registry; desktop/tablet/mobile and 2D/3D parity."
+REQ-0765,L,L217,core,,"Gate: no orphan/dead action; screenshot evidence where captured, unresolved blockers listed."
+REQ-0766,L,L218,core,,"D75 Deployment: reproducible build, migrations, env, secure HTTPS, health/readiness, logs/redaction, backup/restore, rollback, staging smoke."
+REQ-0767,L,L218,core,,"Gate: real staging test if environment permits; no secrets committed, no live payments/notifications activated without explicit approval."
+REQ-0768,L,L219,core,,"D76 Owner pilot and release: verify actual menu/food facts/hours/address/fees/tax/branding, staff workflows, physical browser tests, merchant sandbox/live approval checklist, license, accessibility and backup drill; owner signoff needed for real transactions."
+REQ-0769,L,L219,core,,"Gate: deliver artifacts/source/docs, record pending owner/device/credential gates; never claim live production readiness if any required gate blocked."
+REQ-0770,M,L222,core,,Create deterministic fixtures and test IDs.
+REQ-0771,M,L222,core,,"Unit: money/discount/tax rounding, modifier constraints, stock count, slot windows, table overlaps, permission policies, state machine, layout bounds, recipe config validation, timezone and date."
+REQ-0772,M,L222,core,,"Integration: DB migration/rollback, server price validation, concurrent reservations and stock, idempotent order and refund, stale quote, unauthorized order/token, role/branch scope, session revoke, asset upload validation, audit and notification dedup, restore."
+REQ-0773,M,L222,core,,"E2E (Playwright Chromium, Firefox, WebKit when available; mobile emulation not actual device):"
+REQ-0774,M,L223,core,,"T01 Fresh public home, all nav links and real hours, search and menu without loading Three.js."
+REQ-0775,M,L224,core,,"T02 Enter 360, rotate full yaw with mouse/touch/keyboard, all zones reachable, no clipping, return/reset/fullscreen supported/unsupported, close tour preserves cart."
+REQ-0776,M,L225,core,,"T03 Select table, view seated angle, choose reservation preference; virtual table alone cannot place live dine-in order."
+REQ-0777,M,L226,core,,"T04 Open floating pizza/burger/paneer/biryani/pasta/dosa/cake/drink, actual geometry renders/rotates, prev/next/search, category selection, zoom/reset/pause, reduced motion, touch independence."
+REQ-0778,M,L227,core,,"T05 Item customization required options and invalid input, price changes, add/edit/remove/quantity/clear cart, 2D/3D parity and refresh."
+REQ-0779,M,L227,core,,Sold out and stale price accepted only after review.
+REQ-0780,M,L228,core,,"T06 Pickup order guest end-to-end, scheduled slot and cash payment, staff accept -> kitchen prepare -> ready -> picked up, customer status and receipt same committed total."
+REQ-0781,M,L229,optional,,"T07 Delivery outside/inside zone, fee and minimum, available slot, actual dispatch only if enabled; no fake GPS."
+REQ-0782,M,L229,core,,"Dine-in verified QR join, independent rounds, waiter request, bill and close session."
+REQ-0783,M,L230,core,,"T08 Checkout double click, dropped response, retry same key, refresh, offline draft, no second order or phantom confirmation; invalid quote and tampered price fail."
+REQ-0784,M,L231,core,,"T09 Payment sandbox success/fail/pending/cancel, duplicate webhook, bad signature/amount, lost callback, partial/full refund, cash manual confirmation and report reconciliation; no live funds unless approved."
+REQ-0785,M,L232,core,,"T10 Two guests concurrently reserve same table/slot, exactly one confirmation, expired hold, modify/cancel/no-show, waitlist, policy/deposit, timezone and closed days; original booking preserved on failed modify."
+REQ-0786,M,L233,core,,"T11 Admin adds category/item/modifier, uploads/creates recipe, changes price, hides/publishes, sold out/restock, archives/restores; public sees actual changes; old receipt unchanged."
+REQ-0787,M,L234,core,,"T12 Admin floor/table edit and publish, QR revoke, active booking dependency, layout overlap rejection, 2D and 3D same IDs."
+REQ-0788,M,L235,core,,"T13 Staff permissions: guest cannot read another order/reservation; kitchen cannot see finance/customer PII; branch manager cannot access other branch; role tamper, forced browsing and IDOR denied; last owner protected."
+REQ-0789,M,L236,core,,"T14 Reports: independent example, cash vs verified digital vs pending, cancelled/refunded orders, timezone/date/branch filters; exports match, CSV formulas sanitized, receipt/KOT reprints don't duplicate transactions."
+REQ-0790,M,L237,core,,"T15 Backup/restore/migration: encrypted or protected according to chosen storage, checksums, corruption, old schema, restore staged/rollback, counts and financial totals reconcile."
+REQ-0791,M,L238,core,,"T16 Accessibility: keyboard only complete order/reserve, screen reader labels, focus restoration, 200% zoom/reflow, 320px mobile, reduced motion and sound defaults, no color-only status, no forced drag/3D."
+REQ-0792,M,L239,core,,"T17 Browser/performance: WebGL2 unavailable, renderer context lost, asset load failure, tab hidden, route repeatedly opened/closed, low memory/slow connection, orientation, actual low mode fps/draw calls; ordinary menu and checkout unaffected."
+REQ-0793,M,L239,core,,Chromium/Firefox/WebKit results recorded separately; actual Android Chrome/iOS Safari tests separate from emulation.
+REQ-0794,M,L240,optional,,"T18 Optional feature flag checks: disabled navigation/actions absent; enabled coupons/inventory/events/reviews/PWA/dispatch pass real workflows, no fake confirmations or private offline cache."
+REQ-0795,M,L241,core,,"T19 Security and reliability: malformed uploads, XSS payloads, unauthorized exports, CSRF, rate limits, duplicate API requests, stale admin edit, server outage, invalid tokens, redacted logs; test only own isolated app."
+REQ-0796,M,L242,core,,T20 Full route/action trace audit: every action ID has passing test or documented manual evidence/blocked state; screenshots not fabricated.
+REQ-0797,M,L242,core,,"Test owner pilot with genuine menu, printer/payment credentials/physical device only when supplied."
+REQ-0798,M,L242,core,,Mark NOT RUN explicitly.
+REQ-0799,M,L243,core,,"Fixture for report: order A ₹450 fully cash paid, order B ₹300 online captured with ₹100 confirmed refund, order C ₹200 pending/unpaid, order D ₹150 cancelled before capture."
+REQ-0800,M,L243,core,,"Define recognized sales basis separately: confirmed net collections = ₹650, pending/unpaid not counted as collected, cancelled no collections."
+REQ-0801,M,L243,core,,"If recognizing earned revenue separately, use documented order completion policy."
+REQ-0802,M,L243,core,,Verify independent SQL or hand calculation.
+REQ-0803,M,L243,core,,No taxes/fees in fixture unless explicitly added.
+REQ-0804,M,L243,core,,All example data clearly marked test/demo.
+REQ-0805,N,L246,core,,"Persist README.md (setup/dev/build/test/deploy), AGENTS.md (short working rules and context budget), docs/PLAN.md, docs/NEXT_TASK.md (one next task, dependencies, input files, test command), docs/PROGRESS.md, docs/REQUIREMENTS_TRACE.csv, docs/DECISIONS.md, docs/KNOWN_ISSUES.md, docs/TEST_RESULTS.md, docs/RELEASE_CHECKLIST.md, docs/USER_GUIDE.md (customer), docs/STAFF_GUIDE.md, docs/OWNER_SETUP.md, docs/OPERATIONS.md (orders, refunds, kitchen, backup and downtime), docs/SECURITY.md, docs/ASSET_LICENSES.md, CHANGELOG.md, LICENSE/THIRD_PARTY_NOTICES as appropriate."
+REQ-0806,N,L246,core,,Maintain machine-readable task manifest statuses NOT_STARTED/IN_PROGRESS/BLOCKED/VERIFIED/SKIPPED_BY_OWNER with reasons.
+REQ-0807,N,L246,core,,"Each task checkpoint: ID, goal, changed files, commands and exit results, test evidence, bugs, next task, assumptions and blockers."
+REQ-0808,N,L246,core,,"Only mark VERIFIED after actual acceptance, not after code generation."
+REQ-0809,N,L246,core,,Context reset allowed only after durable state saved.
+REQ-0810,N,L246,core,,Never reread huge whole repo when targeted files suffice.
+REQ-0811,N,L246,core,,Keep concise outputs for token saving without reducing feature scope.
+REQ-0812,N,L247,core,,"Deliver actual source, lockfile, runnable local demo and test credentials isolated to demo, seed/menu examples, database schema/migrations, compiled frontend build (if environment supports), staging deployment configuration, real screenshot(s) if rendered, test reports and performance measurements, browser support matrix, complete screen/action trace, operator manuals, security review and remaining owner approvals."
+REQ-0813,N,L247,core,,"Do not include real secret keys, customer data or copyrighted assets without license."
+REQ-0814,N,L247,core,,"Production setup requires actual restaurant menu/price/food facts, business policies, identity/merchant keys, server/database/HTTPS and owner confirmation."
+REQ-0815,N,L247,core,,Hosting and payment providers may charge; do not promise free production.
+REQ-0816,N,L247,core,,"If environment cannot compile, run tests or deploy, preserve complete source and explicitly list missing checks; no fake completion."
+REQ-0817,N,L247,core,,Provide a simple 2D-only mode that remains usable if all 3D assets fail.
+REQ-0818,N,L247,core,,Provide fallback public site for WebGL2 unsupported browsers.
+REQ-0819,N,L249,core,,RESEARCH BASELINE (REFERENCES FOR IMPLEMENTATION;
+REQ-0820,N,L249,core,,RECHECK CURRENT DOCS WHEN CODING)
+REQ-0821,N,L250,core,,"These sources informed the requirements, not a claim to copy the vendors, use their APIs, or comply automatically with all regulations."
+REQ-0822,N,L250,core,,Use original code/design and verify actual owner policies.
+REQ-0823,N,L250,core,,Links checked during preparation on 6 December 2026.
+REQ-0824,N,L250,core,,"Performance budgets, scene dimensions, sample menu and phase splits are proposed design targets, not sourced measurements."
+REQ-0825,N,L251,core,,"Toast online ordering (pickup/delivery, menu setup and operational testing): https://support.toasttab.com/en/article/Getting-Started-Online-Ordering"
+REQ-0826,N,L252,core,,Toast menu/modifier and ordering behavior: https://support.toasttab.com/en/article/Menu-Functionality-and-Digital-Ordering-Platforms
+REQ-0827,N,L253,core,,Square menu visibility and channels: https://squareup.com/help/us/en/article/8553-manage-your-menus-across-locations-and-sales-channels
+REQ-0828,N,L254,core,,Square modifier options and availability: https://squareup.com/help/us/en/article/5119-create-and-manage-item-modifiers ; https://squareup.com/help/us/en/article/8495-beta-item-availability
+REQ-0829,N,L255,core,,Square pickup and delivery constraints: https://squareup.com/help/us/en/article/8608-set-up-pickup-options-for-your-online-ordering-profile ; https://squareup.com/help/us/en/article/8609-set-up-delivery-options-for-your-online-ordering-profile
+REQ-0830,N,L256,core,,OpenTable table management and reservation operations: https://www.opentable.com/restaurant-solutions/our-solutions/ ; https://www.opentable.com/restaurant-solutions/plans/core/ ; https://help.opentable.com/s/article/What-can-a-restaurant-help-me-with?language=en_US
+REQ-0831,N,L257,core,,Toast kitchen display: https://pos.toasttab.com/hardware/kitchen-display-system
+REQ-0832,N,L258,core,,Three.js WebGLRenderer WebGL2: https://threejs.org/docs/pages/WebGLRenderer ; scene setup: https://threejs.org/manual/pages/creating-a-scene ; responsive: https://threejs.org/manual/pages/responsive.html
+REQ-0833,N,L259,core,,Three.js optimization/instancing: https://threejs.org/manual/pages/optimize-lots-of-objects.html ; https://threejs.org/docs/pages/InstancedMesh.html ; rendering on demand: https://threejs.org/manual/pages/rendering-on-demand.html ; cleanup: https://threejs.org/manual/pages/cleanup.html
+REQ-0834,N,L260,optional,,Three.js GLTF and texture loader: https://threejs.org/docs/pages/GLTFLoader.html ; https://threejs.org/docs/pages/KTX2Loader.html
+REQ-0835,N,L261,core,,MDN WebGL best practices/context loss: https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices ; https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context/loseContext
+REQ-0836,N,L262,core,,W3C WCAG 2.2: https://www.w3.org/TR/WCAG22/ ; implementation techniques: https://www.w3.org/WAI/WCAG22/Techniques/
+REQ-0837,N,L263,core,,OWASP authorization: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html ; payment gateway: https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Payment_Gateway_Integration_Cheat_Sheet.html ; webhook security: https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html
+REQ-0838,N,L264,core,,Razorpay web standard checkout and server verification: https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/ ; https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/build-integration/ (review merchant prerequisites and official current documentation; not a mandatory provider).
+REQ-0839,N,L265,core,,Google Restaurant/LocalBusiness structured data: https://developers.google.com/search/docs/appearance/structured-data/local-business
+REQ-0840,N,L266,core,,FSSAI FAQ on display of information: https://www.fssai.gov.in/upload/uploadfiles/files/FAQ-%20Display%20of%20Information.pdf (scope and display obligations must be verified for actual establishment; food facts supplied by owner).
+REQ-0841,N,L267,core,,Web Vitals: https://web.dev/articles/vitals ;
+REQ-0842,N,L267,core,,Playwright browser tests: https://playwright.dev/docs/browsers ; emulation: https://playwright.dev/docs/emulation
+REQ-0843,N,L268,optional,,MDN offline PWA caching: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching
+REQ-0844,N,L270,core,,FINAL COMMAND
+REQ-0845,N,L271,core,,Start B00 now.
+REQ-0846,N,L271,core,,"Inspect the actual workspace; create the persistent blueprint and task plan; proceed through B00–B11 and D00–D76 in dependency order, one microtask per loop, running real checks and saving evidence."
+REQ-0847,N,L271,core,,"Build an elegant, lightweight, genuinely navigable 360° restaurant with floating procedural 3D dishes and fully functional ordinary menu, reservations, checkout and administration."
+REQ-0848,N,L271,core,,"Do not chase photorealism, omit core functionality, generate fake transactions, or stop at a visual mockup."
+REQ-0849,N,L271,optional,,Keep optional and real-payment integrations gated until approved.
+REQ-0850,N,L271,core,,Report exact blockers and next task when tools or external prerequisites are absent.
+REQ-0851,N,L271,core,,Work within the current agent's tools and permissions.
