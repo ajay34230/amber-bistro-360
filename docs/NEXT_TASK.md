@@ -1,7 +1,8 @@
 # Next task (resume here; reply CONTINUE)
 
-- Repo HEAD: 55cb970 (CI success). Read PROGRESS.md.
-- Phase: D05 Design primitives.
-- Scope: src/design/ Button, Field (label + error summary + aria-describedby), Card, Tabs (roving focus), Drawer and Modal (focus trap, Escape closes top layer, focus restore), Toast (aria-live polite), Skeleton (only while loading), ConfirmDialog (consequence text). Reduced-motion honored via CSS media query.
-- Test: tests/design.spec.ts: Escape closes modal and restores focus; Tab stays inside modal; toast has role=status; field error linked by aria-describedby; touch target >= 44px on buttons.
-- Gate: keyboard, focus, contrast spot check, reusable component tests in CI.
+- Repo HEAD: f54bc4d (CI success). Read PROGRESS.md.
+- Done: D00–D06.
+- Phase: D07 Home/about/contact.
+- Scope: editable home/about text from business config; CTAs to /menu, /tour, /reserve; contact form (name, email, message) with server-side validation, store in `contact_messages`, visible error and no fake success; staff queue link; SEO title/description.
+- Test: integration: valid POST stores row; invalid POST returns field errors; UI: invalid submit shows accessible error; no success message without 2xx.
+- Gate: real form save and error, no fake submission.

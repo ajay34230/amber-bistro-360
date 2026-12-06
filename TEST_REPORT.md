@@ -13,5 +13,8 @@
 | c00a2ae | (docs) | — | checkpoint only |
 | 25d7f5c | (run) | failure | D04: footer duplicate text, strict locator; 85 passed otherwise |
 | 55cb970 | (run) | success | D04 fixed |
+| 5bd8d58 | (run) | success | D05 design primitives |
+| 3e346ed | (run) | failure | D06: test DB had no business_settings row → 404 |
+| f54bc4d | (run) | success | D06 seed fixed; business integration tests pass |
 
 Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.

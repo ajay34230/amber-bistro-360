@@ -15,7 +15,9 @@
 | D02 DB + migrations | done | 659f1a4 failed → fixed df78272 success (69 passed) |
 | D03 auth/sessions | done | 11b0ef4 → 94b5f1d, CI success (serial run) |
 | D04 public shell | done | 25d7f5c failed (duplicate text) → 55cb970 success |
-| D05–D76 | not started | — |
+| D05 design primitives | done | 5bd8d58 CI success |
+| D06 business config | done | 3e346ed failed (seed) → f54bc4d CI success |
+| D07–D76 | not started | — |
 
 Known gaps:
 - Blueprint B05–B10 are compact summaries, not per-screen specs. Accepted under the controller rule (one compact document).
