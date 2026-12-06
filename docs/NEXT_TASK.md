@@ -1,7 +1,9 @@
-# Next task
+# Next task (resume here; reply CONTINUE)
 
-- Phase: D01 Domain types and errors.
-- Output: src/domain/money.ts (integer paise helpers), src/domain/errors.ts, unit tests (Vitest or Playwright-free node test via tsx).
-- Gate: unit tests for invalid amount and rounding pass in CI.
-- Then: D02 DB, D03 auth, D04 public shell (already partly done in App.tsx).
-- Resume command: CONTINUE.
+- Phase: D03 Auth sessions.
+- Repo HEAD: df78272 (CI success). Read PROGRESS.md first.
+- Scope: server/ Express app; guest token (high-entropy, hashed in DB); staff login with scrypt (node:crypto, no new dep); session table + expiry + revoke; CSRF token for cookie mutations; rate limit on login; role middleware with branch scope.
+- Migration: db/migrations/0002_auth.sql (sessions, guest_tokens, credentials). Never edit 0001.
+- Tests: tests/integration/auth.spec.ts (expired/invalid session denied, unauthorized branch denied, login lockout, CSRF missing denied). Run in CI with DATABASE_URL.
+- Gate: expired/invalid sessions and unauthorized branch requests denied (master L, D03).
+- Blocked: none. Owner data not needed (demo staff seeded in test only).

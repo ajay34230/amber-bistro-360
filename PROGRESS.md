@@ -1,12 +1,23 @@
-# Progress
+# Progress (canonical)
 
-| Phase | Status | Evidence |
+| Phase | Status | Evidence (commit / CI run) |
 |---|---|---|
 | B00 baseline | done | docs/B00_baseline.md |
-| B01 requirements | done | blueprint/REQUIREMENTS.csv (851 rows), blueprint/B01_GATE.md |
-| B02 roles/decisions | done (concise) | blueprint/DECISIONS.md, blueprint/ROLE_MATRIX.csv |
-| D00 repo/app setup | done | React + Vite + TS app, CI run 47697323325 success |
-| D01–D76 | not started | — |
+| B01 requirements | done | blueprint/REQUIREMENTS.csv (851 rows), B01_GATE.md |
+| B02 roles/decisions | done | blueprint/DECISIONS.md, ROLE_MATRIX.csv |
+| B03 navigation | done (route map + wireframes) | 15b883c, CI 47698042595 success; blueprint/BLUEPRINT.md |
+| B04 design tokens | done | blueprint/DESIGN_TOKENS.json |
+| B05–B09 blueprint | done (compact) | blueprint/BLUEPRINT.md |
+| B10 backend/tests plan | done (compact) | blueprint/BLUEPRINT.md, master section M |
+| B11 coverage audit | PENDING: needs status column in REQUIREMENTS.csv | — |
+| D00 repo/app | done, re-verified | e0edcda CI success; 273ba5e CI success |
+| D01 domain (paise, time, errors, states) | done | 726515c + fix 273ba5e, CI success |
+| D02 DB + migrations | done | 659f1a4 + df78272, CI success, 69 passed, DB tests not skipped |
+| D03 auth/sessions | NOT STARTED | — |
+| D04–D76 | not started | — |
 
-Current app: home, menu (8 demo items), cart count, tax 5% demo, simulated order (no payment).
-Not yet: 3D scene (D13+), backend (D02+), admin (D41+), real tests for D01–D76.
+Known gaps:
+- Blueprint B05–B10 are compact summaries, not per-screen specs. Accepted under the controller rule (one compact document).
+- 3D demo (demo/index.html) is not yet integrated into the React app (D13–D29).
+- Repo is public (owner asked for private; this session cannot change visibility).
+- Owner business data is still placeholder demo data.
