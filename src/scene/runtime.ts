@@ -1,6 +1,8 @@
 // Scene runtime (D13). Three.js is imported lazily so ordinary pages never load it.
 // Exactly one renderer may exist at a time. dispose() stops the loop and releases the GL context.
 import { qualityFor, type QualityLevel } from './quality';
+import { buildRoom } from './room';
+import { EYE_HEIGHT } from './layout';
 
 export function detectWebGL(): boolean {
   try {
@@ -38,7 +40,10 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x111318);
   const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 100);
-  camera.position.set(0, 1.55, 0);
+  camera.position.set(0, EYE_HEIGHT, 4.5);
+  const room = buildRoom(THREE);
+  scene.add(room.group);
+  let measured = false;
 
   const resize = () => {
     const w = Math.max(1, container.clientWidth);
@@ -56,6 +61,11 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const frame = () => {
     if (stopped) return;
     renderer.render(scene, camera);
+    if (!measured) {
+      measured = true;
+      canvas.dataset.triangles = String(renderer.info.render.triangles);
+      canvas.dataset.drawCalls = String(renderer.info.render.calls);
+    }
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
@@ -67,6 +77,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       cancelAnimationFrame(raf);
       ro.disconnect();
       scene.clear();
+      room.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

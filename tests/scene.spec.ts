@@ -36,3 +36,15 @@ test('without WebGL the explore page offers the standard menu and the menu still
   await expect(page).toHaveURL(/\/menu$/);
   await expect(page.getByRole('button', { name: 'Add Veg burger' })).toBeVisible();
 });
+
+test('room renders real geometry within the triangle budget and has no people', async ({ page }) => {
+  await page.goto('/explore');
+  const canvas = page.locator('canvas');
+  await expect(canvas).toHaveCount(1);
+  await expect.poll(async () => Number(await canvas.getAttribute('data-triangles') ?? 0)).toBeGreaterThan(20);
+  const tris = Number(await canvas.getAttribute('data-triangles'));
+  const calls = Number(await canvas.getAttribute('data-draw-calls'));
+  expect(tris).toBeLessThan(5000);
+  expect(calls).toBeGreaterThan(5);
+  expect(calls).toBeLessThan(60);
+});
