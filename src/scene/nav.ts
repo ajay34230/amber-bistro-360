@@ -26,6 +26,7 @@ export const START_POSITION: Pt = NODES[ENTRY];
 
 export const DESTINATIONS: Destination[] = [
   { id: 'ENTRANCE', label: 'Entrance', node: ENTRY, face: { x: 0, z: 0 } },
+  { id: 'HALL', label: 'Main hall', node: 'M-C', face: { x: COUNTER.x, z: COUNTER.z } },
   { id: 'COUNTER', label: 'Counter', node: 'B-C', face: { x: COUNTER.x, z: COUNTER.z } },
   ...TABLES.map((t, i): Destination => ({
     id: t.id, label: `Table ${t.id}`, node: i < 3 ? `B-${['L2', 'C', 'R2'][i]}` : `M-${['L2', 'C', 'R2'][i - 3]}`, face: { x: t.x, z: t.z },

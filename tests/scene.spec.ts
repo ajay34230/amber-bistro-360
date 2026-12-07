@@ -194,3 +194,70 @@ test.describe('D17 movement', () => {
     await expect.poll(() => attr(page, 'data-moving'), { timeout: 15000 }).toBe('false');
   });
 });
+
+test.describe('D18 map and zones', () => {
+  const attr = (page: import('@playwright/test').Page, a: string) => page.locator('canvas').getAttribute(a);
+
+  test('map offers six table buttons plus counter and entrance', async ({ page }) => {
+    await page.goto('/explore');
+    await expect(page.getByRole('button', { name: /^Map: Table T0[1-6]$/ })).toHaveCount(6);
+    await expect(page.getByRole('button', { name: 'Map: Counter' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Map: Entrance' })).toBeVisible();
+  });
+
+  test('clicking a map table goes to the same waypoint as the list button', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Map: Table T03' }).click();
+    await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe('B-R2');
+  });
+
+  test('keyboard Enter on a focused map table selects the same destination', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Map: Table T05' }).focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe('M-C');
+  });
+
+  test('map marker stays in sync with the camera position', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Counter' }).click();
+    await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe('B-C');
+    await expect.poll(() => attr(page, 'data-moving')).toBe('false');
+    const marker = page.getByTestId('map-player');
+    await expect(marker).toHaveAttribute('data-x', (await attr(page, 'data-x'))!);
+    await expect(marker).toHaveAttribute('data-z', (await attr(page, 'data-z'))!);
+  });
+
+  test('arrival is announced once in a polite live region', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Counter' }).click();
+    await expect(page.locator('#explore-live')).toHaveText('Now at Counter', { timeout: 15000 });
+    await expect(page.locator('#explore-live')).toHaveAttribute('aria-live', 'polite');
+  });
+
+  test('map can be hidden and shown; toggle reports its state', async ({ page }) => {
+    await page.goto('/explore');
+    const toggle = page.getByRole('button', { name: 'Hide map' });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await toggle.click();
+    await expect(page.getByRole('button', { name: 'Map: Counter' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Show map' })).toHaveAttribute('aria-expanded', 'false');
+    await page.getByRole('button', { name: 'Show map' }).click();
+    await expect(page.getByRole('button', { name: 'Map: Counter' })).toBeVisible();
+  });
+
+  test('without WebGL a static floor plan and zone list replace the 3D view', async ({ page }) => {
+    await page.addInitScript(() => {
+      const orig = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type: string, ...rest: unknown[]) {
+        if (type.includes('webgl')) return null;
+        return (orig as (...a: unknown[]) => unknown).call(this, type, ...rest) as never;
+      } as typeof orig;
+    });
+    await page.goto('/explore');
+    await expect(page.getByRole('img', { name: /Floor plan: six tables/ })).toBeVisible();
+    await expect(page.getByText('Main hall: tables T01 to T06 in two rows')).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Map:/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Reserve a table' })).toBeVisible();
+  });
+});

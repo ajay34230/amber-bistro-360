@@ -24,7 +24,9 @@ export interface NavApi {
   node: () => string;
   moving: () => boolean;
 }
-export interface SceneHandle { dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
+export interface Snapshot { x: number; z: number; yaw: number; node: string; moving: boolean }
+export interface SceneHandle {
+  subscribe: (cb: (s: Snapshot) => void) => () => void; dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
 
 let active = 0;
 export function activeRenderers(): number { return active; }
@@ -61,7 +63,9 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   // View state and look controls. touch-action pan-y keeps vertical page scrolling free on touch screens.
   let view: View = { ...DEFAULT_VIEW };
   camera.rotation.order = 'YXZ';
+  let viewDirty = true;
   const applyView = (v: View) => {
+    viewDirty = true;
     view = clampView(v);
     camera.rotation.set(view.pitch, view.yaw, 0);
     camera.fov = view.fov;
@@ -84,7 +88,11 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   let travelled = 0;
   let total = 0;
   let faceYaw: number | null = null;
+  const listeners = new Set<(s: Snapshot) => void>();
+  let dirty = true;
+  const snapshot = (): Snapshot => ({ x: pos.x, z: pos.z, yaw: view.yaw, node, moving: path.length > 0 });
   const setPos = (p: Pt) => {
+    dirty = true;
     pos = clampToRoom(p);
     camera.position.set(pos.x, EYE_HEIGHT, pos.z);
     canvas.dataset.x = pos.x.toFixed(2);
@@ -205,6 +213,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const frame = () => {
     if (stopped) return;
     advance();
+    if (dirty || viewDirty) { dirty = false; viewDirty = false; const snap = snapshot(); listeners.forEach(cb => cb(snap)); }
     renderer.render(scene, camera);
     if (!measured) {
       measured = true;
@@ -218,12 +227,14 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   raf = requestAnimationFrame(frame);
 
   return {
+    subscribe: cb => { listeners.add(cb); cb(snapshot()); return () => { listeners.delete(cb); }; },
     view: { get: () => view, nudge: k => applyView(stepView(view, k)) },
     nav,
     wasDrag: () => travel > DRAG_THRESHOLD_PX,
     dispose: () => {
       if (stopped) return;
       stopped = true;
+      listeners.clear();
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', endDrag);

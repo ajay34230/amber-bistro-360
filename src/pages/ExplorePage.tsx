@@ -4,7 +4,8 @@ import { detectWebGL, startScene, type SceneHandle } from '../scene/runtime';
 import { toViewKey, type ViewKey } from '../scene/camera';
 import { Button } from '../design/Button';
 import { DESTINATIONS } from '../scene/nav';
-import type { MoveDir } from '../scene/runtime';
+import type { MoveDir, Snapshot } from '../scene/runtime';
+import { MiniMap } from './MiniMap';
 
 type State = 'checking' | 'running' | 'fallback';
 
@@ -13,6 +14,10 @@ export function ExplorePage() {
   const box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<State>('checking');
   const handleRef = useRef<SceneHandle | null>(null);
+  const [snap, setSnap] = useState<Snapshot | null>(null);
+  const [mapOpen, setMapOpen] = useState(true);
+  const [announce, setAnnounce] = useState('');
+  const wasMoving = useRef(false);
   const nudge = (k: ViewKey) => handleRef.current?.view.nudge(k);
   const move = (d: MoveDir) => handleRef.current?.nav.move(d);
   const goTo = (id: string) => handleRef.current?.nav.goTo(id);
@@ -21,6 +26,7 @@ export function ExplorePage() {
     document.title = 'Explore 360 · Amber Bistro (demo)';
     let cancelled = false;
     let handle: SceneHandle | null = null;
+    let unsub: (() => void) | null = null;
     if (!detectWebGL() || !box.current) { setState('fallback'); return; }
     startScene(box.current, 'medium', () => cancelled)
       .then(h => {
@@ -28,10 +34,19 @@ export function ExplorePage() {
         if (cancelled) { h.dispose(); return; }
         handle = h;
         handleRef.current = h;
+        unsub = h.subscribe(next => {
+          setSnap(next);
+          // Announce once per arrival, never per frame.
+          if (wasMoving.current && !next.moving) {
+            const label = DESTINATIONS.find(d => d.node === next.node)?.label ?? 'the aisle';
+            setAnnounce(`Now at ${label}`);
+          }
+          wasMoving.current = next.moving;
+        });
         setState('running');
       })
       .catch(() => { if (!cancelled) setState('fallback'); });
-    return () => { cancelled = true; handleRef.current = null; handle?.dispose(); };
+    return () => { cancelled = true; handleRef.current = null; unsub?.(); handle?.dispose(); };
   }, []);
 
   return (
@@ -41,7 +56,14 @@ export function ExplorePage() {
         <section aria-labelledby="fb">
           <h2 id="fb">3D view is not available</h2>
           <p>Your browser or device cannot show the 3D room. You can still order from the standard menu.</p>
-          <p><Link to="/menu">Open the standard menu</Link></p>
+          <p><Link to="/menu">Open the standard menu</Link> · <Link to="/reserve">Reserve a table</Link></p>
+          <h3>Zones</h3>
+          <MiniMap />
+          <ul>
+            <li>Entrance at the front of the room</li>
+            <li>Main hall: tables T01 to T06 in two rows</li>
+            <li>Counter at the back wall</li>
+          </ul>
         </section>
       )}
       {state === 'checking' && <p>Loading 3D view…</p>}
@@ -68,6 +90,13 @@ export function ExplorePage() {
           <Button onClick={() => move('left')}>Move left</Button>{' '}
           <Button onClick={() => move('right')}>Move right</Button>
         </div>
+      )}
+      <p id="explore-live" role="status" aria-live="polite">{state === 'running' ? announce : ''}</p>
+      {state === 'running' && (
+        <section aria-label="Floor plan">
+          <Button onClick={() => setMapOpen(o => !o)} aria-expanded={mapOpen}>{mapOpen ? 'Hide map' : 'Show map'}</Button>
+          {mapOpen && <MiniMap player={snap ?? undefined} onSelect={goTo} />}
+        </section>
       )}
       {state === 'running' && (
         <nav aria-label="Go to">

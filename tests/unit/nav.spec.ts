@@ -18,8 +18,8 @@ test('every node and every destination is reachable from the entrance', () => {
   for (const id of Object.keys(NODES)) expect(route(ENTRY, id), id).not.toBeNull();
   for (const d of DESTINATIONS) expect(route(ENTRY, d.node), d.id).not.toBeNull();
 });
-test('destinations cover the entrance, counter and all six tables', () => {
-  expect(DESTINATIONS.map(d => d.id)).toEqual(['ENTRANCE', 'COUNTER', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06']);
+test('destinations cover the entrance, main hall, counter and all six tables', () => {
+  expect(DESTINATIONS.map(d => d.id)).toEqual(['ENTRANCE', 'HALL', 'COUNTER', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06']);
 });
 test('route is a shortest path along edges', () => {
   const r = route('F-C', 'B-C')!;
