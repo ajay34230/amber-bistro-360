@@ -78,17 +78,17 @@ export function buildRoom(THREE: typeof T): RoomBuild {
 
   // Windows: night view panes with dark frames on both side walls.
   const pane = geo(new THREE.PlaneGeometry(2.6, 1.9));
-  const frameH = geo(new THREE.BoxGeometry(0.06, 0.06, 2.7));
-  const frameV = geo(new THREE.BoxGeometry(0.06, 2.0, 0.06));
-  for (const [x, ry, name, dir] of [[-W / 2 + 0.02, Math.PI / 2, 'window-left', 1], [W / 2 - 0.02, -Math.PI / 2, 'window-right', -1]] as const) {
+  const frameGeo = geo(new THREE.BoxGeometry(2.78, 2.08, 0.03));
+  for (const [x, ry, name] of [[-W / 2 + 0.02, Math.PI / 2, 'window-left'], [W / 2 - 0.02, -Math.PI / 2, 'window-right']] as const) {
     for (const z of [-2.7, 2.7]) {
       const w = new THREE.Mesh(pane, glassMat);
       w.position.set(x, 1.75, z);
       w.rotation.y = ry;
       w.name = name;
-      group.add(w);
-      for (const dy of [-0.97, 0.97]) { const f = new THREE.Mesh(frameH, frameMat); f.position.set(x + dir * 0.01, 1.75 + dy, z); group.add(f); }
-      for (const dz of [-1.3, 0, 1.3]) { const f = new THREE.Mesh(frameV, frameMat); f.position.set(x + dir * 0.01, 1.75, z + dz); group.add(f); }
+      const f = new THREE.Mesh(frameGeo, frameMat); // dark frame slightly behind the pane reads as a border
+      f.position.set(x + (x < 0 ? -0.012 : 0.012), 1.75, z);
+      f.rotation.y = ry;
+      group.add(w, f);
     }
   }
 

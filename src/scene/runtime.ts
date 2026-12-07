@@ -72,13 +72,18 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new RoomEnvironment();
   const envTarget = pmrem.fromScene(envScene, 0.04);
-  scene.environment = envTarget.texture;
   envScene.traverse(o => { const m = o as import('three').Mesh; if (m.geometry) m.geometry.dispose(); const mm = m.material as import('three').Material | undefined; if (mm) mm.dispose(); });
   pmrem.dispose();
   const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 100);
   camera.position.set(START_POSITION.x, EYE_HEIGHT, START_POSITION.z);
   const room = buildRoom(THREE);
   scene.add(room.group);
+  // Reflections only on the polished floor and bar top: a scene-wide environment makes every pixel pay for PMREM lookups.
+  for (const name of ['floor', 'counter-top']) {
+    const mesh = room.group.getObjectByName(name) as import('three').Mesh | undefined;
+    const m = mesh?.material as import('three').MeshStandardMaterial | undefined;
+    if (m) { m.envMap = envTarget.texture; m.needsUpdate = true; }
+  }
   const furniture = buildFurniture(THREE);
   scene.add(furniture.group);
   let measured = false;
