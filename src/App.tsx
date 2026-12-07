@@ -99,8 +99,13 @@ function NotFound() {
 export default function App() {
   return (
     <CartProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
         <SkipLink />
+        {import.meta.env.VITE_STATIC_DEMO && (
+          <p role="note" style={{ margin: 0, padding: '8px 16px', textAlign: 'center' }}>
+            Static preview: the menu, 3D room and cart work. Checkout, reservations and order tracking need the server, which is not hosted yet.
+          </p>
+        )}
         <Header />
         <Routes>
           {ROUTES.map(def => {
