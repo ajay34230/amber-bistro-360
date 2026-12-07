@@ -270,12 +270,12 @@ test.describe('D19 table hotspots', () => {
     await page.getByRole('button', { name: 'Go to Table T05' }).click();
     await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe('M-C');
     await expect.poll(() => attr(page, 'data-moving')).toBe('false');
+    await page.locator('canvas').scrollIntoViewIfNeeded();
     const spots: { id: string; x: number; y: number }[] = JSON.parse((await attr(page, 'data-hotspots'))!);
     const t5 = spots.find(s => s.id === 'T05')!;
     expect(t5).toBeTruthy();
     const b = (await page.locator('canvas').boundingBox())!;
     await page.mouse.click(b.x + t5.x, b.y + t5.y);
-    console.log('PICKDIAG', await attr(page, 'data-pick'), JSON.stringify(b), JSON.stringify(t5), await attr(page, 'data-yaw'), await attr(page, 'data-pitch'), await attr(page, 'data-x'), await attr(page, 'data-z'));
     await expect(page.getByRole('heading', { name: 'Table T05' })).toBeVisible();
     await expect(page.getByText('Availability is not shown here')).toBeVisible();
   });
@@ -287,6 +287,7 @@ test.describe('D19 table hotspots', () => {
     await expect.poll(() => attr(page, 'data-moving')).toBe('false');
     const spots: { id: string; x: number; y: number }[] = JSON.parse((await attr(page, 'data-hotspots'))!);
     const t5 = spots.find(s => s.id === 'T05')!;
+    await page.locator('canvas').scrollIntoViewIfNeeded();
     const b = (await page.locator('canvas').boundingBox())!;
     await page.mouse.move(b.x + t5.x - 30, b.y + t5.y);
     await page.mouse.down();
