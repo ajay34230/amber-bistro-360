@@ -15,9 +15,9 @@ interface PlacedOrder { publicRef: string; token: string; paymentStatus: string;
 type Errors = Partial<Record<'name' | 'phone' | 'note' | 'tableCode' | 'pickupAt', string>>;
 
 function newKey(): string {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  return Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  const c: Crypto = crypto;
+  if (typeof c.randomUUID === 'function') return c.randomUUID();
+  return Array.from(c.getRandomValues(new Uint8Array(16)), (x: number) => x.toString(16).padStart(2, '0')).join('');
 }
 const time = (iso: string) => new Intl.DateTimeFormat('en-IN', { timeZone: DEMO_HOURS.timeZone, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso));
 
