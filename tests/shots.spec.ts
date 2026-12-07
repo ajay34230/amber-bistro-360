@@ -35,5 +35,12 @@ test.describe('screenshots', () => {
     await page.waitForTimeout(500);
     await canvas.screenshot({ type: 'jpeg', quality: 72, path: 'screenshots/08-room-seated-T02.jpg' });
     await page.screenshot({ type: 'jpeg', quality: 72, path: 'screenshots/09-explore-with-card.jpg', fullPage: true });
+    await page.getByRole('button', { name: 'Inspect Margherita pizza in 3D' }).click();
+    await expect(page.locator('.holo-dish')).toHaveAttribute('data-holo', 'running', { timeout: 30000 });
+    await page.waitForTimeout(900);
+    await page.screenshot({ type: 'jpeg', quality: 80, path: 'screenshots/10-hologram-pizza.jpg' });
+    await page.getByRole('button', { name: 'Inspect Chocolate cake slice in 3D' }).click();
+    await page.waitForTimeout(900);
+    await page.screenshot({ type: 'jpeg', quality: 80, path: 'screenshots/11-hologram-cake.jpg' });
   });
 });
