@@ -261,3 +261,73 @@ test.describe('D18 map and zones', () => {
     await expect(page.getByRole('link', { name: 'Reserve a table' })).toBeVisible();
   });
 });
+
+test.describe('D19 table hotspots', () => {
+  const attr = (page: import('@playwright/test').Page, a: string) => page.locator('canvas').getAttribute(a);
+
+  test('clicking a table in the 3D view opens its card with the actual table ID', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Table T05' }).click();
+    await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe('M-C');
+    await expect.poll(() => attr(page, 'data-moving')).toBe('false');
+    const spots: { id: string; x: number; y: number }[] = JSON.parse((await attr(page, 'data-hotspots'))!);
+    const t5 = spots.find(s => s.id === 'T05')!;
+    expect(t5).toBeTruthy();
+    const b = (await page.locator('canvas').boundingBox())!;
+    await page.mouse.click(b.x + t5.x, b.y + t5.y);
+    await expect(page.getByRole('heading', { name: 'Table T05' })).toBeVisible();
+    await expect(page.getByText('Availability is not shown here')).toBeVisible();
+  });
+
+  test('a drag across a table does not open the card', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Table T05' }).click();
+    await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe('M-C');
+    await expect.poll(() => attr(page, 'data-moving')).toBe('false');
+    const spots: { id: string; x: number; y: number }[] = JSON.parse((await attr(page, 'data-hotspots'))!);
+    const t5 = spots.find(s => s.id === 'T05')!;
+    const b = (await page.locator('canvas').boundingBox())!;
+    await page.mouse.move(b.x + t5.x - 30, b.y + t5.y);
+    await page.mouse.down();
+    await page.mouse.move(b.x + t5.x + 30, b.y + t5.y, { steps: 6 });
+    await page.mouse.up();
+    await expect(page.getByRole('heading', { name: /^Table T0/ })).toHaveCount(0);
+  });
+
+  test('keyboard list opens the same card, Escape closes it and returns focus to the viewport', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Table T02 details' }).click();
+    await expect(page.getByRole('heading', { name: 'Table T02' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('heading', { name: 'Table T02' })).toHaveCount(0);
+    await expect(page.getByRole('group', { name: /3D view/ })).toBeFocused();
+  });
+
+  test('card links: reserve carries the table preference, browse goes to the menu; no dine-in order without a table code', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Table T03 details' }).click();
+    await expect(page.getByRole('link', { name: /Reserve this table/ })).toHaveAttribute('href', '/reserve?table=T03');
+    await expect(page.getByRole('link', { name: 'Browse menu' })).toHaveAttribute('href', '/menu');
+    await expect(page.getByText('scan the QR code at the table or enter the table code')).toBeVisible();
+    await expect(page.getByRole('button', { name: /start dine-in/i })).toHaveCount(0);
+  });
+
+  test('Explore seat lowers the eye height, and leaving the seat restores it', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Table T02 details' }).click();
+    await page.getByRole('button', { name: 'Explore seat' }).click();
+    await expect.poll(() => attr(page, 'data-seated')).toBe('true');
+    expect(Number(await attr(page, 'data-z'))).toBeCloseTo(-2.95, 1);
+    await page.getByRole('button', { name: 'Go to Counter' }).click();
+    await expect.poll(() => attr(page, 'data-seated')).toBe('false');
+  });
+
+  test('seated camera animates in normal motion and ends seated', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Table T01 details' }).click();
+    await page.getByRole('button', { name: 'Explore seat' }).click();
+    await expect.poll(() => attr(page, 'data-seated'), { timeout: 20000 }).toBe('true');
+    await expect.poll(() => attr(page, 'data-moving')).toBe('false');
+  });
+});

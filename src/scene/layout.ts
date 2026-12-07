@@ -48,3 +48,19 @@ export function footprints(): Footprint[] {
     box('COUNTER', COUNTER.x, COUNTER.z, COUNTER.width / 2, COUNTER.depth / 2),
   ];
 }
+
+// ---- Table facts shown on the table card (D19). Only layout-derived facts. Anything the owner has not supplied says so. ----
+export const SEAT_EYE_HEIGHT = 1.15;
+export interface TableInfo { id: string; label: string; zone: string; seats: number; accessibility: string }
+export const TABLE_INFO: TableInfo[] = TABLES.map(t => ({
+  id: t.id,
+  label: `Table ${t.id}`,
+  zone: `Main hall, ${t.z < 0 ? 'back' : 'front'} row`,
+  seats: 4,
+  accessibility: 'Step-free access details have not been added yet. Please ask staff.',
+}));
+// Seat used for the seated view: the chair on the counter side of the table, so the approach from the aisle is clear.
+export function seatFor(tableId: string): { x: number; z: number } | null {
+  const t = TABLES.find(x => x.id === tableId);
+  return t ? { x: t.x, z: t.z - CHAIR.ringRadius } : null;
+}

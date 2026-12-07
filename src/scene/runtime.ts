@@ -4,6 +4,7 @@ import { qualityFor, type QualityLevel } from './quality';
 import { buildRoom } from './room';
 import { buildFurniture } from './furniture';
 import { EYE_HEIGHT } from './layout';
+import { SEAT_EYE_HEIGHT, seatFor, TABLES } from './layout';
 import { ENTRY, NODES, START_POSITION, DESTINATIONS, route, neighborInDirection, forwardOf, yawToward, positionAlong, pathLength, dist, clampToRoom, type Pt } from './nav';
 import { DEFAULT_VIEW, DRAG_THRESHOLD_PX, clampView, dragView, stepView, type View, type ViewKey } from './camera';
 
@@ -20,13 +21,17 @@ export type MoveDir = 'forward' | 'back' | 'left' | 'right';
 export interface ViewApi { get: () => View; nudge: (k: ViewKey) => void }
 export interface NavApi {
   goTo: (destinationId: string) => boolean;
+  /** walk to the table's aisle anchor, then to its seat at seated eye height */
+  sit: (tableId: string) => boolean;
   move: (d: MoveDir) => boolean;
   node: () => string;
   moving: () => boolean;
 }
-export interface Snapshot { x: number; z: number; yaw: number; node: string; moving: boolean }
+export interface Snapshot { x: number; z: number; yaw: number; node: string; moving: boolean; seated: boolean }
 export interface SceneHandle {
-  subscribe: (cb: (s: Snapshot) => void) => () => void; dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
+  subscribe: (cb: (s: Snapshot) => void) => () => void;
+  /** called with the table ID when a still click lands on a table or its hotspot marker */
+  onPick: (cb: (tableId: string) => void) => () => void; dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
 
 let active = 0;
 export function activeRenderers(): number { return active; }
@@ -88,13 +93,18 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   let travelled = 0;
   let total = 0;
   let faceYaw: number | null = null;
+  let seated = false;
+  let seatedNext = false;
+  let eyeY = EYE_HEIGHT;
+  let eyeTarget = EYE_HEIGHT;
+  const lastNodeId = (): string => { for (let i = pathIds.length - 1; i >= 0; i--) { const id = pathIds[i]; if (id) return id; } return node; };
   const listeners = new Set<(s: Snapshot) => void>();
   let dirty = true;
-  const snapshot = (): Snapshot => ({ x: pos.x, z: pos.z, yaw: view.yaw, node, moving: path.length > 0 });
+  const snapshot = (): Snapshot => ({ x: pos.x, z: pos.z, yaw: view.yaw, node, moving: path.length > 0, seated });
   const setPos = (p: Pt) => {
     dirty = true;
     pos = clampToRoom(p);
-    camera.position.set(pos.x, EYE_HEIGHT, pos.z);
+    camera.position.set(pos.x, eyeY, pos.z);
     canvas.dataset.x = pos.x.toFixed(2);
     canvas.dataset.z = pos.z.toFixed(2);
   };
@@ -102,19 +112,25 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     path = []; pathIds = []; total = 0; travelled = 0;
     canvas.dataset.node = node;
     canvas.dataset.moving = 'false';
+    seated = seatedNext;
+    canvas.dataset.seated = String(seated);
     if (faceYaw !== null) { applyView({ ...view, yaw: faceYaw }); faceYaw = null; }
   };
-  const startPath = (ids: string[], face: Pt | null): boolean => {
+  const startPath = (ids: string[], face: Pt | null, extra: Pt | null = null): boolean => {
     if (!ids.length) return false;
-    const pts: Pt[] = [{ ...pos }, ...ids.map(id => NODES[id])];
-    faceYaw = face ? yawToward(NODES[ids[ids.length - 1]], face) : null;
+    const last = ids[ids.length - 1];
+    const pts: Pt[] = [{ ...pos }, ...ids.map(id => NODES[id]), ...(extra ? [extra] : [])];
+    faceYaw = face ? yawToward(extra ?? NODES[last], face) : null;
+    seatedNext = extra !== null;
+    eyeTarget = seatedNext ? SEAT_EYE_HEIGHT : EYE_HEIGHT;
     if (reduce()) {
-      node = ids[ids.length - 1];
-      setPos(NODES[node]);
+      node = last;
+      eyeY = eyeTarget;
+      setPos(extra ?? NODES[node]);
       finish();
       return true;
     }
-    path = pts; pathIds = [null, ...ids]; travelled = 0; total = pathLength(pts);
+    path = pts; pathIds = [null, ...ids, ...(extra ? [null] : [])]; travelled = 0; total = pathLength(pts);
     canvas.dataset.moving = 'true';
     return true;
   };
@@ -122,23 +138,34 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const nextNode = (): string => {
     if (!path.length) return node;
     let d = travelled;
-    for (let i = 1; i < path.length; i++) { const seg = dist(path[i - 1], path[i]); if (d <= seg) return pathIds[i] as string; d -= seg; }
-    return pathIds[pathIds.length - 1] as string;
+    for (let i = 1; i < path.length; i++) { const seg = dist(path[i - 1], path[i]); if (d <= seg) return pathIds[i] ?? lastNodeId(); d -= seg; }
+    return lastNodeId();
   };
-  const goNode = (target: string, face: Pt | null): boolean => {
+  const goNode = (target: string, face: Pt | null, extra: Pt | null = null): boolean => {
     const from = nextNode();
     const r = route(from, target);
     if (!r) return false;
-    if (path.length) { // retarget: finish the current segment, then continue
-      const here = positionAlong(path, travelled);
-      pos = here;
-      node = from;
-      return startPath(r, face);
+    const atNode = dist(pos, NODES[from]) < 0.01;
+    const ids = path.length || !atNode ? r : r.slice(1);
+    if (!ids.length) { // already standing at the target node
+      if (extra) { return startPath([target], face, extra); }
+      faceYaw = face ? yawToward(NODES[target], face) : null;
+      seatedNext = false; eyeTarget = EYE_HEIGHT;
+      if (reduce()) eyeY = eyeTarget;
+      finish();
+      return true;
     }
-    return startPath(r.length > 1 ? r.slice(1) : [], face) || (face ? (faceYaw = yawToward(NODES[target], face), finish(), true) : true);
+    if (path.length) { pos = positionAlong(path, travelled); node = from; }
+    return startPath(ids, face, extra);
   };
   const nav: NavApi = {
     goTo: id => { const d = DESTINATIONS.find(x => x.id === id); return d ? goNode(d.node, d.face) : false; },
+    sit: id => {
+      const d = DESTINATIONS.find(x => x.id === id);
+      const seat = seatFor(id);
+      const t = TABLES.find(x => x.id === id);
+      return d && seat && t ? goNode(d.node, { x: t.x, z: t.z }, seat) : false;
+    },
     move: dir => {
       const f = forwardOf(view.yaw);
       const v = dir === 'forward' ? f : dir === 'back' ? { x: -f.x, z: -f.z } : dir === 'left' ? { x: f.z, z: -f.x } : { x: -f.z, z: f.x };
@@ -156,6 +183,8 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     const now = performance.now();
     const dt = Math.min(0.1, (now - lastT) / 1000); // clamp after tab resume
     lastT = now;
+    if (Math.abs(eyeY - eyeTarget) > 0.001) { eyeY += (eyeTarget - eyeY) * (1 - Math.exp(-8 * dt)); camera.position.y = eyeY; dirty = true; }
+    else if (eyeY !== eyeTarget) { eyeY = eyeTarget; camera.position.y = eyeY; dirty = true; }
     if (!path.length) return;
     travelled = Math.min(total, travelled + SPEED * dt);
     setPos(positionAlong(path, travelled));
@@ -166,7 +195,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       diff = Math.atan2(Math.sin(diff), Math.cos(diff));
       applyView({ ...view, yaw: view.yaw + diff * (1 - Math.exp(-6 * dt)) });
     }
-    if (travelled >= total) { node = pathIds[pathIds.length - 1] as string; setPos(NODES[node]); finish(); }
+    if (travelled >= total) { const end = path[path.length - 1]; node = lastNodeId(); setPos(end); finish(); }
   };
 
   let dragging = false;
@@ -185,7 +214,40 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     travel += Math.hypot(dx, dy);
     applyView(dragView(view, dx, dy));
   };
+  // Picking: only instanced table tops and hotspot markers, converted with the canvas's own rectangle. Never on a drag.
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const pickers = new Set<(id: string) => void>();
+  const pickTable = (clientX: number, clientY: number): string | null => {
+    const r = canvas.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return null;
+    ndc.set((2 * (clientX - r.left)) / r.width - 1, 1 - (2 * (clientY - r.top)) / r.height);
+    raycaster.setFromCamera(ndc, camera);
+    const targets = ['table-top', 'table-hotspot'].map(n => furniture.group.getObjectByName(n)).filter((o): o is import('three').InstancedMesh => Boolean(o));
+    const hits = raycaster.intersectObjects(targets, false);
+    for (const h of hits) {
+      if (h.instanceId === undefined) continue;
+      const ids = furniture.idMap[h.object.name];
+      if (ids?.[h.instanceId]) return ids[h.instanceId];
+    }
+    return null;
+  };
+  const projectHotspots = () => {
+    camera.updateMatrixWorld();
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const v = new THREE.Vector3();
+    const out: { id: string; x: number; y: number }[] = [];
+    for (const t of TABLES) {
+      v.set(t.x, 0.75, t.z).project(camera);
+      if (v.z > -1 && v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1) out.push({ id: t.id, x: Math.round(((v.x + 1) / 2) * w), y: Math.round(((1 - v.y) / 2) * h) });
+    }
+    canvas.dataset.hotspots = JSON.stringify(out);
+  };
   const endDrag = (e: PointerEvent) => {
+    if (e.type === 'pointerup' && travel <= DRAG_THRESHOLD_PX) {
+      const id = pickTable(e.clientX, e.clientY);
+      if (id) pickers.forEach(cb => cb(id));
+    }
     canvas.dataset.gesture = travel > DRAG_THRESHOLD_PX ? 'drag' : 'click';
     dragging = false;
     if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
@@ -213,7 +275,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const frame = () => {
     if (stopped) return;
     advance();
-    if (dirty || viewDirty) { dirty = false; viewDirty = false; const snap = snapshot(); listeners.forEach(cb => cb(snap)); }
+    if (dirty || viewDirty) { dirty = false; viewDirty = false; projectHotspots(); const snap = snapshot(); listeners.forEach(cb => cb(snap)); }
     renderer.render(scene, camera);
     if (!measured) {
       measured = true;
@@ -227,6 +289,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   raf = requestAnimationFrame(frame);
 
   return {
+    onPick: cb => { pickers.add(cb); return () => { pickers.delete(cb); }; },
     subscribe: cb => { listeners.add(cb); cb(snapshot()); return () => { listeners.delete(cb); }; },
     view: { get: () => view, nudge: k => applyView(stepView(view, k)) },
     nav,
@@ -235,6 +298,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       if (stopped) return;
       stopped = true;
       listeners.clear();
+      pickers.clear();
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', endDrag);

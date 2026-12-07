@@ -69,6 +69,10 @@ export function buildFurniture(THREE: typeof T): FurnitureBuild {
     return [c.x + Math.sin(c.rotY) * off, CHAIR.seatHeight + CHAIR.backHeight / 2, c.z + Math.cos(c.rotY) * off, c.rotY];
   });
 
+  // Hotspot markers above each table: small glowing diamonds, also pickable.
+  const hot = mat(new THREE.MeshStandardMaterial({ color: 0x58dce7, emissive: 0x58dce7, emissiveIntensity: 1, roughness: 0.4 }));
+  instanced('table-hotspot', geo(new THREE.OctahedronGeometry(0.12, 0)), hot, tableIds, i => [TABLES[i].x, 1.25, TABLES[i].z]);
+
   // Pendants: one glowing shade above each table.
   instanced('pendant', geo(new THREE.ConeGeometry(0.28, 0.3, 14, 1, true)), glow, tableIds.map(id => `${id}-PD`),
     i => [TABLES[i].x, PENDANT_Y, TABLES[i].z]);

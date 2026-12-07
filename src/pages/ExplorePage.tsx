@@ -6,6 +6,8 @@ import { Button } from '../design/Button';
 import { DESTINATIONS } from '../scene/nav';
 import type { MoveDir, Snapshot } from '../scene/runtime';
 import { MiniMap } from './MiniMap';
+import { TableCard } from './TableCard';
+import { TABLE_INFO } from '../scene/layout';
 
 type State = 'checking' | 'running' | 'fallback';
 
@@ -18,6 +20,9 @@ export function ExplorePage() {
   const [mapOpen, setMapOpen] = useState(true);
   const [announce, setAnnounce] = useState('');
   const wasMoving = useRef(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const closeCard = () => { setSelected(null); viewport.current?.focus(); };
   const nudge = (k: ViewKey) => handleRef.current?.view.nudge(k);
   const move = (d: MoveDir) => handleRef.current?.nav.move(d);
   const goTo = (id: string) => handleRef.current?.nav.goTo(id);
@@ -27,6 +32,7 @@ export function ExplorePage() {
     let cancelled = false;
     let handle: SceneHandle | null = null;
     let unsub: (() => void) | null = null;
+    let unPick: (() => void) | null = null;
     if (!detectWebGL() || !box.current) { setState('fallback'); return; }
     startScene(box.current, 'medium', () => cancelled)
       .then(h => {
@@ -34,6 +40,7 @@ export function ExplorePage() {
         if (cancelled) { h.dispose(); return; }
         handle = h;
         handleRef.current = h;
+        unPick = h.onPick(id => setSelected(id));
         unsub = h.subscribe(next => {
           setSnap(next);
           // Announce once per arrival, never per frame.
@@ -46,7 +53,7 @@ export function ExplorePage() {
         setState('running');
       })
       .catch(() => { if (!cancelled) setState('fallback'); });
-    return () => { cancelled = true; handleRef.current = null; unsub?.(); handle?.dispose(); };
+    return () => { cancelled = true; handleRef.current = null; unsub?.(); unPick?.(); handle?.dispose(); };
   }, []);
 
   return (
@@ -68,6 +75,7 @@ export function ExplorePage() {
       )}
       {state === 'checking' && <p>Loading 3D view…</p>}
       <div
+        ref={viewport}
         role="group"
         aria-label="3D view. Arrow keys look around, plus and minus zoom, 0 resets."
         tabIndex={state === 'running' ? 0 : -1}
@@ -92,6 +100,17 @@ export function ExplorePage() {
         </div>
       )}
       <p id="explore-live" role="status" aria-live="polite">{state === 'running' ? announce : ''}</p>
+      {state === 'running' && selected && (
+        <TableCard tableId={selected} onClose={closeCard} onSit={id => handleRef.current?.nav.sit(id)} />
+      )}
+      {state === 'running' && (
+        <section aria-label="Tables">
+          <h2>Tables</h2>
+          <ul>
+            {TABLE_INFO.map(t => <li key={t.id}><Button onClick={() => setSelected(t.id)}>{`${t.label} details`}</Button></li>)}
+          </ul>
+        </section>
+      )}
       {state === 'running' && (
         <section aria-label="Floor plan">
           <Button onClick={() => setMapOpen(o => !o)} aria-expanded={mapOpen}>{mapOpen ? 'Hide map' : 'Show map'}</Button>
