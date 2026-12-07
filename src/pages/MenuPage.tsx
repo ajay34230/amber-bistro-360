@@ -141,8 +141,8 @@ export function MenuPage() {
         {visible.map(item => (
           <li key={item.slug}>
             {item.hasPhoto ? null : <div className="photo-fallback" aria-hidden="true">No photo yet</div>}
-            <strong>{item.name}</strong> ({item.veg ? 'veg' : 'non-veg'}), {formatINR(paise(item.pricePaise))}.{' '}
-            {item.description}{' '}
+            <strong>{item.name}</strong> <span className="meta">({item.veg ? 'veg' : 'non-veg'}), {formatINR(paise(item.pricePaise))}.</span>{' '}
+            <span className="desc">{item.description}</span>{' '}
             {item.soldOut ? (
               <span>Sold out</span>
             ) : item.configurable ? (

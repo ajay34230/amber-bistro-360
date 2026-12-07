@@ -65,8 +65,11 @@ textarea { padding: 10px 12px; }
 .menu-grid li { max-width: none; margin: 0; padding: 14px; border-radius: var(--r-card); background: linear-gradient(160deg, rgba(34, 70, 86, .42), rgba(18, 30, 38, .6)); border: 1px solid rgba(88, 220, 231, .35); box-shadow: 0 0 0 1px rgba(88, 220, 231, .08) inset, 0 0 22px rgba(88, 220, 231, .12), var(--shadow-card); transition: border-color 160ms, box-shadow 160ms, transform 160ms; }
 .menu-grid li:hover { border-color: var(--holo); box-shadow: 0 0 26px var(--holo-glow), var(--shadow-card); transform: translateY(-2px); }
 .menu-grid li strong { display: block; font: 600 1.2rem var(--font-display); color: #eaffff; }
-.photo-fallback { aspect-ratio: 4 / 3; margin-bottom: 10px; border-radius: 12px; display: grid; place-items: center; color: rgba(234, 255, 255, .55); font-size: .8rem; background: radial-gradient(circle at 50% 55%, rgba(232, 174, 88, .35) 0 28%, transparent 29%), radial-gradient(circle at 50% 55%, rgba(246, 239, 226, .16) 0 40%, transparent 41%), linear-gradient(160deg, #1d3340, #101c24); }
-.menu-grid li a, .menu-grid li button { margin-top: 8px; }
+.photo-fallback { aspect-ratio: 16 / 9; margin-bottom: 10px; border-radius: 12px; display: grid; align-items: end; justify-items: center; padding-bottom: 6px; color: rgba(234, 255, 255, .5); font-size: .7rem; background: radial-gradient(circle at 50% 55%, rgba(232, 174, 88, .35) 0 28%, transparent 29%), radial-gradient(circle at 50% 55%, rgba(246, 239, 226, .16) 0 40%, transparent 41%), linear-gradient(160deg, #1d3340, #101c24); }
+.menu-grid li { display: flex; flex-direction: column; }
+.menu-grid li .meta { color: #ffd391; font-weight: 600; font-size: .9rem; }
+.menu-grid li .desc { flex: 1; color: var(--muted); font-size: .92rem; margin: 4px 0 8px; }
+.menu-grid li a, .menu-grid li button { align-self: flex-start; margin-top: 4px; }
 
 /* Dialogs */
 .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 40; backdrop-filter: blur(4px); }
@@ -101,7 +104,7 @@ textarea { padding: 10px 12px; }
 .holo-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .holo-list li { margin: 0; }
 .holo-chip { width: 100%; font-weight: 700; letter-spacing: .04em; border-radius: var(--r-pill); }
-.holo-map svg { margin-top: 8px; border-radius: 12px; }
+.holo-map svg { margin-top: 8px; border-radius: 12px; max-width: 170px; display: block; }
 .holo-map { padding: 10px; flex: none; }
 
 /* Table card inside the tour */
@@ -112,12 +115,13 @@ textarea { padding: 10px 12px; }
 .tour-left aside button { background: rgba(88, 220, 231, .14); color: #eaffff; box-shadow: inset 0 0 0 1px rgba(88, 220, 231, .5); }
 
 /* Tour stage: canvas with overlay panels. Wrappers ignore the mouse so dragging the room works in the gaps. */
-.tour-stage { position: relative; height: min(78vh, 780px); min-height: 560px; overflow: hidden; border-radius: 24px; border: 1px solid var(--glass-line); background: #0d0a08; box-shadow: 0 20px 60px -24px #000; }
+.tour-stage { position: relative; height: min(78vh, 780px); min-height: 600px; overflow: hidden; border-radius: 24px; border: 1px solid var(--glass-line); background: #0d0a08; box-shadow: 0 20px 60px -24px #000; }
 .tour-viewport { position: absolute; inset: 0; }
 .tour-canvas { height: 100%; }
 .tour-ui { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 330px); grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
 .tour-ui > div > *, .tour-ui nav, .tour-ui .holo, .tour-ui .glass { pointer-events: auto; }
 .tour-top { grid-column: 1 / -1; grid-row: 1; }
+.tour-left > * { flex: none; }
 .tour-left { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 10px; overflow: auto; min-height: 0; align-self: start; max-height: 100%; }
 .tour-right { grid-column: 3; grid-row: 2; display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
 .tour-bottom { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
