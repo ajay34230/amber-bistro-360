@@ -29,6 +29,10 @@ export interface NavApi {
 }
 export interface Snapshot { x: number; z: number; yaw: number; node: string; moving: boolean; seated: boolean }
 export interface SceneHandle {
+  /** live quality change: pixel ratio and shadows (antialias is fixed when the renderer is created) */
+  setQuality: (level: QualityLevel) => void;
+  /** fires once if the WebGL context is lost */
+  onContextLost: (cb: () => void) => () => void;
   subscribe: (cb: (s: Snapshot) => void) => () => void;
   /** called with the table ID when a still click lands on a table or its hotspot marker */
   onPick: (cb: (tableId: string) => void) => () => void; dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
@@ -41,7 +45,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const THREE = await import('three');
   if (isCancelled()) return null;
   if (active > 0) throw new Error('A scene renderer is already active');
-  const q = qualityFor(level, window.devicePixelRatio);
+  let q = qualityFor(level, window.devicePixelRatio);
 
   const renderer = new THREE.WebGLRenderer({ antialias: q.antialias, alpha: false, powerPreference: 'high-performance' });
   active++;
@@ -50,6 +54,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const canvas = renderer.domElement;
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', '3D restaurant view');
+  canvas.dataset.quality = level;
   canvas.style.display = 'block';
   canvas.style.width = '100%';
   canvas.style.height = '100%';
@@ -198,6 +203,13 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     if (travelled >= total) { const end = path[path.length - 1]; node = lastNodeId(); setPos(end); finish(); }
   };
 
+  // Context loss: stop drawing and tell the page so it can show the fallback. Tab hidden: reset the clock so no jump on return.
+  const lostCbs = new Set<() => void>();
+  const onLostContext = (e: Event) => { e.preventDefault(); lostCbs.forEach(cb => cb()); };
+  const onVisibility = () => { lastT = performance.now(); };
+  canvas.addEventListener('webglcontextlost', onLostContext);
+  document.addEventListener('visibilitychange', onVisibility);
+
   let dragging = false;
   let lastX = 0;
   let lastY = 0;
@@ -275,6 +287,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   let stopped = false;
   const frame = () => {
     if (stopped) return;
+    if (renderer.getContext().isContextLost()) { raf = requestAnimationFrame(frame); return; }
     advance();
     if (dirty || viewDirty) { dirty = false; viewDirty = false; projectHotspots(); const snap = snapshot(); listeners.forEach(cb => cb(snap)); }
     renderer.render(scene, camera);
@@ -291,6 +304,14 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
 
   return {
     onPick: cb => { pickers.add(cb); return () => { pickers.delete(cb); }; },
+    setQuality: l => {
+      q = qualityFor(l, window.devicePixelRatio);
+      renderer.setPixelRatio(q.pixelRatio);
+      renderer.shadowMap.enabled = q.shadows;
+      renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight), false);
+      canvas.dataset.quality = l;
+    },
+    onContextLost: cb => { lostCbs.add(cb); return () => { lostCbs.delete(cb); }; },
     subscribe: cb => { listeners.add(cb); cb(snapshot()); return () => { listeners.delete(cb); }; },
     view: { get: () => view, nudge: k => applyView(stepView(view, k)) },
     nav,
@@ -299,6 +320,9 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       if (stopped) return;
       stopped = true;
       listeners.clear();
+      lostCbs.clear();
+      canvas.removeEventListener('webglcontextlost', onLostContext);
+      document.removeEventListener('visibilitychange', onVisibility);
       pickers.clear();
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);

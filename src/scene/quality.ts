@@ -8,3 +8,10 @@ export function qualityFor(level: QualityLevel, devicePixelRatio: number): Quali
   if (level === 'medium') return { pixelRatio: Math.min(dpr, 1.5), antialias: true, shadows: false };
   return { pixelRatio: Math.min(dpr, 2), antialias: true, shadows: true };
 }
+
+export const QUALITY_KEY = 'amber.quality.v1';
+export const isQualityLevel = (v: unknown): v is QualityLevel => v === 'low' || v === 'medium' || v === 'high';
+// Reads the saved level; invalid or missing values fall back to medium. Storage failures are ignored.
+export function loadQuality(storage: Pick<Storage, 'getItem'> | null): QualityLevel {
+  try { const v = storage?.getItem(QUALITY_KEY); return isQualityLevel(v) ? v : 'medium'; } catch { return 'medium'; }
+}

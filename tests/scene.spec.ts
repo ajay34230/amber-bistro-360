@@ -333,3 +333,78 @@ test.describe('D19 table hotspots', () => {
     await expect.poll(() => attr(page, 'data-moving')).toBe('false');
   });
 });
+
+test.describe('D20 tour controls', () => {
+  const attr = (page: import('@playwright/test').Page, a: string) => page.locator('canvas').getAttribute(a);
+
+  test('quality selector changes the renderer live and is remembered after reload', async ({ page }) => {
+    await page.goto('/explore');
+    await expect.poll(() => attr(page, 'data-quality')).toBe('medium');
+    await page.getByLabel('Graphics quality').selectOption('low');
+    await expect.poll(() => attr(page, 'data-quality')).toBe('low');
+    await page.reload();
+    await expect(page.getByLabel('Graphics quality')).toHaveValue('low');
+    await expect.poll(() => attr(page, 'data-quality')).toBe('low');
+  });
+
+  test('help opens a dialog, Escape closes it and focus returns to the Help button', async ({ page }) => {
+    await page.goto('/explore');
+    const help = page.getByRole('button', { name: 'Help' });
+    await help.click();
+    await expect(page.getByRole('dialog', { name: 'Tour help' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(help).toBeFocused();
+  });
+
+  test('unsupported fullscreen is reported, not offered as a dead button', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(document, 'fullscreenEnabled', { value: false, configurable: true }));
+    await page.goto('/explore');
+    await expect(page.getByText('Full screen is not supported on this device.')).toBeVisible();
+    await expect(page.getByRole('button', { name: /full screen/i })).toHaveCount(0);
+  });
+
+  test('supported fullscreen toggles and the button state follows the real fullscreen element', async ({ page }) => {
+    await page.goto('/explore');
+    const btn = page.getByRole('button', { name: 'Full screen' });
+    test.skip(!(await page.evaluate(() => document.fullscreenEnabled)), 'fullscreen not available in this browser build');
+    await btn.click();
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement !== null)).toBe(true);
+    await expect(page.getByRole('button', { name: 'Exit full screen' })).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true);
+  });
+
+  test('Return to entrance resets the view and walks back', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Counter' }).click();
+    await expect.poll(() => attr(page, 'data-node')).toBe('B-C');
+    await page.getByRole('button', { name: 'Return to entrance' }).click();
+    await expect.poll(() => attr(page, 'data-node')).toBe('F-C');
+    expect(Number(await attr(page, 'data-fov'))).toBe(60);
+  });
+
+  test('Exit tour leaves for home and the cart is preserved', async ({ page }) => {
+    await page.goto('/menu');
+    await page.getByRole('button', { name: 'Add Veg burger' }).click();
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Virtual tour' }).click();
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await page.getByRole('link', { name: 'Exit tour' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(page.getByText('Cart: 1 items')).toBeVisible();
+  });
+
+  test('a lost WebGL context shows a non-blocking fallback with menu and reserve links', async ({ page }) => {
+    await page.goto('/explore');
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await page.evaluate(() => {
+      const c = document.querySelector('canvas')!;
+      const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext;
+      gl.getExtension('WEBGL_lose_context')!.loseContext();
+    });
+    await expect(page.getByRole('heading', { name: '3D view stopped' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open the standard menu' })).toBeVisible();
+  });
+});

@@ -13,3 +13,14 @@ test('invalid device pixel ratio falls back to 1', () => {
   expect(qualityFor('high', NaN).pixelRatio).toBe(1);
   expect(qualityFor('high', 0).pixelRatio).toBe(1);
 });
+
+import { loadQuality, QUALITY_KEY } from '../../src/scene/quality';
+const store = (v: string | null) => ({ getItem: (k: string) => (k === QUALITY_KEY ? v : null) });
+test('saved quality is restored; junk, missing or failing storage falls back to medium', () => {
+  expect(loadQuality(store('low'))).toBe('low');
+  expect(loadQuality(store('high'))).toBe('high');
+  expect(loadQuality(store('ultra'))).toBe('medium');
+  expect(loadQuality(store(null))).toBe('medium');
+  expect(loadQuality(null)).toBe('medium');
+  expect(loadQuality({ getItem: () => { throw new Error('denied'); } })).toBe('medium');
+});
