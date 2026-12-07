@@ -68,3 +68,9 @@ Known gaps:
 - Migration 0008 (actor and reason on events). GET /api/v1/staff/orders (branch-scoped, status filter), POST .../transition (accepted, preparing, ready, completed, cancelled with reason), POST .../cash-paid.
 - Role-gated per branch, CSRF required, row-locked so five simultaneous accepts give one winner, completing needs payment, every step records the staff user.
 - Not done: staff UI screens (A03/A04/A05), kitchen tickets and printing, amendments.
+
+## D36-D38 reservations backend (CI 5b47684, 299 passed; red run 98daed9 failed at load)
+- Migration 0009: dining_tables, reservations with a DB exclusion constraint (one table cannot hold overlapping sittings; sitting 90 min plus 15 min buffer).
+- GET /api/v1/reservations/availability, POST /api/v1/reservations (idempotent, smallest free table), GET/cancel/modify by token (RS- ref). Cancel and change need 60 minutes notice. A failed move keeps the original booking. Eight simultaneous requests for one slot give exactly six bookings.
+- Demo policy constants in src/domain/reservation.ts. Parties above 4 are refused (table combinations not built).
+- Not done: reservation UI (P09), staff reservation screens (A07), table combinations, refund and no-show policy, reservation events and audit.

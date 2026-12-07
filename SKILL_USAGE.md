@@ -16,3 +16,4 @@
 - D31 checkout: superpowers:test-driven-development (red run f5c7573, green c5d3b8e).
 - D35 tracking: superpowers:test-driven-development (red 1124c4e, green 3135961).
 - D42-D44 backend: superpowers:test-driven-development (red 6854b9e, green 9ba9c0f).
+- D36-D38 backend: superpowers:test-driven-development (red 98daed9, green 5b47684).
