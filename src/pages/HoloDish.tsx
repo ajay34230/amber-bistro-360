@@ -38,8 +38,8 @@ export function HoloDish({ slug, label }: { slug: string; label: string }) {
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 10);
-      camera.position.set(0, 0.5, 1.35);
-      camera.lookAt(0, 0.13, 0);
+      camera.position.set(0, 0.55, 0.95);
+      camera.lookAt(0, 0.1, 0);
       const mats = createMaterialCache(THREE);
       const dish = buildDish(THREE, recipe, mats, 'normal');
       const holo = holoize(THREE, dish, { motion: !reduced });

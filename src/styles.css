@@ -87,7 +87,7 @@ textarea { padding: 10px 12px; }
 .holo button[aria-pressed='true'] { background: rgba(232, 174, 88, .9); color: var(--ink); box-shadow: 0 0 16px rgba(232, 174, 88, .6); }
 .holo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .holo-toggle { font-size: .8rem; }
-.holo-menu { transform-origin: right center; transform: perspective(1400px) rotateY(-5deg); display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
+.holo-menu { transform-origin: right center; transform: perspective(1400px) rotateY(-5deg); display: flex; flex-direction: column; min-height: 0; max-height: 100%; overflow-y: auto; }
 .holo-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .holo-tabs button { border-radius: var(--r-pill); font-size: .85rem; padding: 0 12px; }
 .holo-items { list-style: none; margin: 0; padding: 0 2px 2px 0; overflow: auto; min-height: 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -163,7 +163,7 @@ main:fullscreen .tour-stage { height: calc(100vh - 90px); max-height: none; }
 .hud-corner { position: absolute; width: 16px; height: 16px; border: 2px solid var(--holo); filter: drop-shadow(0 0 4px var(--holo)); pointer-events: none; }
 .hud-corner.tl { top: 4px; left: 4px; border-right: 0; border-bottom: 0; } .hud-corner.tr { top: 4px; right: 4px; border-left: 0; border-bottom: 0; }
 .hud-corner.bl { bottom: 4px; left: 4px; border-right: 0; border-top: 0; } .hud-corner.br { bottom: 4px; right: 4px; border-left: 0; border-top: 0; }
-.holo-dish { position: relative; height: 190px; border-radius: 10px; cursor: grab; touch-action: none; }
+.holo-dish { position: relative; height: 160px; border-radius: 10px; cursor: grab; touch-action: none; }
 .holo-dish::before { content: ''; position: absolute; inset: 14% 12%; border: 1px dashed rgba(88, 220, 231, .35); border-radius: 50%; animation: holo-spin 18s linear infinite; pointer-events: none; }
 .holo-dish:active { cursor: grabbing; }
 .holo-dish-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: .8rem; color: #bfeff3; padding: 8px; }

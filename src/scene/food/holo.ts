@@ -20,9 +20,9 @@ void main() {
   float scan = 0.5 + 0.5 * sin(vY * 220.0 - uTime * 3.0 * uMotion);
   float band = pow(fract(vY * 3.0 - uTime * 0.35 * uMotion), 6.0);
   float flick = 1.0 - 0.06 * uMotion * sin(uTime * 37.0) * sin(uTime * 11.0);
-  vec3 holo = mix(vec3(0.20, 0.85, 1.0), uColor, 0.4);
-  float a = (0.20 + 0.55 * fres + 0.16 * scan + 0.30 * band) * flick;
-  gl_FragColor = vec4(holo * (0.75 + 0.9 * fres), clamp(a, 0.0, 0.95));
+  vec3 holo = mix(vec3(0.20, 0.85, 1.0), uColor, 0.62); // keep food colour readable under the cyan tint
+  float a = (0.34 + 0.40 * fres + 0.10 * scan + 0.20 * band) * flick;
+  gl_FragColor = vec4(holo * (0.55 + 0.55 * fres + 0.25 * band), clamp(a, 0.0, 0.9));
   #include <colorspace_fragment>
 }`;
 
@@ -45,7 +45,7 @@ export function holoize(THREE: typeof T, dish: Dish, opts: { motion: boolean } =
       m = new THREE.ShaderMaterial({
         vertexShader: VERT, fragmentShader: FRAG,
         uniforms: { uTime, uMotion, uColor: { value: src.color.clone() } },
-        transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        transparent: true, depthWrite: false, side: THREE.FrontSide, blending: THREE.NormalBlending, // normal blending keeps overlapping layers from saturating to white
       });
       byColor.set(key, m);
     }
