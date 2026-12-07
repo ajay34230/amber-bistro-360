@@ -61,7 +61,20 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   container.appendChild(canvas);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x111318);
+  scene.background = new THREE.Color(0x16110d);
+  // Colour pipeline: linear lighting, ACES tone mapping, one sRGB conversion at output.
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
+  // Soft interior reflections from a generated room environment. The PMREM generator and its target are owned here and freed on dispose.
+  const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
+  if (isCancelled()) { renderer.dispose(); active--; return null; }
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  const envTarget = pmrem.fromScene(envScene, 0.04);
+  scene.environment = envTarget.texture;
+  envScene.traverse(o => { const m = o as import('three').Mesh; if (m.geometry) m.geometry.dispose(); const mm = m.material as import('three').Material | undefined; if (mm) mm.dispose(); });
+  pmrem.dispose();
   const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 100);
   camera.position.set(START_POSITION.x, EYE_HEIGHT, START_POSITION.z);
   const room = buildRoom(THREE);
@@ -333,6 +346,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       ro.disconnect();
       scene.clear();
       room.dispose();
+      envTarget.dispose();
       furniture.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
