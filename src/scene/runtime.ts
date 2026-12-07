@@ -2,6 +2,7 @@
 // Exactly one renderer may exist at a time. dispose() stops the loop and releases the GL context.
 import { qualityFor, type QualityLevel } from './quality';
 import { buildRoom } from './room';
+import { buildFurniture } from './furniture';
 import { EYE_HEIGHT } from './layout';
 
 export function detectWebGL(): boolean {
@@ -43,6 +44,8 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   camera.position.set(0, EYE_HEIGHT, 4.5);
   const room = buildRoom(THREE);
   scene.add(room.group);
+  const furniture = buildFurniture(THREE);
+  scene.add(furniture.group);
   let measured = false;
 
   const resize = () => {
@@ -65,6 +68,8 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       measured = true;
       canvas.dataset.triangles = String(renderer.info.render.triangles);
       canvas.dataset.drawCalls = String(renderer.info.render.calls);
+      canvas.dataset.chairs = String(furniture.counts.chairs);
+      canvas.dataset.tables = String(furniture.counts.tables);
     }
     raf = requestAnimationFrame(frame);
   };
@@ -78,6 +83,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       ro.disconnect();
       scene.clear();
       room.dispose();
+      furniture.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

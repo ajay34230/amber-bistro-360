@@ -20,3 +20,34 @@ test('counter sits against the back wall and door on the front wall', () => {
   expect(DOOR.z).toBe(ROOM.depth / 2);
   expect(DOOR.height).toBeLessThan(ROOM.height);
 });
+
+import { CHAIRS, PLANTERS, footprints, chairsFor } from '../../src/scene/layout';
+
+test('24 chairs with unique stable IDs, four per table', () => {
+  expect(CHAIRS).toHaveLength(24);
+  expect(new Set(CHAIRS.map(c => c.id)).size).toBe(24);
+  expect(chairsFor(TABLES[0]).map(c => c.id)).toEqual(['T01-C1', 'T01-C2', 'T01-C3', 'T01-C4']);
+});
+test('every footprint is fully inside the room (furniture bounds correct)', () => {
+  for (const f of footprints()) {
+    expect(f.minX, f.id).toBeGreaterThanOrEqual(-ROOM.width / 2);
+    expect(f.maxX, f.id).toBeLessThanOrEqual(ROOM.width / 2);
+    expect(f.minZ, f.id).toBeGreaterThanOrEqual(-ROOM.depth / 2);
+    expect(f.maxZ, f.id).toBeLessThanOrEqual(ROOM.depth / 2);
+  }
+});
+test('no two solid footprints overlap, except a chair may not touch its own table', () => {
+  const fps = footprints();
+  for (const a of fps) for (const b of fps) {
+    if (a.id >= b.id) continue;
+    const overlap = a.minX < b.maxX && a.maxX > b.minX && a.minZ < b.maxZ && a.maxZ > b.minZ;
+    expect(overlap, `${a.id} overlaps ${b.id}`).toBe(false);
+  }
+});
+test('door aisle in front of the entrance is clear', () => {
+  for (const f of footprints()) {
+    const blocks = f.minX < DOOR.width / 2 && f.maxX > -DOOR.width / 2 && f.maxZ > DOOR.z - 1.5;
+    expect(blocks, f.id).toBe(false);
+  }
+  expect(PLANTERS).toHaveLength(4);
+});

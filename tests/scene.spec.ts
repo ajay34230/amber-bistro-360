@@ -48,3 +48,12 @@ test('room renders real geometry within the triangle budget and has no people', 
   expect(calls).toBeGreaterThan(5);
   expect(calls).toBeLessThan(60);
 });
+
+test('furniture is instanced: 6 tables and 24 chairs, still within draw-call budget', async ({ page }) => {
+  await page.goto('/explore');
+  const canvas = page.locator('canvas');
+  await expect.poll(async () => await canvas.getAttribute('data-chairs')).toBe('24');
+  expect(await canvas.getAttribute('data-tables')).toBe('6');
+  expect(Number(await canvas.getAttribute('data-draw-calls'))).toBeLessThan(40);
+  expect(Number(await canvas.getAttribute('data-triangles'))).toBeLessThan(5000);
+});
