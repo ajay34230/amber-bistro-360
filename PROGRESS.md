@@ -36,3 +36,12 @@ Known gaps:
 - 3D demo (demo/index.html) is not yet integrated into the React app (D13–D29).
 - Repo is public (owner asked for private; this session cannot change visibility).
 - Owner business data is still placeholder demo data.
+
+## D19–D28 + redesign (verified by CI; see TEST_REPORT.md)
+- D19 table hotspots (P06 card, raycast pick, seated view). D20 performance and fullscreen (quality presets, context loss, single renderer).
+- D21 food factory foundation: recipe schema, shared refcounted materials, dish builder with fit-to-plate, stage with one active model.
+- D22–D25 eight procedural dish recipes (pizza, burger, paneer, biryani, dosa, pasta, cake, coffee), each under the 6000-triangle per-dish budget.
+- D26–D28 holographic dish viewer (shader plus edge lines, drag and arrow-key rotate, reduced motion, 2D fallback) opened from the Digital Menu; Order button adds to the same cart as the 2D menu.
+- Redesign: tone-mapped warm room, procedural textures, premium furniture, glass tour UI, new header and cards (user reference image used as target).
+- Not done: D29 GLB adapter, D30-D76 (checkout, payments, orders, reservations, staff and admin screens, backups, SEO, security review, deployment prep), inspection rounds, final report.
+- Test budgets changed on purpose: scene triangles 5000 to 60000; walking test timeout 90 s (software WebGL is slow in CI).

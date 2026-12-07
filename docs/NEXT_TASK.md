@@ -1,2 +1,2 @@
 # Next task (resume here)
-- Verified D00-D18. Next: D19 table hotspots. See CURRENT_PHASE.md and PROGRESS.md.
+- Verified D00-D28. Next: D29 GLB adapter, then D30 checkout. See CURRENT_PHASE.md and PROGRESS.md.

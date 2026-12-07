@@ -32,3 +32,9 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 | d4a7b0c | (run) | success | D16 |
 | 87b712e | (run) | success | D17 |
 | 1647dae | (run) | success | D18 |
+| 1e434a1 | (run) | success | room redesign, 230 tests |
+| cc19c19 | (run) | success | menu cards, tour layout, 230 tests |
+| 8761e48 | (run) | failure | D22-D28: dish triangle budget exceeded (pizza 4080) |
+| ad3ceb0 | (run) | failure | biryani 6960 triangles over budget 6000 |
+| b8bb5a0 | (run) | success | small-sphere optimisation, 237 tests |
+| 1015bd9 | (run) | success | floating hologram viewer, 237 tests |
