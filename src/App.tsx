@@ -8,6 +8,7 @@ import { Contact } from './pages/Contact';
 import { MenuPage } from './pages/MenuPage';
 import { ItemPage } from './pages/ItemPage';
 import { CartPage } from './pages/CartPage';
+import { ExplorePage } from './pages/ExplorePage';
 
 function SkipLink() {
   return <a href="#main" className="skip-link">Skip to content</a>;
@@ -51,7 +52,7 @@ function Header() {
 }
 
 const Home = () => <HomePage hours={RESTAURANT.hours} />;
-const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P03: MenuPage, P04: ItemPage, P07: CartPage, P14: About, P15: Contact, P18: Faq, P19: Offline };
+const IMPLEMENTED: Record<string, ComponentType> = { P01: Home, P02: ExplorePage, P03: MenuPage, P04: ItemPage, P07: CartPage, P14: About, P15: Contact, P18: Faq, P19: Offline };
 
 function Offline() {
   return (
