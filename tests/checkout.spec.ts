@@ -118,6 +118,7 @@ test('price changed: shows what happened, fetches a fresh quote, does not confir
 
 test('slot full: error is shown on the pickup time field', async ({ page }) => {
   await seed(page);
+  await page.clock.setFixedTime(new Date('2026-12-07T06:30:00Z')); // 12:00 IST: slots exist whatever time CI runs
   await mockApi(page, { orders: () => ({ status: 409, json: { error: { code: 'SLOT_FULL', message: 'That pickup time is full. Pick another time.' } } }) });
   await page.goto('/checkout');
   await fillContact(page);

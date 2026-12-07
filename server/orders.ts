@@ -5,6 +5,7 @@ import type { Pool, PoolClient } from 'pg';
 import { checkQuote } from './quotes';
 import { businessDate, isWithinHours, localHHMM, parseUtc } from '../src/domain/time';
 import { NOTE_MAX } from '../src/domain/options';
+import { normalizePhone } from '../src/domain/phone';
 
 export const SLOT_CAPACITY = 3;
 export const MIN_LEAD_MINUTES = 10;
@@ -17,12 +18,6 @@ const fail = (status: number, code: string, message: string, fields?: Record<str
 
 export const tokenFor = (secret: string, publicRef: string) => createHmac('sha256', secret).update(publicRef).digest('hex');
 const sameToken = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
-
-export function normalizePhone(raw: string): string | null {
-  const digits = raw.replace(/[\s\-().]/g, '');
-  const m = /^(?:\+91|91|0)?([6-9]\d{9})$/.exec(digits);
-  return m ? `+91${m[1]}` : null;
-}
 
 function newRef(): string {
   const bytes = randomBytes(8);

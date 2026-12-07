@@ -65,7 +65,10 @@ export function CartPage() {
             <p>Subtotal: {formatINR(paise(subtotal))}</p>
             <p>Tax ({RESTAURANT.taxPercent}%, demo): {formatINR(paise(tax))}</p>
             <p>Total: {formatINR(paise(total))}</p>
-            <p>Payments are simulated. Checkout is built in a later phase.</p>
+            <p>Payments are simulated.</p>
+            {mode === 'delivery'
+              ? <p>Delivery is not available in the demo. Choose pickup or dine-in to continue.</p>
+              : <Link className="btn" to="/checkout">Proceed to checkout</Link>}{' '}
             <Button onClick={() => setConfirmClear(true)}>Clear cart</Button>
             <ConfirmDialog
               open={confirmClear}
