@@ -9,6 +9,7 @@ import { getPublicMenu } from './menu';
 import { createQuote, checkQuote } from './quotes';
 import { placeOrder, readOrder } from './orders';
 import { registerStaffOrders } from './staff-orders';
+import { registerReservations } from './reservations';
 
 const SESSION_HOURS = 8;
 const GUEST_HOURS = 24;
@@ -133,6 +134,7 @@ export function createApp(pool: Pool, opts: { now?: () => Date; orderSecret?: st
     res.json({ ok: true, role: rows[0].role_code });
   });
 
+  registerReservations(app, pool, orderSecret, now);
   registerStaffOrders(app, pool, requireSession);
 
   app.get('/api/v1/business', async (_req, res) => {

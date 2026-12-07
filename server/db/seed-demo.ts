@@ -41,3 +41,12 @@ export async function seedDemoMenu(pool: Pool): Promise<void> {
     }
   }
 }
+
+// Demo floor: six four-seat tables matching the 3D room (T01-T06). Safe to run twice.
+export async function seedDemoTables(pool: Pool): Promise<void> {
+  const branch = (await pool.query('SELECT id FROM branches ORDER BY created_at LIMIT 1')).rows[0];
+  if (!branch) throw new Error('seedDemoTables: no branch');
+  for (let i = 1; i <= 6; i++) {
+    await pool.query("INSERT INTO dining_tables (branch_id, code, seats) VALUES ($1, $2, 4) ON CONFLICT (branch_id, code) DO NOTHING", [branch.id, `T0${i}`]);
+  }
+}
