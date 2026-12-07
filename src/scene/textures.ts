@@ -62,6 +62,6 @@ export const nightViewTexture = (THREE: typeof T) => paint(THREE, 512, (g, r, n)
 /** Soft radial glow sprite texture, used for warm light pools on the floor. */
 export const glowTexture = (THREE: typeof T) => paint(THREE, 128, (g, _r, n) => {
   const gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
-  gr.addColorStop(0, 'rgba(255,196,110,0.55)'); gr.addColorStop(0.5, 'rgba(255,170,80,0.18)'); gr.addColorStop(1, 'rgba(255,150,60,0)');
+  gr.addColorStop(0, 'rgba(255,196,110,0.3)'); gr.addColorStop(0.5, 'rgba(255,170,80,0.1)'); gr.addColorStop(1, 'rgba(255,150,60,0)');
   g.fillStyle = gr; g.fillRect(0, 0, n, n);
 }, 7, [1, 1], 1);

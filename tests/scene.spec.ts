@@ -128,6 +128,7 @@ test.describe('D17 movement', () => {
   const attr = (page: import('@playwright/test').Page, a: string) => page.locator('canvas').getAttribute(a);
 
   test('every destination is reachable by its button and ends at the right waypoint', async ({ page }) => {
+    test.setTimeout(90000); // five full trips; software WebGL in CI renders slowly and frame deltas are clamped
     await page.goto('/explore');
     await expect(page.locator('canvas')).toHaveCount(1);
     const expected: Record<string, string> = {

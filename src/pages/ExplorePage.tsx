@@ -167,12 +167,12 @@ export function ExplorePage() {
                 ))}
               </ul>
             </section>
-          </div>
-          <div className="tour-right">
             <section aria-label="Floor plan" className="holo holo-map">
               <Button className="holo-toggle" onClick={() => setMapOpen(o => !o)} aria-expanded={mapOpen}>{mapOpen ? 'Hide map' : 'Show map'}</Button>
               {mapOpen && <MiniMap player={snap ?? undefined} onSelect={goTo} />}
             </section>
+          </div>
+          <div className="tour-right">
             <HoloMenu />
           </div>
           <div className="tour-bottom">

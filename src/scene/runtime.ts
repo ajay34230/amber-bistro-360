@@ -65,7 +65,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   // Colour pipeline: linear lighting, ACES tone mapping, one sRGB conversion at output.
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 0.8;
   // Soft interior reflections from a generated room environment. The PMREM generator and its target are owned here and freed on dispose.
   const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
   if (isCancelled()) { renderer.dispose(); active--; return null; }
