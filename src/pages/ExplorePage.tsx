@@ -28,6 +28,7 @@ export function ExplorePage() {
   const fullSupported = typeof document !== 'undefined' && document.fullscreenEnabled === true;
   const [selected, setSelected] = useState<string | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLElement>(null);
   const closeCard = () => { setSelected(null); viewport.current?.focus(); };
   const nudge = (k: ViewKey) => handleRef.current?.view.nudge(k);
   const move = (d: MoveDir) => handleRef.current?.nav.move(d);
@@ -79,13 +80,13 @@ export function ExplorePage() {
   const toggleFull = async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else await viewport.current?.requestFullscreen();
+      else await page.current?.requestFullscreen(); // whole tour area, so controls stay reachable
     } catch { /* refused by the browser: stay windowed */ }
   };
   const returnToStart = () => { handleRef.current?.view.nudge('Reset'); handleRef.current?.nav.goTo('ENTRANCE'); };
 
   return (
-    <main id="main">
+    <main id="main" ref={page} style={{ background: 'var(--bg, #111318)', overflow: 'auto' }}>
       <h1>Explore 360</h1>
       {state === 'lost' && (
         <section aria-labelledby="lost-title" role="alert">
