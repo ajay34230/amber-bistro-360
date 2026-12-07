@@ -74,3 +74,8 @@ Known gaps:
 - GET /api/v1/reservations/availability, POST /api/v1/reservations (idempotent, smallest free table), GET/cancel/modify by token (RS- ref). Cancel and change need 60 minutes notice. A failed move keeps the original booking. Eight simultaneous requests for one slot give exactly six bookings.
 - Demo policy constants in src/domain/reservation.ts. Parties above 4 are refused (table combinations not built).
 - Not done: reservation UI (P09), staff reservation screens (A07), table combinations, refund and no-show policy, reservation events and audit.
+
+## D37-D38 reservation page (CI b24215d, 309 passed; red run 2eba444: 11 failed)
+- /reserve: date, party 1-4, time radios (full times disabled), contact form, idempotent booking with retry, confirmation with a manage link. Table preference from the 3D room goes into the note.
+- /reserve?ref=RS-...: guest manage view (token from link or device): cancel after an inline confirmation, change time or party, failed change keeps the original.
+- Browser tests mock the API; the real server path is covered by the integration tests only.

@@ -52,3 +52,5 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 ## Staff orders (CI 9ba9c0f): 284 passed. Red first at 6854b9e (10 failed).
 
 ## Reservations backend (CI 5b47684): 299 passed.
+
+## Reservation page (CI b24215d): 309 passed. Red first at 2eba444.
