@@ -371,8 +371,9 @@ test.describe('D20 tour controls', () => {
     await btn.click();
     await expect.poll(() => page.evaluate(() => document.fullscreenElement !== null)).toBe(true);
     await expect(page.getByRole('button', { name: 'Exit full screen' })).toHaveAttribute('aria-pressed', 'true');
-    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Exit full screen' }).click();
     await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true);
+    await expect(page.getByRole('button', { name: 'Full screen' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('Return to entrance resets the view and walks back', async ({ page }) => {
