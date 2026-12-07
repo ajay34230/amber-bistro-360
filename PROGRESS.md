@@ -59,3 +59,7 @@ Known gaps:
 - Order token saved in localStorage under amber.order.<ref> for the tracking page (D35). Cart cleared on success.
 - Pickup times: 15-minute grid, later today only, 15 minutes ahead, opening hours (demo constants 11:00-23:00 Asia/Kolkata).
 - Known gap: the browser tests mock the API; the real browser to server path is covered only by the integration tests. Order tracking link not built yet (D35).
+
+## D35 order tracking (CI run 3135961, 274 passed)
+- /orders/:ref reads the token from the link fragment (#t=) or this device; polls every 10 s while open (paused when the tab is hidden), stops at completed or cancelled; Refresh button; one not-found message for a wrong token or unknown order. Checkout confirmation links here.
+- Red first: run 1124c4e (8 failed).

@@ -46,3 +46,5 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 ## D31 checkout (CI run c5d3b8e): 266 passed, 0 failed
 - Red first: run f5c7573 (helper module missing). Then a typing error (094b17d), fixed, green at c5d3b8e.
 - tests/unit/checkout.spec.ts (4) and tests/checkout.spec.ts (10, API mocked).
+
+## D35 tracking (CI 3135961): 274 passed. Red run 1124c4e: 8 failed as expected.
