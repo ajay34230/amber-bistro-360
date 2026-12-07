@@ -117,12 +117,12 @@ export function buildRoom(THREE: typeof T): RoomBuild {
     group.add(pool);
   }
 
-  // Lighting: constant count of 5 (hemisphere + 3 aisle pendants' point lights + 1 over the bar). Changing the count recompiles shaders.
+  // Lighting: constant count of 4 (hemisphere + 2 aisle point lights + 1 over the bar). Changing the count recompiles shaders.
   // Shadows are not cast by these lights; the quality level only toggles the renderer shadow map for future use.
   const hemi = new THREE.HemisphereLight(0xffe2b8, 0x2a1c12, 0.55);
   group.add(hemi);
-  for (const x of [-4.5, 0, 4.5]) {
-    const l = new THREE.PointLight(0xffc27a, 16, 10, 2);
+  for (const x of [-3.5, 3.5]) {
+    const l = new THREE.PointLight(0xffc27a, 20, 11, 2);
     l.position.set(x, 2.4, 0.1);
     group.add(l);
   }

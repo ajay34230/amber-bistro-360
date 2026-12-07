@@ -285,10 +285,13 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('lostpointercapture', onLost);
 
+  // Render on demand: draw only when the view, position, size or quality changed (saves GPU and battery; the room is static).
+  let force = 3;
   const resize = () => {
     const w = Math.max(1, container.clientWidth);
     const h = Math.max(1, container.clientHeight);
     renderer.setSize(w, h, false);
+    force = 3;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   };
@@ -302,8 +305,10 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     if (stopped) return;
     if (renderer.getContext().isContextLost()) { raf = requestAnimationFrame(frame); return; }
     advance();
+    const redraw = dirty || viewDirty || force > 0;
     if (dirty || viewDirty) { dirty = false; viewDirty = false; projectHotspots(); const snap = snapshot(); listeners.forEach(cb => cb(snap)); }
-    renderer.render(scene, camera);
+    if (force > 0) force--;
+    if (redraw || !measured) renderer.render(scene, camera);
     if (!measured) {
       measured = true;
       canvas.dataset.triangles = String(renderer.info.render.triangles);
@@ -320,6 +325,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     setQuality: l => {
       q = qualityFor(l, window.devicePixelRatio);
       renderer.setPixelRatio(q.pixelRatio);
+      force = 3;
       renderer.shadowMap.enabled = q.shadows;
       renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight), false);
       canvas.dataset.quality = l;
