@@ -4,6 +4,7 @@ import { qualityFor, type QualityLevel } from './quality';
 import { buildRoom } from './room';
 import { buildFurniture } from './furniture';
 import { EYE_HEIGHT } from './layout';
+import { ENTRY, NODES, START_POSITION, DESTINATIONS, route, neighborInDirection, forwardOf, yawToward, positionAlong, pathLength, dist, clampToRoom, type Pt } from './nav';
 import { DEFAULT_VIEW, DRAG_THRESHOLD_PX, clampView, dragView, stepView, type View, type ViewKey } from './camera';
 
 export function detectWebGL(): boolean {
@@ -15,8 +16,15 @@ export function detectWebGL(): boolean {
   }
 }
 
+export type MoveDir = 'forward' | 'back' | 'left' | 'right';
 export interface ViewApi { get: () => View; nudge: (k: ViewKey) => void }
-export interface SceneHandle { dispose: () => void; view: ViewApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
+export interface NavApi {
+  goTo: (destinationId: string) => boolean;
+  move: (d: MoveDir) => boolean;
+  node: () => string;
+  moving: () => boolean;
+}
+export interface SceneHandle { dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
 
 let active = 0;
 export function activeRenderers(): number { return active; }
@@ -43,7 +51,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x111318);
   const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 100);
-  camera.position.set(0, EYE_HEIGHT, 4.5);
+  camera.position.set(START_POSITION.x, EYE_HEIGHT, START_POSITION.z);
   const room = buildRoom(THREE);
   scene.add(room.group);
   const furniture = buildFurniture(THREE);
@@ -65,6 +73,94 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   applyView(view);
   canvas.style.touchAction = 'pan-y';
 
+  // Movement: follows a polyline of waypoints at a fixed speed using clamped frame deltas.
+  // Reduced motion jumps straight to the destination. A new command mid-move re-routes from the next waypoint.
+  const SPEED = 4; // metres per second
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let node = ENTRY;
+  let pos: Pt = { ...START_POSITION };
+  let path: Pt[] = [];
+  let pathIds: (string | null)[] = [];
+  let travelled = 0;
+  let total = 0;
+  let faceYaw: number | null = null;
+  const setPos = (p: Pt) => {
+    pos = clampToRoom(p);
+    camera.position.set(pos.x, EYE_HEIGHT, pos.z);
+    canvas.dataset.x = pos.x.toFixed(2);
+    canvas.dataset.z = pos.z.toFixed(2);
+  };
+  const finish = () => {
+    path = []; pathIds = []; total = 0; travelled = 0;
+    canvas.dataset.node = node;
+    canvas.dataset.moving = 'false';
+    if (faceYaw !== null) { applyView({ ...view, yaw: faceYaw }); faceYaw = null; }
+  };
+  const startPath = (ids: string[], face: Pt | null): boolean => {
+    if (!ids.length) return false;
+    const pts: Pt[] = [{ ...pos }, ...ids.map(id => NODES[id])];
+    faceYaw = face ? yawToward(NODES[ids[ids.length - 1]], face) : null;
+    if (reduce()) {
+      node = ids[ids.length - 1];
+      setPos(NODES[node]);
+      finish();
+      return true;
+    }
+    path = pts; pathIds = [null, ...ids]; travelled = 0; total = pathLength(pts);
+    canvas.dataset.moving = 'true';
+    return true;
+  };
+  // Waypoint the camera is heading to next (or the current node when idle).
+  const nextNode = (): string => {
+    if (!path.length) return node;
+    let d = travelled;
+    for (let i = 1; i < path.length; i++) { const seg = dist(path[i - 1], path[i]); if (d <= seg) return pathIds[i] as string; d -= seg; }
+    return pathIds[pathIds.length - 1] as string;
+  };
+  const goNode = (target: string, face: Pt | null): boolean => {
+    const from = nextNode();
+    const r = route(from, target);
+    if (!r) return false;
+    if (path.length) { // retarget: finish the current segment, then continue
+      const here = positionAlong(path, travelled);
+      pos = here;
+      node = from;
+      return startPath(r, face);
+    }
+    return startPath(r.length > 1 ? r.slice(1) : [], face) || (face ? (faceYaw = yawToward(NODES[target], face), finish(), true) : true);
+  };
+  const nav: NavApi = {
+    goTo: id => { const d = DESTINATIONS.find(x => x.id === id); return d ? goNode(d.node, d.face) : false; },
+    move: dir => {
+      const f = forwardOf(view.yaw);
+      const v = dir === 'forward' ? f : dir === 'back' ? { x: -f.x, z: -f.z } : dir === 'left' ? { x: f.z, z: -f.x } : { x: -f.z, z: f.x };
+      const n = neighborInDirection(nextNode(), v.x, v.z);
+      return n ? goNode(n, null) : false;
+    },
+    node: () => node,
+    moving: () => path.length > 0,
+  };
+  setPos(pos);
+  canvas.dataset.node = node;
+  canvas.dataset.moving = 'false';
+  let lastT = performance.now();
+  const advance = () => {
+    const now = performance.now();
+    const dt = Math.min(0.1, (now - lastT) / 1000); // clamp after tab resume
+    lastT = now;
+    if (!path.length) return;
+    travelled = Math.min(total, travelled + SPEED * dt);
+    setPos(positionAlong(path, travelled));
+    let d = travelled;
+    for (let i = 1; i < path.length; i++) { const seg = dist(path[i - 1], path[i]); if (d >= seg - 1e-9) { d -= seg; if (pathIds[i]) node = pathIds[i] as string; } else break; }
+    if (faceYaw !== null) {
+      let diff = faceYaw - view.yaw;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      applyView({ ...view, yaw: view.yaw + diff * (1 - Math.exp(-6 * dt)) });
+    }
+    if (travelled >= total) { node = pathIds[pathIds.length - 1] as string; setPos(NODES[node]); finish(); }
+  };
+
   let dragging = false;
   let lastX = 0;
   let lastY = 0;
@@ -82,6 +178,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     applyView(dragView(view, dx, dy));
   };
   const endDrag = (e: PointerEvent) => {
+    canvas.dataset.gesture = travel > DRAG_THRESHOLD_PX ? 'drag' : 'click';
     dragging = false;
     if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
   };
@@ -107,6 +204,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   let stopped = false;
   const frame = () => {
     if (stopped) return;
+    advance();
     renderer.render(scene, camera);
     if (!measured) {
       measured = true;
@@ -121,6 +219,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
 
   return {
     view: { get: () => view, nudge: k => applyView(stepView(view, k)) },
+    nav,
     wasDrag: () => travel > DRAG_THRESHOLD_PX,
     dispose: () => {
       if (stopped) return;

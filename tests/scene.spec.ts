@@ -123,3 +123,74 @@ test.describe('D16 camera', () => {
     await expect.poll(async () => (await page.locator('canvas').boundingBox())!.width).toBeLessThanOrEqual(420);
   });
 });
+
+test.describe('D17 movement', () => {
+  const attr = (page: import('@playwright/test').Page, a: string) => page.locator('canvas').getAttribute(a);
+
+  test('every destination is reachable by its button and ends at the right waypoint', async ({ page }) => {
+    await page.goto('/explore');
+    await expect(page.locator('canvas')).toHaveCount(1);
+    const expected: Record<string, string> = {
+      'Go to Counter': 'B-C', 'Go to Table T01': 'B-L2', 'Go to Table T03': 'B-R2', 'Go to Table T06': 'M-R2', 'Go to Entrance': 'F-C',
+    };
+    for (const [label, node] of Object.entries(expected)) {
+      await page.getByRole('button', { name: label }).click();
+      await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe(node);
+      await expect.poll(() => attr(page, 'data-moving'), { timeout: 15000 }).toBe('false');
+    }
+  });
+
+  test('camera never leaves the walkable area while travelling', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Table T04' }).click();
+    for (let i = 0; i < 20; i++) {
+      const x = Number(await attr(page, 'data-x')), z = Number(await attr(page, 'data-z'));
+      expect(Math.abs(x)).toBeLessThanOrEqual(6.5);
+      expect(Math.abs(z)).toBeLessThanOrEqual(5);
+      await page.waitForTimeout(100);
+    }
+  });
+
+  test('move buttons step to a neighbouring waypoint and blocked directions do nothing', async ({ page }) => {
+    await page.goto('/explore');
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Move forward' }).click(); // blocked by furniture at the entrance
+    expect(await attr(page, 'data-node')).toBe('F-C');
+    await page.getByRole('button', { name: 'Move left' }).click();
+    await expect.poll(() => attr(page, 'data-node')).toBe('F-L1');
+  });
+
+  test('keyboard W/A/S/D walks when the viewport is focused', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('group', { name: /3D view/ }).focus();
+    await page.keyboard.press('a');
+    await expect.poll(() => attr(page, 'data-node')).toBe('F-L1');
+  });
+
+  test('reduced motion jumps straight to the destination', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Table T02' }).click();
+    await expect.poll(() => attr(page, 'data-node'), { timeout: 2000 }).toBe('B-C');
+    expect(await attr(page, 'data-moving')).toBe('false');
+  });
+
+  test('a drag is not a click, a still press is', async ({ page }) => {
+    await page.goto('/explore');
+    const b = (await page.locator('canvas').boundingBox())!;
+    const cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+    await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.up();
+    expect(await attr(page, 'data-gesture')).toBe('click');
+    await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 60, cy, { steps: 4 }); await page.mouse.up();
+    expect(await attr(page, 'data-gesture')).toBe('drag');
+  });
+
+  test('retargeting mid-move still ends at the last requested destination', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('button', { name: 'Go to Table T03' }).click();
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name: 'Go to Table T04' }).click();
+    await expect.poll(() => attr(page, 'data-node'), { timeout: 15000 }).toBe('M-L2');
+    await expect.poll(() => attr(page, 'data-moving'), { timeout: 15000 }).toBe('false');
+  });
+});

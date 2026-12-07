@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { detectWebGL, startScene, type SceneHandle } from '../scene/runtime';
 import { toViewKey, type ViewKey } from '../scene/camera';
 import { Button } from '../design/Button';
+import { DESTINATIONS } from '../scene/nav';
+import type { MoveDir } from '../scene/runtime';
 
 type State = 'checking' | 'running' | 'fallback';
 
@@ -12,6 +14,8 @@ export function ExplorePage() {
   const [state, setState] = useState<State>('checking');
   const handleRef = useRef<SceneHandle | null>(null);
   const nudge = (k: ViewKey) => handleRef.current?.view.nudge(k);
+  const move = (d: MoveDir) => handleRef.current?.nav.move(d);
+  const goTo = (id: string) => handleRef.current?.nav.goTo(id);
 
   useEffect(() => {
     document.title = 'Explore 360 · Amber Bistro (demo)';
@@ -47,6 +51,9 @@ export function ExplorePage() {
         tabIndex={state === 'running' ? 0 : -1}
         onKeyDown={e => {
           if (e.target !== e.currentTarget) return; // only when the viewport itself has focus
+          const walk: Record<string, MoveDir> = { w: 'forward', s: 'back', a: 'left', d: 'right' };
+          const m = walk[e.key.toLowerCase()];
+          if (m) { e.preventDefault(); move(m); return; }
           const k = toViewKey(e.key);
           if (k) { e.preventDefault(); nudge(k); }
         }}
@@ -54,6 +61,21 @@ export function ExplorePage() {
       >
         <div ref={box} data-scene={state} style={{ height: state === 'running' ? '70vh' : 0, minHeight: state === 'running' ? 320 : 0 }} />
       </div>
+      {state === 'running' && (
+        <div role="toolbar" aria-label="Move around">
+          <Button onClick={() => move('forward')}>Move forward</Button>{' '}
+          <Button onClick={() => move('back')}>Move back</Button>{' '}
+          <Button onClick={() => move('left')}>Move left</Button>{' '}
+          <Button onClick={() => move('right')}>Move right</Button>
+        </div>
+      )}
+      {state === 'running' && (
+        <nav aria-label="Go to">
+          <ul>
+            {DESTINATIONS.map(d => <li key={d.id}><Button onClick={() => goTo(d.id)}>{`Go to ${d.label}`}</Button></li>)}
+          </ul>
+        </nav>
+      )}
       {state === 'running' && (
         <div role="toolbar" aria-label="Camera controls">
           <Button onClick={() => nudge('ArrowLeft')}>Look left</Button>{' '}
