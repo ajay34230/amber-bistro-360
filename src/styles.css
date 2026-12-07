@@ -148,6 +148,8 @@ textarea { padding: 10px 12px; }
   .tour-viewport { position: relative; height: 56vh; min-height: 300px; border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-line); }
   .tour-ui { position: static; display: flex; flex-direction: column; pointer-events: auto; padding: 12px 0 0; }
   .tour-left, .tour-right { overflow: visible; max-height: none; }
+  .tour-center { grid-column: auto; grid-row: auto; display: block; }
+  .tour-center:empty { display: none; }
   .tour-bottom { flex-direction: column; align-items: stretch; }
   .goto { max-width: none; border-radius: var(--r-glass); }
   .holo-menu { transform: none; }
@@ -159,11 +161,13 @@ main:fullscreen .tour-stage { height: calc(100vh - 90px); max-height: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .holo-menu { transform: none; } }
 
 /* Iron-man-style hologram viewer: HUD brackets, projector rings, readout and a floating, rotating wireframe dish. */
+.tour-center { grid-column: 2; grid-row: 2; display: grid; place-items: center; min-height: 0; pointer-events: none; }
+.tour-center .holo-viewer { pointer-events: auto; width: min(380px, 100%); }
 .holo-viewer { position: relative; flex: none; margin: 6px 0 10px; padding: 8px; border-radius: 14px; background: radial-gradient(ellipse at 50% 80%, rgba(88, 220, 231, .22), rgba(8, 24, 34, .35) 70%); border: 1px solid rgba(88, 220, 231, .45); box-shadow: inset 0 0 30px rgba(88, 220, 231, .12), 0 0 18px var(--holo-glow); }
 .hud-corner { position: absolute; width: 16px; height: 16px; border: 2px solid var(--holo); filter: drop-shadow(0 0 4px var(--holo)); pointer-events: none; }
 .hud-corner.tl { top: 4px; left: 4px; border-right: 0; border-bottom: 0; } .hud-corner.tr { top: 4px; right: 4px; border-left: 0; border-bottom: 0; }
 .hud-corner.bl { bottom: 4px; left: 4px; border-right: 0; border-top: 0; } .hud-corner.br { bottom: 4px; right: 4px; border-left: 0; border-top: 0; }
-.holo-dish { position: relative; height: 160px; border-radius: 10px; cursor: grab; touch-action: none; }
+.holo-dish { position: relative; height: 250px; border-radius: 10px; cursor: grab; touch-action: none; }
 .holo-dish::before { content: ''; position: absolute; inset: 14% 12%; border: 1px dashed rgba(88, 220, 231, .35); border-radius: 50%; animation: holo-spin 18s linear infinite; pointer-events: none; }
 .holo-dish:active { cursor: grabbing; }
 .holo-dish-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: .8rem; color: #bfeff3; padding: 8px; }
@@ -173,6 +177,6 @@ main:fullscreen .tour-stage { height: calc(100vh - 90px); max-height: none; }
 .holo-readout .holo-desc { color: #bfeff3; letter-spacing: 0; }
 .holo-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .holo-cta-sm { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); font-weight: 700; color: var(--ink) !important; text-decoration: none; background: linear-gradient(180deg, #ffc86a, #e08a24) !important; box-shadow: 0 0 16px rgba(232, 174, 88, .55) !important; }
-button.holo-plate { width: 100%; padding: 0; border-radius: 12px; cursor: pointer; }
+.holo button.holo-plate { width: 100%; height: 54px; padding: 0; border-radius: 12px; cursor: pointer; background: radial-gradient(ellipse 34% 40% at 50% 54%, hsl(var(--hue), 80%, 55%) 0 60%, transparent 62%), radial-gradient(ellipse 44% 52% at 50% 54%, rgba(246, 239, 226, .85) 0 62%, transparent 64%), radial-gradient(ellipse at 50% 60%, rgba(88, 220, 231, .3), transparent 70%); }
 button.holo-plate[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--holo), 0 0 16px var(--holo-glow); }
 @keyframes holo-spin { to { transform: rotate(360deg); } }

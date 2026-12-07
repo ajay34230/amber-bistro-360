@@ -153,6 +153,7 @@ export function ExplorePage() {
               <span className="tour-note">Sound: this demo has no audio, so there is nothing to mute.</span>
             </div>
           </div>
+          <div id="tour-center" className="tour-center" />
           <div className="tour-left">
             {selected && <TableCard tableId={selected} onClose={closeCard} onSit={id => handleRef.current?.nav.sit(id)} />}
             <section aria-label="Tables" className="holo holo-list">

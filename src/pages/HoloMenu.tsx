@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useCart } from '../cart';
 import { formatINR, paise } from '../domain/money';
@@ -22,23 +23,10 @@ export function HoloMenu() {
   const shown = useMemo(() => items.filter(i => cat === 'all' || i.category === cat), [items, cat]);
   const hue = (c: string) => HUES[Math.max(0, categories.indexOf(c)) % HUES.length];
 
-  return (
-    <section className="holo holo-menu" aria-label="Digital menu">
-      <div className="holo-head">
-        <h2>Digital Menu</h2>
-        <button type="button" className="holo-toggle" aria-expanded={open} onClick={() => setOpen(o => !o)}>{open ? 'Hide digital menu' : 'Show digital menu'}</button>
-      </div>
-      {open && (
-        <>
-          {loading && <p className="holo-note">Loading menu…</p>}
-          {fallback && <p className="holo-note">Live menu unavailable. Showing demo copy.</p>}
-          <div role="group" aria-label="Menu categories" className="holo-tabs">
-            {['all', ...categories].map(c => (
-              <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>{c === 'all' ? 'All' : c}</button>
-            ))}
-          </div>
-          {inspected && (
-            <div className="holo-viewer" role="group" aria-label={`Hologram: ${inspected.name}`}>
+  // The hologram floats in the middle of the 3D view (portal target in the tour), not inside the narrow list panel.
+  const slot = typeof document !== 'undefined' ? document.getElementById('tour-center') : null;
+  const viewer = inspected && slot ? createPortal(
+            <div className="holo holo-viewer" role="group" aria-label={`Hologram: ${inspected.name}`}>
               <span className="hud-corner tl" aria-hidden="true" /><span className="hud-corner tr" aria-hidden="true" /><span className="hud-corner bl" aria-hidden="true" /><span className="hud-corner br" aria-hidden="true" />
               <HoloDish slug={inspected.slug} label={inspected.name} />
               <div className="holo-readout">
@@ -52,8 +40,25 @@ export function HoloMenu() {
                   : <button type="button" className="holo-cta-sm" aria-label={`Order ${inspected.name}`} onClick={() => addItem(inspected)}>Order</button>}
                 <button type="button" onClick={() => setInspect(null)}>Close hologram</button>
               </div>
-            </div>
-          )}
+            </div>,
+    slot) : null;
+
+  return (
+    <section className="holo holo-menu" aria-label="Digital menu">
+      <div className="holo-head">
+        <h2>Digital Menu</h2>
+        <button type="button" className="holo-toggle" aria-expanded={open} onClick={() => setOpen(o => !o)}>{open ? 'Hide digital menu' : 'Show digital menu'}</button>
+      </div>
+      {viewer}
+      {open && (
+        <>
+          {loading && <p className="holo-note">Loading menu…</p>}
+          {fallback && <p className="holo-note">Live menu unavailable. Showing demo copy.</p>}
+          <div role="group" aria-label="Menu categories" className="holo-tabs">
+            {['all', ...categories].map(c => (
+              <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>{c === 'all' ? 'All' : c}</button>
+            ))}
+          </div>
           <ul className="holo-items">
             {shown.slice(0, 12).map(it => (
               <li key={it.slug} style={{ ['--hue' as string]: hue(it.category) }}>
