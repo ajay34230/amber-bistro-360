@@ -1,9 +1,9 @@
 // Editable public copy (D07). Demo text only. Owner replaces it; nothing here is a real claim about the business.
 export const HOME_COPY = {
-  intro: 'Welcome to Amber Bistro (demo). Explore the room, browse the menu, or reserve a table.',
+  intro: 'Walk through a lamp-lit dining room in 3D, look over the dishes as holograms, then order for pickup or book a table.',
   ctas: [
-    { to: '/menu', label: 'See the dishes' },
     { to: '/explore', label: 'Take the 360 tour' },
+    { to: '/menu', label: 'See the dishes' },
     { to: '/reserve', label: 'Reserve a table' },
   ],
 };

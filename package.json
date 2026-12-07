@@ -11,6 +11,8 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.0.0",
+    "@fontsource/young-serif": "^5.0.0",
     "express": "5.0.1",
     "pg": "8.13.1",
     "react": "18.3.1",

@@ -157,11 +157,11 @@ export function MenuPage() {
         <Button onClick={() => setShown(s => s + PAGE_SIZE)}>Show more ({results.length - shown} left)</Button>
       )}
 
-      <section aria-labelledby="summary">
+      <section aria-labelledby="summary" className="bill">
         <h2 id="summary">Order summary</h2>
         <p>Subtotal: {formatINR(paise(subtotal))}</p>
         <p>Tax ({RESTAURANT.taxPercent}%, demo): {formatINR(paise(tax))}</p>
-        <p>Total: {formatINR(paise(total))}</p>
+        <p className="bill-total">Total: {formatINR(paise(total))}</p>
         <TextField
           id="kitchen-note"
           label="Note for kitchen (optional)"

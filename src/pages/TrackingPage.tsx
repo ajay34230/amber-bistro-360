@@ -79,11 +79,11 @@ export function TrackingPage() {
       <Button onClick={() => void load()}>Refresh status</Button>
       {state === 'error' && <p role="alert">Could not refresh just now. Showing the last known status.</p>}
 
-      <section aria-labelledby="items"><h2 id="items">Items</h2>
+      <section aria-labelledby="items" className="bill"><h2 id="items">Items</h2>
         <ul>{order.lines.map(l => <li key={l.slug + l.linePaise}>{l.qty} × {l.name} — {formatINR(paise(l.linePaise))}</li>)}</ul>
         <p>Subtotal: {formatINR(paise(order.subtotalPaise))}</p>
         <p>Tax (demo): {formatINR(paise(order.taxPaise))}</p>
-        <p>Total: {formatINR(paise(order.totalPaise))}</p>
+        <p className="bill-total">Total: {formatINR(paise(order.totalPaise))}</p>
       </section>
 
       <section aria-labelledby="history"><h2 id="history">History</h2>

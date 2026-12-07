@@ -59,12 +59,12 @@ export function CartPage() {
             ))}
           </fieldset>
 
-          <section aria-labelledby="totals">
+          <section aria-labelledby="totals" className="bill">
             <h2 id="totals">Summary</h2>
             <p>Items: {count}</p>
             <p>Subtotal: {formatINR(paise(subtotal))}</p>
             <p>Tax ({RESTAURANT.taxPercent}%, demo): {formatINR(paise(tax))}</p>
-            <p>Total: {formatINR(paise(total))}</p>
+            <p className="bill-total">Total: {formatINR(paise(total))}</p>
             <p>Payments are simulated.</p>
             {mode === 'delivery'
               ? <p>Delivery is not available in the demo. Choose pickup or dine-in to continue.</p>

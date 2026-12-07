@@ -143,14 +143,14 @@ export function CheckoutPage() {
       <p><Link to="/cart">Back to cart</Link> · {count} items · {mode === 'dine-in' ? 'Dine-in' : 'Pickup'}</p>
       {banner && <p role={banner.kind}>{banner.text}</p>}
 
-      <section aria-labelledby="summary">
+      <section aria-labelledby="summary" className="bill">
         <h2 id="summary">Your order</h2>
         {quote ? (
           <>
             <ul>{quote.lines.map(l => <li key={l.slug + l.unitPaise}>{l.qty} × {l.name} — {formatINR(paise(l.linePaise))}</li>)}</ul>
             <p>Subtotal: {formatINR(paise(quote.subtotalPaise))}</p>
             <p>Tax (demo): {formatINR(paise(quote.taxPaise))}</p>
-            <p>Total: {formatINR(paise(quote.totalPaise))}</p>
+            <p className="bill-total">Total: {formatINR(paise(quote.totalPaise))}</p>
           </>
         ) : <p role="status">{quoteState === 'loading' ? 'Pricing your cart…' : 'Prices are not available right now.'}</p>}
       </section>
