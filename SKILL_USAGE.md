@@ -13,3 +13,4 @@
 | D26 | threejs-shaders | hologram fresnel and scan-line shader, normal blending |
 | note | none loaded | furniture geometry rebuild (threejs-geometry), HoloDish interaction (threejs-interaction, threejs-accessibility): to be reviewed in the audit rounds |
 - D30-D33 backend: superpowers:test-driven-development (tests pushed red first, run 7be453a).
+- D31 checkout: superpowers:test-driven-development (red run f5c7573, green c5d3b8e).

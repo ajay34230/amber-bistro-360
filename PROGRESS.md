@@ -52,3 +52,10 @@ Known gaps:
 - GET /api/v1/orders/:ref needs the x-order-token header (HMAC); wrong or missing gives 404; phone shown as last 4 digits only.
 - Every order starts unpaid. No payment is taken. ORDER_TOKEN_SECRET is required in production; a demo fallback is used elsewhere.
 - Not done: cart/checkout UI wired to these endpoints (D31), pay-at-counter (D33 UI), sandbox payment adapter (D34), tracking page (D35).
+
+## D31 checkout page (CI run c5d3b8e, 266 passed)
+- /checkout: server quote, contact form (name, Indian mobile, optional note, table code for dine-in, pickup time list), Idempotency-Key per quote, one in-flight request, retry keeps the key.
+- Errors handled: field validation, price changed (new quote), quote expired, slot full, quote used, network failure.
+- Order token saved in localStorage under amber.order.<ref> for the tracking page (D35). Cart cleared on success.
+- Pickup times: 15-minute grid, later today only, 15 minutes ahead, opening hours (demo constants 11:00-23:00 Asia/Kolkata).
+- Known gap: the browser tests mock the API; the real browser to server path is covered only by the integration tests. Order tracking link not built yet (D35).
