@@ -63,3 +63,8 @@ Known gaps:
 ## D35 order tracking (CI run 3135961, 274 passed)
 - /orders/:ref reads the token from the link fragment (#t=) or this device; polls every 10 s while open (paused when the tab is hidden), stops at completed or cancelled; Refresh button; one not-found message for a wrong token or unknown order. Checkout confirmation links here.
 - Red first: run 1124c4e (8 failed).
+
+## D42-D44 staff order backend (CI 9ba9c0f, 284 passed; red run 6854b9e: 10 failed)
+- Migration 0008 (actor and reason on events). GET /api/v1/staff/orders (branch-scoped, status filter), POST .../transition (accepted, preparing, ready, completed, cancelled with reason), POST .../cash-paid.
+- Role-gated per branch, CSRF required, row-locked so five simultaneous accepts give one winner, completing needs payment, every step records the staff user.
+- Not done: staff UI screens (A03/A04/A05), kitchen tickets and printing, amendments.

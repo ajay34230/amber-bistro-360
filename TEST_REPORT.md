@@ -48,3 +48,5 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 - tests/unit/checkout.spec.ts (4) and tests/checkout.spec.ts (10, API mocked).
 
 ## D35 tracking (CI 3135961): 274 passed. Red run 1124c4e: 8 failed as expected.
+
+## Staff orders (CI 9ba9c0f): 284 passed. Red first at 6854b9e (10 failed).
