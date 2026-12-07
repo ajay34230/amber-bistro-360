@@ -24,7 +24,8 @@ function partGeometry(THREE: typeof T, p: RecipePart, detail: DishDetail): T.Buf
   const [a, b, c] = p.size;
   switch (p.kind) {
     case 'cylinder': return new THREE.CylinderGeometry(a, b, c, s.r);
-    case 'sphere': return new THREE.SphereGeometry(a, s.r, Math.max(6, s.r / 2));
+    // Small garnish spheres (herbs, spice, sauce dots) need far fewer segments to read as round at this size.
+    case 'sphere': return a < 0.05 ? new THREE.SphereGeometry(a, Math.max(8, s.r / 2), Math.max(5, s.r / 4)) : new THREE.SphereGeometry(a, s.r, Math.max(6, s.r / 2));
     case 'torus': return new THREE.TorusGeometry(a, b, s.t, s.r);
     case 'cone': return new THREE.ConeGeometry(a, b, s.r);
     case 'box': return new THREE.BoxGeometry(a, b, c);
