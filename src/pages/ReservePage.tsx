@@ -51,7 +51,7 @@ function TimePicker({ date, setDate, party, setParty, value, onPick, refresh, er
         </select>
         <p>Larger groups: please call us.</p>
       </div>
-      <fieldset>
+      <fieldset className="slots">
         <legend>Time</legend>
         {slots === null && !failed && <p role="status">Loading times…</p>}
         {failed && <p role="alert">We could not load times. <Button onClick={() => setTick(n => n + 1)}>Try again</Button></p>}
@@ -59,7 +59,7 @@ function TimePicker({ date, setDate, party, setParty, value, onPick, refresh, er
         {slots?.map(s => {
           const full = s.tablesFree === 0;
           return (
-            <label key={s.startsAt} style={{ display: 'inline-flex', gap: 6, marginRight: 14 }}>
+            <label key={s.startsAt} className="slot">
               <input type="radio" name="time" value={s.startsAt} checked={value === s.startsAt} disabled={full} onChange={() => onPick(s.startsAt)} />
               {t12(s.startsAt)}{full ? ' (full)' : ''}
             </label>

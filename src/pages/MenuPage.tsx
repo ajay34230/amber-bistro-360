@@ -24,6 +24,7 @@ export interface MenuView {
 
 type Source = { kind: 'loading' } | { kind: 'live' } | { kind: 'fallback' };
 const PAGE_SIZE = 12;
+const DISH_HUES = [18, 32, 44, 92, 8, 352, 24, 62]; // plate colours only; no meaning
 const SORTS = ['name', 'price-asc', 'price-desc'] as const;
 type Sort = (typeof SORTS)[number];
 
@@ -139,7 +140,7 @@ export function MenuPage() {
 
       <ul className="menu-grid">
         {visible.map(item => (
-          <li key={item.slug}>
+          <li key={item.slug} style={{ ['--hue' as string]: DISH_HUES[[...item.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % DISH_HUES.length] }}>
             {item.hasPhoto ? null : <div className="photo-fallback" aria-hidden="true">No photo yet</div>}
             <strong>{item.name}</strong> <span className="meta">({item.veg ? 'veg' : 'non-veg'}), {formatINR(paise(item.pricePaise))}.</span>{' '}
             <span className="desc">{item.description}</span>{' '}

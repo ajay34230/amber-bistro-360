@@ -65,7 +65,7 @@ textarea { padding: 10px 12px; }
 .menu-grid li { max-width: none; margin: 0; padding: 14px; border-radius: var(--r-card); background: linear-gradient(170deg, #2b2016, #1b130d); border: 1px solid var(--line); box-shadow: var(--shadow-card); transition: border-color 160ms, box-shadow 160ms, transform 160ms; }
 .menu-grid li:hover { border-color: var(--amber-deep); box-shadow: 0 0 0 1px rgba(219, 162, 74, .25), 0 16px 34px -16px #000; transform: translateY(-2px); }
 .menu-grid li strong { display: block; font: 400 1.25rem/1.2 var(--font-display); color: var(--fg); }
-.photo-fallback { aspect-ratio: 16 / 10; margin-bottom: 12px; border-radius: 12px; font-size: 0; background: radial-gradient(circle closest-side at 50% 52%, #f3e8d0 0 44%, #cdb98f 45% 54%, #8a6b44 55% 57%, transparent 58%), radial-gradient(ellipse 80% 90% at 50% 120%, #5a3f27, #231810); box-shadow: inset 0 0 0 1px rgba(255, 240, 210, .06); }
+.photo-fallback { aspect-ratio: 16 / 10; margin-bottom: 12px; border-radius: 12px; font-size: 0; background: radial-gradient(circle closest-side at 50% 52%, hsl(var(--hue, 30) 62% 46%) 0 26%, hsl(var(--hue, 30) 55% 36%) 27% 30%, transparent 31%), radial-gradient(circle closest-side at 50% 52%, #f3e8d0 0 44%, #cdb98f 45% 54%, #8a6b44 55% 57%, transparent 58%), radial-gradient(ellipse 80% 90% at 50% 120%, #5a3f27, #231810); box-shadow: inset 0 0 0 1px rgba(255, 240, 210, .06); }
 .menu-grid li { display: flex; flex-direction: column; }
 .menu-grid li .meta { color: var(--amber); font-weight: 650; font-size: .92rem; font-variant-numeric: tabular-nums; }
 .menu-grid li .desc { flex: 1; color: var(--muted); font-size: .92rem; margin: 4px 0 8px; }
@@ -189,7 +189,6 @@ body {
     radial-gradient(900px 520px at 80% -10%, rgba(219, 162, 74, .2), transparent 62%),
     radial-gradient(700px 420px at 2% 14%, rgba(201, 71, 43, .1), transparent 62%),
     var(--bg);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
@@ -264,3 +263,29 @@ footer a { color: var(--fg); text-underline-offset: 3px; }
   .menu-card { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-card { transform: none; } }
+
+/* Design v2 part 2: forms, cart, reserve, checkout */
+input[type='radio'], input[type='checkbox'] { accent-color: var(--amber); min-height: 0; width: 18px; height: 18px; }
+main > form { max-width: 620px; }
+.bill a.btn { color: var(--ink); text-decoration: none; }
+.bill a.btn:hover { color: var(--ink); }
+.choice { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.cart-lines { list-style: none; padding: 0; margin: 0 0 18px; max-width: 620px; display: grid; gap: 10px; }
+.cart-lines li { margin: 0; padding: 14px 16px; max-width: none; background: linear-gradient(170deg, #2b2016, #1b130d); border: 1px solid var(--line); border-radius: var(--r-card); }
+.cart-lines li > div { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cart-lines button { min-width: 40px; min-height: 40px; padding: 0 14px; }
+.cart-lines li button:first-child, .cart-lines li button:nth-child(2) { background: rgba(244, 234, 216, .08); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.slots { max-width: 620px; }
+.slot { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px 8px 0; padding: 8px 16px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--r-pill); font-variant-numeric: tabular-nums; cursor: pointer; transition: background 120ms, border-color 120ms; }
+.slot:hover:not(:has(input:disabled)) { border-color: var(--amber-deep); }
+.slot:has(input:checked) { border-color: var(--amber); background: rgba(219, 162, 74, .16); }
+.slot:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.slot:has(input:disabled) { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 420px); gap: 28px clamp(28px, 5vw, 64px); align-items: start; }
+.checkout-grid form { grid-column: 1; grid-row: 1; max-width: none; }
+.checkout-grid .bill { grid-column: 2; grid-row: 1; margin: 0; position: sticky; top: 84px; }
+@media (max-width: 900px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+  .checkout-grid form, .checkout-grid .bill { grid-column: 1; grid-row: auto; position: static; }
+  .checkout-grid .bill { order: -1; }
+}

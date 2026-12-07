@@ -35,7 +35,7 @@ export function CartPage() {
         </section>
       ) : (
         <>
-          <ul>
+          <ul className="cart-lines">
             {lines.map(l => (
               <li key={l.key}>
                 <strong>{l.name}</strong> {describe(l.detail)} — {formatINR(paise(l.unitPaise))} each
@@ -52,7 +52,7 @@ export function CartPage() {
           <fieldset>
             <legend>How do you want your order?</legend>
             {MODES.map(m => (
-              <label key={m} style={{ display: 'block' }}>
+              <label key={m} className="choice">
                 <input type="radio" name="mode" value={m} checked={mode === m} disabled={m === 'delivery'} onChange={() => setMode(m)} />{' '}
                 {MODE_LABEL[m]}
               </label>

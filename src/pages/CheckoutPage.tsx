@@ -143,6 +143,7 @@ export function CheckoutPage() {
       <p><Link to="/cart">Back to cart</Link> · {count} items · {mode === 'dine-in' ? 'Dine-in' : 'Pickup'}</p>
       {banner && <p role={banner.kind}>{banner.text}</p>}
 
+      <div className="checkout-grid">
       <section aria-labelledby="summary" className="bill">
         <h2 id="summary">Your order</h2>
         {quote ? (
@@ -174,6 +175,7 @@ export function CheckoutPage() {
         <p>Payments are simulated. You pay at the counter; nothing is charged online.</p>
         <Button type="submit" disabled={submitting || !quote}>{submitting ? 'Placing order…' : 'Place order'}</Button>
       </form>
+      </div>
     </main>
   );
 }
