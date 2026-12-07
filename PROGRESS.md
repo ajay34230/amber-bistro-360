@@ -79,3 +79,9 @@ Known gaps:
 - /reserve: date, party 1-4, time radios (full times disabled), contact form, idempotent booking with retry, confirmation with a manage link. Table preference from the 3D room goes into the note.
 - /reserve?ref=RS-...: guest manage view (token from link or device): cancel after an inline confirmation, change time or party, failed change keeps the original.
 - Browser tests mock the API; the real server path is covered by the integration tests only.
+
+## Design v2 (CI a44225b, 311 passed)
+- Fonts self-hosted via @fontsource (Young Serif display, Hanken Grotesk body). Lamp-lit palette: brass for actions and prices, cyan only for 3D and hologram, paper for printed things (home menu card, bill on cart, checkout, menu summary, tracking).
+- Home hero with the printed menu card (dot leaders), dish plates on the menu, cart rows, reserve time pills, two-column checkout, phone header that scrolls sideways.
+- Fixed background attachment removed (it made a 3D camera test time out in CI).
+- Not done: photo-quality dish images, tour page chrome unchanged, account/contact/about/FAQ pages only restyled by the global rules, no contrast audit tool run.

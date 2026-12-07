@@ -54,3 +54,5 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 ## Reservations backend (CI 5b47684): 299 passed.
 
 ## Reservation page (CI b24215d): 309 passed. Red first at 2eba444.
+
+## Design v2 (CI a44225b): 311 passed. First run b87b6f2 had one timeout (scene.spec D16 touch test) caused by fixed background; fixed.

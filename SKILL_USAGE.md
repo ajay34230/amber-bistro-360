@@ -18,3 +18,4 @@
 - D42-D44 backend: superpowers:test-driven-development (red 6854b9e, green 9ba9c0f).
 - D36-D38 backend: superpowers:test-driven-development (red 98daed9, green 5b47684).
 - D37-D38 reservation page: superpowers:test-driven-development (red 2eba444, green b24215d).
+- Design v2: frontend-design:frontend-design (plan, build, CI screenshots reviewed).
