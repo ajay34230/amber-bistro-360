@@ -111,7 +111,7 @@ export function CheckoutPage() {
           {placed.mode === 'dine-in' ? `Table ${placed.tableCode}.` : placed.pickupAt ? `Pickup at ${time(placed.pickupAt)}.` : 'Pickup as soon as it is ready.'}{' '}
           Total: {formatINR(paise(placed.totalPaise))}. Name: {placed.contact.name}, phone ending {placed.contact.phoneLast4}.
         </p>
-        <p><Link to="/menu">Back to the menu</Link></p>
+        <p><Link to={`/orders/${placed.publicRef}`}>Track this order</Link> · <Link to="/menu">Back to the menu</Link></p>
       </main>
     );
   }
