@@ -23,7 +23,13 @@
 | D10 item detail | done | 8f03340 CI success |
 | D11 cart | done | 58c0163 CI success |
 | D12 pricing/quotes (server only; UI not yet wired to quotes) | done | fd7ede8 CI success |
-| D13–D76 | not started | — |
+| D13 scene runtime | done | df9f605 CI success |
+| D14 room geometry | done | 2bb6d16 CI success |
+| D15 furniture | done | 6cc28a7 CI success |
+| D16 camera | done | d4a7b0c CI success |
+| D17 movement/collision | done | 87b712e CI success |
+| D18 map/zones | done | 1647dae CI success |
+| D19–D76 | not started | — |
 
 Known gaps:
 - Blueprint B05–B10 are compact summaries, not per-screen specs. Accepted under the controller rule (one compact document).

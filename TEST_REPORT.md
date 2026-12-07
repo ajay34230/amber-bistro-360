@@ -26,3 +26,9 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 | 8f03340 | (run) | success | D10 (earlier runs failed on stale INR format assertions; fixed) |
 | 58c0163 | (run) | success | D11 cart |
 | fd7ede8 | (run) | success | D12 quotes integration tests |
+| df9f605 | (run) | success | D13 |
+| 2bb6d16 | (run) | success | D14 |
+| 6cc28a7 | (run) | success | D15 |
+| d4a7b0c | (run) | success | D16 |
+| 87b712e | (run) | success | D17 |
+| 1647dae | (run) | success | D18 |
