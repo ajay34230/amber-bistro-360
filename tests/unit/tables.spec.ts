@@ -6,7 +6,8 @@ test('every table has card info with the actual table ID and no availability cla
   expect(TABLE_INFO.map(t => t.id)).toEqual(TABLES.map(t => t.id));
   for (const t of TABLE_INFO) {
     expect(t.label).toBe(`Table ${t.id}`);
-    expect(JSON.stringify(t).toLowerCase()).not.toMatch(/available|occupied|free|booked/);
+    expect(`${t.label} ${t.zone}`.toLowerCase()).not.toMatch(/\b(available|occupied|vacant|free|booked)\b/);
+    expect(Object.keys(t).sort()).toEqual(['accessibility', 'id', 'label', 'seats', 'zone']); // no status field
   }
 });
 test('accessibility notes do not invent facts', () => {

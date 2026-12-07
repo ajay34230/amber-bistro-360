@@ -275,6 +275,7 @@ test.describe('D19 table hotspots', () => {
     expect(t5).toBeTruthy();
     const b = (await page.locator('canvas').boundingBox())!;
     await page.mouse.click(b.x + t5.x, b.y + t5.y);
+    console.log('PICKDIAG', await attr(page, 'data-pick'), JSON.stringify(b), JSON.stringify(t5), await attr(page, 'data-yaw'), await attr(page, 'data-pitch'), await attr(page, 'data-x'), await attr(page, 'data-z'));
     await expect(page.getByRole('heading', { name: 'Table T05' })).toBeVisible();
     await expect(page.getByText('Availability is not shown here')).toBeVisible();
   });

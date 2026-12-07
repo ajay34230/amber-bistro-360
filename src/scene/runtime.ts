@@ -246,6 +246,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const endDrag = (e: PointerEvent) => {
     if (e.type === 'pointerup' && travel <= DRAG_THRESHOLD_PX) {
       const id = pickTable(e.clientX, e.clientY);
+      canvas.dataset.pick = `${id ?? 'none'}@${Math.round(e.clientX)},${Math.round(e.clientY)}`;
       if (id) pickers.forEach(cb => cb(id));
     }
     canvas.dataset.gesture = travel > DRAG_THRESHOLD_PX ? 'drag' : 'click';
