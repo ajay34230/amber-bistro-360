@@ -38,3 +38,7 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 | ad3ceb0 | (run) | failure | biryani 6960 triangles over budget 6000 |
 | b8bb5a0 | (run) | success | small-sphere optimisation, 237 tests |
 | 1015bd9 | (run) | success | floating hologram viewer, 237 tests |
+
+## Orders (CI run 9e488d2): 252 passed, 0 failed
+- Red first: run 7be453a failed 14 tests (orders endpoints missing). Green after implementation.
+- tests/integration/orders.spec.ts: 14 tests (placement, token read, idempotency, concurrency, quote reuse/expiry/price change, immutability, validation, dine-in, slot rules, slot capacity under concurrency, delivery disabled).

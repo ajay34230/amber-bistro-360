@@ -12,3 +12,4 @@
 | redesign | threejs-lighting, threejs-materials | tone mapping, env map only on floor and bar top, procedural textures |
 | D26 | threejs-shaders | hologram fresnel and scan-line shader, normal blending |
 | note | none loaded | furniture geometry rebuild (threejs-geometry), HoloDish interaction (threejs-interaction, threejs-accessibility): to be reviewed in the audit rounds |
+- D30-D33 backend: superpowers:test-driven-development (tests pushed red first, run 7be453a).

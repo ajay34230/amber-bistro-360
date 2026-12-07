@@ -45,3 +45,10 @@ Known gaps:
 - Redesign: tone-mapped warm room, procedural textures, premium furniture, glass tour UI, new header and cards (user reference image used as target).
 - Not done: D29 GLB adapter, D30-D76 (checkout, payments, orders, reservations, staff and admin screens, backups, SEO, security review, deployment prep), inspection rounds, final report.
 - Test budgets changed on purpose: scene triangles 5000 to 60000; walking test timeout 90 s (software WebGL is slow in CI).
+
+## D30-D33 order placement backend (verified by CI run 9e488d2, 252 tests passed)
+- Migration 0007: orders (unique public_ref, quote_id, idempotency_key), order_lines and order_events (immutable by trigger).
+- POST /api/v1/orders: Idempotency-Key required; replay returns the same order; different body with same key gives 422; one order per quote (409 QUOTE_USED); expired 410; changed price 409; field validation; pickup slots (10 min lead, 24 h, opening hours, 15-minute grid, capacity 3 with an advisory lock).
+- GET /api/v1/orders/:ref needs the x-order-token header (HMAC); wrong or missing gives 404; phone shown as last 4 digits only.
+- Every order starts unpaid. No payment is taken. ORDER_TOKEN_SECRET is required in production; a demo fallback is used elsewhere.
+- Not done: cart/checkout UI wired to these endpoints (D31), pay-at-counter (D33 UI), sandbox payment adapter (D34), tracking page (D35).
