@@ -7,6 +7,7 @@ import { getPublicBusiness } from './business';
 import { storeContact } from './contact';
 import { getPublicMenu } from './menu';
 import { createQuote, checkQuote } from './quotes';
+import { placeOrder, readOrder } from './orders';
 
 const SESSION_HOURS = 8;
 const GUEST_HOURS = 24;
@@ -29,7 +30,10 @@ function unauthorized(res: Response) {
   res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Sign in required' } });
 }
 
-export function createApp(pool: Pool, opts: { now?: () => Date } = {}) {
+export function createApp(pool: Pool, opts: { now?: () => Date; orderSecret?: string } = {}) {
+  // Guest order tokens are HMACs of the public reference. Production must set ORDER_TOKEN_SECRET; the fallback exists for local demos only.
+  const orderSecret = opts.orderSecret ?? process.env.ORDER_TOKEN_SECRET ?? (process.env.NODE_ENV === 'production' ? '' : 'demo-only-not-a-secret');
+  if (!orderSecret) throw new Error('ORDER_TOKEN_SECRET is required in production');
   const now = opts.now ?? (() => new Date());
   const app = express();
   app.disable('x-powered-by');
@@ -148,6 +152,18 @@ export function createApp(pool: Pool, opts: { now?: () => Date } = {}) {
     const r = await checkQuote(pool, req.params.id, now());
     if (!r.ok) return res.status(r.status).json({ error: { code: r.code, message: r.message }, latest: 'latest' in r ? r.latest : undefined });
     res.json(r.quote);
+  });
+
+  app.post('/api/v1/orders', async (req, res) => {
+    const r = await placeOrder(pool, orderSecret, String(req.header('idempotency-key') ?? ''), req.body, now());
+    if (!r.ok) return res.status(r.status).json({ error: { code: r.code, message: r.message, fields: r.fields } });
+    res.status(r.replay ? 200 : 201).json(r.order);
+  });
+
+  app.get('/api/v1/orders/:ref', async (req, res) => {
+    const r = await readOrder(pool, orderSecret, req.params.ref, String(req.header('x-order-token') ?? ''));
+    if (!r.ok) return res.status(r.status).json({ error: { code: r.code, message: r.message } });
+    res.json(r.order);
   });
 
   app.post('/api/v1/contact', async (req, res) => {
