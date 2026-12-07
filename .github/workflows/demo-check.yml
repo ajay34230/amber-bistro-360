@@ -30,3 +30,7 @@ jobs:
           name: screenshots
           path: screenshots/
           if-no-files-found: ignore
+      - name: print screenshots as base64 (for review without artifact download)
+        if: always()
+        run: |
+          for f in screenshots/*.jpg; do echo "SHOT_BEGIN $f"; base64 -w0 "$f"; echo; echo "SHOT_END"; done
