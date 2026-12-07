@@ -1,5 +1,5 @@
 import { useEffect, type ComponentType } from 'react';
-import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter, Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { CartProvider, useCart } from './cart';
 import { RESTAURANT } from './data/menu';
 import { ROUTES, type RouteDef } from './routes';
@@ -39,14 +39,17 @@ function RouteTitle({ title }: { title: string }) {
 function Header() {
   const { count } = useCart();
   return (
-    <header>
-      <Link to="/">{RESTAURANT.name}</Link>{' '}
+    <header className="site-header">
+      <Link to="/" className="brand">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 14a4 4 0 1 1 1-7.8A4 4 0 0 1 16 6a4 4 0 0 1 1 8v5H7z" /><path d="M7 17h10" /></svg>
+        {RESTAURANT.name}
+      </Link>
       <nav aria-label="Main">
-        <Link to="/explore">Virtual tour</Link> <Link to="/menu">Menu</Link>{' '}
-        <Link to="/cart">Order</Link> <Link to="/reserve">Reserve</Link> <Link to="/contact">Contact</Link>{' '}
-        <Link to="/account">Account</Link>
+        <NavLink to="/explore">Virtual tour</NavLink><NavLink to="/menu">Menu</NavLink>
+        <NavLink to="/cart">Order</NavLink><NavLink to="/reserve">Reserve</NavLink><NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/account">Account</NavLink>
       </nav>
-      <span aria-live="polite">Cart: {count} items</span>
+      <span className="cart-pill" aria-live="polite">Cart: {count} items</span>
     </header>
   );
 }

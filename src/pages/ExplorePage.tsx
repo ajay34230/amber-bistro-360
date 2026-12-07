@@ -6,6 +6,8 @@ import { Button } from '../design/Button';
 import { DESTINATIONS } from '../scene/nav';
 import type { MoveDir, Snapshot } from '../scene/runtime';
 import { MiniMap } from './MiniMap';
+import { HoloMenu } from './HoloMenu';
+import { Icon } from '../design/Icon';
 import { TableCard } from './TableCard';
 import { Modal } from '../design/Modal';
 import { QUALITY_KEY, isQualityLevel, loadQuality, type QualityLevel } from '../scene/quality';
@@ -110,11 +112,13 @@ export function ExplorePage() {
         </section>
       )}
       {state === 'checking' && <p>Loading 3D view…</p>}
+      <div className="tour-stage" style={{ display: state === 'running' ? undefined : 'none' }}>
       <div
         ref={viewport}
         role="group"
         aria-label="3D view. Arrow keys look around, plus and minus zoom, 0 resets."
         tabIndex={state === 'running' ? 0 : -1}
+        className="tour-viewport"
         onKeyDown={e => {
           if (e.target !== e.currentTarget) return; // only when the viewport itself has focus
           const walk: Record<string, MoveDir> = { w: 'forward', s: 'back', a: 'left', d: 'right' };
@@ -123,29 +127,86 @@ export function ExplorePage() {
           const k = toViewKey(e.key);
           if (k) { e.preventDefault(); nudge(k); }
         }}
-        style={{ display: state === 'running' ? 'block' : 'none' }}
       >
-        <div ref={box} data-scene={state} style={{ height: state === 'running' ? '70vh' : 0, minHeight: state === 'running' ? 320 : 0 }} />
+        <div ref={box} data-scene={state} className="tour-canvas" />
       </div>
       {state === 'running' && (
-        <div role="toolbar" aria-label="Tour controls">
-          <label htmlFor="quality">Graphics quality</label>{' '}
-          <select id="quality" value={quality} onChange={e => changeQuality(e.target.value)}>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-          </select>{' '}
-          {fullSupported ? (
-            <Button onClick={toggleFull} aria-pressed={isFull}>{isFull ? 'Exit full screen' : 'Full screen'}</Button>
-          ) : (
-            <span>Full screen is not supported on this device.</span>
-          )}{' '}
-          <Button onClick={returnToStart}>Return to entrance</Button>{' '}
-          <Button onClick={() => setHelpOpen(true)}>Help</Button>{' '}
-          <Link to="/" className="btn">Exit tour</Link>
-          <p>Sound: this demo has no audio, so there is nothing to mute.</p>
+        <div className="tour-ui">
+          <div className="tour-top">
+            <div role="toolbar" aria-label="Tour controls" className="glass tour-bar">
+              <span className="field-inline">
+                <label htmlFor="quality">Graphics quality</label>
+                <select id="quality" value={quality} onChange={e => changeQuality(e.target.value)}>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </span>
+              {fullSupported ? (
+                <Button className="btn-glass" onClick={toggleFull} aria-pressed={isFull}>{isFull ? 'Exit full screen' : 'Full screen'}</Button>
+              ) : (
+                <span className="tour-note">Full screen is not supported on this device.</span>
+              )}
+              <Button className="btn-glass" onClick={returnToStart}>Return to entrance</Button>
+              <Button className="btn-glass" onClick={() => setHelpOpen(true)}>Help</Button>
+              <Link to="/" className="btn btn-glass">Exit tour</Link>
+              <span className="tour-note">Sound: this demo has no audio, so there is nothing to mute.</span>
+            </div>
+          </div>
+          <div className="tour-left">
+            {selected && <TableCard tableId={selected} onClose={closeCard} onSit={id => handleRef.current?.nav.sit(id)} />}
+            <section aria-label="Tables" className="holo holo-list">
+              <h2>Tables</h2>
+              <ul>
+                {TABLE_INFO.map(t => (
+                  <li key={t.id}>
+                    <Button className="holo-chip" onClick={() => setSelected(t.id)}>
+                      <span aria-hidden="true">{t.id}</span><span className="sr-only">{`${t.label} details`}</span>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+          <div className="tour-right">
+            <section aria-label="Floor plan" className="holo holo-map">
+              <Button className="holo-toggle" onClick={() => setMapOpen(o => !o)} aria-expanded={mapOpen}>{mapOpen ? 'Hide map' : 'Show map'}</Button>
+              {mapOpen && <MiniMap player={snap ?? undefined} onSelect={goTo} />}
+            </section>
+            <HoloMenu />
+          </div>
+          <div className="tour-bottom">
+            <div role="toolbar" aria-label="Move around" className="glass dpad">
+              <Button className="dp dp-up" onClick={() => move('forward')}><Icon name="up" /><span className="sr-only">Move forward</span></Button>
+              <Button className="dp dp-left" onClick={() => move('left')}><Icon name="left" /><span className="sr-only">Move left</span></Button>
+              <span className="dp-core" aria-hidden="true">360°</span>
+              <Button className="dp dp-right" onClick={() => move('right')}><Icon name="right" /><span className="sr-only">Move right</span></Button>
+              <Button className="dp dp-down" onClick={() => move('back')}><Icon name="down" /><span className="sr-only">Move back</span></Button>
+            </div>
+            <nav aria-label="Go to" className="glass goto">
+              <ul>
+                {DESTINATIONS.map(d => (
+                  <li key={d.id}>
+                    <Button className="goto-chip" onClick={() => goTo(d.id)}>
+                      <span aria-hidden="true">{d.label}</span><span className="sr-only">{`Go to ${d.label}`}</span>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div role="toolbar" aria-label="Camera controls" className="glass cam">
+              <Button className="btn-icon" onClick={() => nudge('ArrowLeft')}><Icon name="left" /><span className="sr-only">Look left</span></Button>
+              <Button className="btn-icon" onClick={() => nudge('ArrowUp')}><Icon name="up" /><span className="sr-only">Look up</span></Button>
+              <Button className="btn-icon" onClick={() => nudge('ArrowDown')}><Icon name="down" /><span className="sr-only">Look down</span></Button>
+              <Button className="btn-icon" onClick={() => nudge('ArrowRight')}><Icon name="right" /><span className="sr-only">Look right</span></Button>
+              <Button className="btn-icon" onClick={() => nudge('ZoomIn')}><Icon name="plus" /><span className="sr-only">Zoom in</span></Button>
+              <Button className="btn-icon" onClick={() => nudge('ZoomOut')}><Icon name="minus" /><span className="sr-only">Zoom out</span></Button>
+              <Button className="btn-icon" onClick={() => nudge('Reset')}><Icon name="reset" /><span className="sr-only">Reset view</span></Button>
+            </div>
+          </div>
         </div>
       )}
+      </div>
       <Modal open={helpOpen} title="Tour help" onClose={() => setHelpOpen(false)}>
         <ul>
           <li>Drag to look around, or focus the 3D view and use the arrow keys.</li>
@@ -156,50 +217,7 @@ export function ExplorePage() {
         </ul>
         <Button onClick={() => setHelpOpen(false)}>Close help</Button>
       </Modal>
-      {state === 'running' && (
-        <div role="toolbar" aria-label="Move around">
-          <Button onClick={() => move('forward')}>Move forward</Button>{' '}
-          <Button onClick={() => move('back')}>Move back</Button>{' '}
-          <Button onClick={() => move('left')}>Move left</Button>{' '}
-          <Button onClick={() => move('right')}>Move right</Button>
-        </div>
-      )}
-      <p id="explore-live" role="status" aria-live="polite">{state === 'running' ? announce : ''}</p>
-      {state === 'running' && selected && (
-        <TableCard tableId={selected} onClose={closeCard} onSit={id => handleRef.current?.nav.sit(id)} />
-      )}
-      {state === 'running' && (
-        <section aria-label="Tables">
-          <h2>Tables</h2>
-          <ul>
-            {TABLE_INFO.map(t => <li key={t.id}><Button onClick={() => setSelected(t.id)}>{`${t.label} details`}</Button></li>)}
-          </ul>
-        </section>
-      )}
-      {state === 'running' && (
-        <section aria-label="Floor plan">
-          <Button onClick={() => setMapOpen(o => !o)} aria-expanded={mapOpen}>{mapOpen ? 'Hide map' : 'Show map'}</Button>
-          {mapOpen && <MiniMap player={snap ?? undefined} onSelect={goTo} />}
-        </section>
-      )}
-      {state === 'running' && (
-        <nav aria-label="Go to">
-          <ul>
-            {DESTINATIONS.map(d => <li key={d.id}><Button onClick={() => goTo(d.id)}>{`Go to ${d.label}`}</Button></li>)}
-          </ul>
-        </nav>
-      )}
-      {state === 'running' && (
-        <div role="toolbar" aria-label="Camera controls">
-          <Button onClick={() => nudge('ArrowLeft')}>Look left</Button>{' '}
-          <Button onClick={() => nudge('ArrowRight')}>Look right</Button>{' '}
-          <Button onClick={() => nudge('ArrowUp')}>Look up</Button>{' '}
-          <Button onClick={() => nudge('ArrowDown')}>Look down</Button>{' '}
-          <Button onClick={() => nudge('ZoomIn')}>Zoom in</Button>{' '}
-          <Button onClick={() => nudge('ZoomOut')}>Zoom out</Button>{' '}
-          <Button onClick={() => nudge('Reset')}>Reset view</Button>
-        </div>
-      )}
+      <p id="explore-live" role="status" aria-live="polite" className="sr-only">{state === 'running' ? announce : ''}</p>
     </main>
   );
 }
