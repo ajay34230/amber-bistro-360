@@ -1,3 +1,4 @@
+import { DishImage } from './DishImage';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
@@ -139,9 +140,9 @@ export function MenuPage() {
       )}
 
       <ul className="menu-grid">
-        {visible.map(item => (
-          <li key={item.slug} style={{ ['--hue' as string]: DISH_HUES[[...item.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % DISH_HUES.length] }}>
-            {item.hasPhoto ? null : <div className="photo-fallback" aria-hidden="true">No photo yet</div>}
+        {visible.map((item, idx) => (
+          <li key={item.slug} style={{ ['--i' as string]: Math.min(idx, 12), ['--hue' as string]: DISH_HUES[[...item.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % DISH_HUES.length] }}>
+            {item.hasPhoto ? null : <DishImage slug={item.slug} />}
             <strong>{item.name}</strong> <span className="meta">({item.veg ? 'veg' : 'non-veg'}), {formatINR(paise(item.pricePaise))}.</span>{' '}
             <span className="desc">{item.description}</span>{' '}
             {item.soldOut ? (

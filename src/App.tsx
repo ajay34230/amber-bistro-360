@@ -1,4 +1,4 @@
-import { useEffect, type ComponentType } from 'react';
+import { useEffect, useRef, type ComponentType } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { CartProvider, useCart } from './cart';
 import { RESTAURANT } from './data/menu';
@@ -41,6 +41,16 @@ function RouteTitle({ title }: { title: string }) {
 
 function Header() {
   const { count } = useCart();
+  const pill = useRef<HTMLSpanElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const el = pill.current;
+    if (!el) return;
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+    const t = window.setTimeout(() => el.classList.remove('bump'), 700);
+    return () => window.clearTimeout(t);
+  }, [count]);
   return (
     <header className="site-header">
       <Link to="/" className="brand">
@@ -52,7 +62,7 @@ function Header() {
         <NavLink to="/cart">Order</NavLink><NavLink to="/reserve">Reserve</NavLink><NavLink to="/contact">Contact</NavLink>
         <NavLink to="/account">Account</NavLink>
       </nav>
-      <span className="cart-pill" aria-live="polite">Cart: {count} items</span>
+      <span className="cart-pill" aria-live="polite" ref={pill}>Cart: {count} items</span>
     </header>
   );
 }

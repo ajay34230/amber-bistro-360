@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useMenuItems } from './useMenuItems';
 import { HeroCanvas } from './HeroCanvas';
+import { DishImage } from './DishImage';
 import { formatINR, paise } from '../domain/money';
 import { ABOUT_COPY, FAQ_COPY, HOME_COPY, SEO } from '../data/content';
 
@@ -29,6 +30,7 @@ function Favourites() {
       <ul>
         {picks.map(i => (
           <li key={i.slug}>
+            <DishImage slug={i.slug} size="thumb" />
             <span className="dish">{i.name}<span className="diet">{i.veg ? 'veg' : 'non-veg'}</span></span>
             <span className="leader" aria-hidden="true" />
             <span className="price">{formatINR(paise(i.pricePaise))}</span>

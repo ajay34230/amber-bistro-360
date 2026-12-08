@@ -154,3 +154,73 @@ footer a { color: var(--fg); }
 
 /* The tour redraws a WebGL canvas every frame; a blurred header over it makes software rendering crawl (CI flaked). Keep the tour header opaque. */
 body:has(.tour-stage) .site-header { backdrop-filter: none; background: rgba(7, 13, 21, .94); }
+
+/* ---------- Motion ----------
+   Rules: nothing hides content without motion support, fill-mode is "backwards" so hover transforms still work after an entrance,
+   and everything is off under prefers-reduced-motion and on the tour page (which already redraws a canvas every frame). */
+html { overflow-x: clip; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(16px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(22px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+@keyframes bump { 35% { transform: scale(1.2); box-shadow: 0 0 24px rgba(255, 180, 84, .75); } }
+@keyframes drift { from { transform: translate3d(-4%, 1%, 0) scale(1.04); } to { transform: translate3d(4%, -2%, 0) scale(1.14); } }
+@keyframes flow { to { background-position: 200% 0; } }
+@keyframes ctaPulse { 0%, 100% { box-shadow: inset 0 1px 0 #fff6, 0 0 0 1px rgba(255, 200, 120, .4), 0 8px 28px -8px rgba(255, 170, 60, .6); } 50% { box-shadow: inset 0 1px 0 #fff6, 0 0 0 6px rgba(255, 200, 120, .12), 0 10px 40px -6px rgba(255, 170, 60, .95); } }
+@keyframes bracket { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes shimmer { to { transform: translateX(120%); } }
+
+main { animation: pageIn 560ms cubic-bezier(.2, .8, .2, 1) backwards; }
+main:has(.tour-stage) { animation: none; }
+
+/* Ambient light drifting behind the page */
+body::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 900px; z-index: -1; pointer-events: none;
+  background: radial-gradient(500px 360px at 18% 30%, rgba(139, 107, 255, .2), transparent 70%), radial-gradient(520px 380px at 82% 18%, rgba(95, 240, 255, .15), transparent 70%), radial-gradient(460px 340px at 55% 62%, rgba(255, 180, 84, .09), transparent 70%);
+  animation: drift 26s ease-in-out infinite alternate; }
+body:has(.tour-stage)::after { animation: none; }
+
+/* Menu cards: staggered entrance, hue-tinted glow, floating 3D dish */
+.menu-grid li { animation: cardIn 560ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms + 120ms); }
+.menu-grid li:hover { box-shadow: 0 0 0 1px hsl(var(--hue, 30) 90% 60% / .45), 0 0 40px -10px hsl(var(--hue, 30) 95% 58% / .55), 0 18px 36px -18px #000; }
+.dish-stage { position: relative; margin-bottom: 12px; border-radius: 12px; aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(ellipse 60% 55% at 50% 62%, hsl(var(--hue, 30) 90% 55% / .22), transparent 70%), linear-gradient(180deg, #0b1624, #060b13); box-shadow: inset 0 0 0 1px rgba(160, 225, 255, .1); }
+.dish-stage .photo-fallback { width: 100%; height: 100%; margin: 0; border-radius: 0; box-shadow: none; position: relative; overflow: hidden; }
+.photo-fallback::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(160, 225, 255, .14) 50%, transparent 65%); transform: translateX(-120%); animation: shimmer 2.2s ease-in-out infinite; }
+.dish-float { width: 100%; height: 100%; animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.8s); }
+.dish-img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .55)); transition: transform 420ms cubic-bezier(.2, .8, .2, 1); }
+.menu-grid li:hover .dish-img { transform: translateY(-4px) scale(1.1) rotate(-3deg); }
+.dish-thumb { flex: none; width: 76px; margin: 0; aspect-ratio: 16 / 10; border-radius: 10px; }
+.fav li { align-items: center; }
+.fav li:hover .dish-img { transform: scale(1.15) rotate(-4deg); }
+
+/* Buttons: light sweep on hover, press, one pulsing call to action */
+a.btn:not(.btn-outline) { position: relative; overflow: hidden; }
+a.btn:not(.btn-outline)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+a.btn:not(.btn-outline):hover::after { transform: translateX(120%); transition: transform 700ms ease; }
+button:active, a.btn:active { transform: scale(.97); }
+.cta-row li:first-child a { animation: ctaPulse 3.4s ease-in-out 1.8s infinite; }
+.cart-pill.bump { animation: bump 600ms cubic-bezier(.3, 1.6, .5, 1); }
+.brand svg { transition: transform 300ms cubic-bezier(.3, 1.6, .5, 1); }
+.brand:hover svg { transform: rotate(-10deg) scale(1.15); }
+.site-header nav a { position: relative; }
+
+/* Panels: breathing HUD corners, flowing receipt bar */
+.hud::before, .hud::after { animation: bracket 3.6s ease-in-out infinite; }
+.bill::before { background-size: 200% 100%; animation: flow 5s linear infinite; }
+.path-steps li { transition: transform 260ms cubic-bezier(.2, .8, .2, 1), border-color 260ms, box-shadow 260ms; }
+.path-steps li:hover { transform: translateY(-4px); border-color: rgba(95, 240, 255, .55); box-shadow: 0 0 30px -10px rgba(95, 240, 255, .55); }
+.cart-lines li, .slot { transition: transform 200ms, border-color 200ms, box-shadow 200ms; }
+.cart-lines li:hover { border-color: rgba(95, 240, 255, .45); }
+
+/* Scroll reveals (browsers with scroll-driven animations; others simply show everything) */
+@supports (animation-timeline: view()) {
+  .path h2, .path-steps li, .no3d, .fav, .demo-note, footer, .cart-lines li, .bill, fieldset { animation: reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  .path-steps li:nth-child(2) { animation-range: entry 6% entry 46%; }
+  .path-steps li:nth-child(3) { animation-range: entry 12% entry 52%; }
+  .path-steps li:nth-child(4) { animation-range: entry 18% entry 58%; }
+  .path-steps li:hover { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
