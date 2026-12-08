@@ -121,11 +121,31 @@ function build(THREE: typeof T, cv: { c: HTMLCanvasElement; n: HTMLCanvasElement
   return { map, normalMap, roughnessMap, dispose: () => { map.dispose(); normalMap.dispose(); roughnessMap.dispose(); } };
 }
 
-/** Applies a set to a standard material. Roughness becomes a multiplier of the map, so keep the material roughness at 1. */
+/** Applies a set to a standard material. Colour map always; normal and roughness maps only in full detail (see setPbrDetail), because they cost a lot on weak GPUs. */
 export function applyPbr(mat: T.MeshStandardMaterial, set: PbrSet | null, opts: { tint?: boolean; normalScale?: number } = {}): void {
   if (!set) return;
-  mat.map = set.map; mat.normalMap = set.normalMap; mat.roughnessMap = set.roughnessMap; mat.roughness = 1;
-  mat.normalScale.set(opts.normalScale ?? 1, opts.normalScale ?? 1);
+  mat.userData.pbr = { set, roughness: mat.roughness, normalScale: opts.normalScale ?? 1, full: false };
+  mat.map = set.map;
   if (!opts.tint) mat.color.set(0xffffff);
   mat.needsUpdate = true;
+}
+
+/** Floor-style normal-only detail. */
+export function applyNormalOnly(mat: T.MeshStandardMaterial, set: PbrSet | null, scale: number): void {
+  if (!set) return;
+  mat.userData.pbr = { set, roughness: mat.roughness, normalScale: scale, full: false, normalOnly: true };
+}
+
+/** Switches every PBR-tagged material under root between colour-only and full (normal + roughness) detail. */
+export function setPbrDetail(root: T.Object3D, full: boolean): void {
+  root.traverse(o => {
+    const m = (o as T.Mesh).material as T.MeshStandardMaterial | undefined;
+    const d = m?.userData?.pbr as { set: PbrSet; roughness: number; normalScale: number; full: boolean; normalOnly?: boolean } | undefined;
+    if (!m || !d || d.full === full) return;
+    d.full = full;
+    m.normalMap = full ? d.set.normalMap : null;
+    m.normalScale.set(d.normalScale, d.normalScale);
+    if (!d.normalOnly) { m.roughnessMap = full ? d.set.roughnessMap : null; m.roughness = full ? 1 : d.roughness; }
+    m.needsUpdate = true;
+  });
 }
