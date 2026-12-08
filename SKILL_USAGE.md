@@ -19,3 +19,4 @@
 - D36-D38 backend: superpowers:test-driven-development (red 98daed9, green 5b47684).
 - D37-D38 reservation page: superpowers:test-driven-development (red 2eba444, green b24215d).
 - Design v2: frontend-design:frontend-design (plan, build, CI screenshots reviewed).
+- Design v3: frontend-design:frontend-design (plan and review against defaults), threejs-scene (hero camera, resize, teardown), superpowers:test-driven-development (red 61b7ede, green 0bd61bb).

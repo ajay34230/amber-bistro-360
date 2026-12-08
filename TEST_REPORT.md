@@ -56,3 +56,5 @@ Not run: Firefox, WebKit, real mobile devices, payment sandbox, real email/SMS.
 ## Reservation page (CI b24215d): 309 passed. Red first at 2eba444.
 
 ## Design v2 (CI a44225b): 311 passed. First run b87b6f2 had one timeout (scene.spec D16 touch test) caused by fixed background; fixed.
+
+## Design v3: tests/hero.spec.ts (6 tests) and shots3.spec.ts (review screenshots). Red first at 61b7ede (6 failed as intended). Two old tests in scene.spec.ts now ignore the decorative home hero canvas. CI runs showed intermittent timeouts in explore-page scene tests (D19, D20) after the blurred header was added; header made opaque on the tour page. Final CI result is recorded in the commit status of the latest push.

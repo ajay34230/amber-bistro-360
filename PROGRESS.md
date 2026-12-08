@@ -85,3 +85,10 @@ Known gaps:
 - Home hero with the printed menu card (dot leaders), dish plates on the menu, cart rows, reserve time pills, two-column checkout, phone header that scrolls sideways.
 - Fixed background attachment removed (it made a 3D camera test time out in CI).
 - Not done: photo-quality dish images, tour page chrome unchanged, account/contact/about/FAQ pages only restyled by the global rules, no contrast audit tool run.
+
+## Design v3: futuristic UI (replaces v2 look)
+- Palette: void black, ice cyan (system, 3D, nav), ember (food, actions, prices), ultraviolet (ambient). Display font Unbounded, body Hanken Grotesk, both self-hosted.
+- Home: live WebGL hero (src/scene/heroScene.ts: holographic cloche, ember core, two orbits with satellites, particle halo, floor grid), loaded on demand by src/pages/HeroCanvas.tsx. CSS ring fallback without WebGL. Reduced motion draws one static frame. Canvas pauses off screen.
+- Floating glass dock navigation, HUD panels with corner brackets, neon menu cards with glowing plates, glass receipts for cart, checkout and tracking, a four-step ordering path (a real sequence), and an "Order without 3D" link.
+- src/theme.css replaces the v2 block that was removed from src/styles.css. The tour page layout is unchanged; its header is opaque because a blurred header over the animated canvas slowed software rendering in CI.
+- Not done: no photo-quality dish images (plates are drawn), only Chromium tested, no contrast audit tool run, Contact, About, FAQ, account pages only get the global restyle, the reduced-motion setting is read at load (not live).
