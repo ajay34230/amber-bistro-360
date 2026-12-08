@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test('explore route shows one canvas and the home and menu routes show none', async ({ page }) => {
+test('explore route shows one canvas and the home (hero aside) and menu routes show none', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('canvas:not([data-hero])')).toHaveCount(0);
   await page.goto('/menu');
   await expect(page.locator('canvas')).toHaveCount(0);
   await page.goto('/explore');
@@ -394,7 +394,7 @@ test.describe('D20 tour controls', () => {
     await expect(page.locator('canvas')).toHaveCount(1);
     await page.getByRole('link', { name: 'Exit tour' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(page.locator('canvas:not([data-hero])')).toHaveCount(0);
     await expect(page.getByText('Cart: 1 items')).toBeVisible();
   });
 
