@@ -114,7 +114,7 @@ function build(THREE: typeof T, cv: { c: HTMLCanvasElement; n: HTMLCanvasElement
   const tex = (c: HTMLCanvasElement, srgb: boolean) => {
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); t.anisotropy = 4;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); t.anisotropy = 1;
     return t;
   };
   const map = tex(cCol, true), normalMap = tex(cNor, false), roughnessMap = tex(cRou, false);
