@@ -33,4 +33,4 @@ jobs:
       - name: print screenshots as base64 (for review without artifact download)
         if: always()
         run: |
-          for f in screenshots/1[6-9]-*.jpg screenshots/2[0-6]-*.jpg; do echo "SHOT_BEGIN $f"; base64 -w 3000 "$f"; echo "SHOT_END"; done
+          for f in screenshots/1[6-9]-*.jpg screenshots/2[0-9]-*.jpg; do echo "SHOT_BEGIN $f"; base64 -w 3000 "$f"; echo "SHOT_END"; done

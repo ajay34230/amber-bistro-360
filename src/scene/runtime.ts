@@ -116,11 +116,13 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   let view: View = { ...DEFAULT_VIEW };
   camera.rotation.order = 'YXZ';
   let viewDirty = true;
+  // Portrait screens get a wider vertical field of view so the picture is not a narrow slit.
+  const effFov = () => (camera.aspect < 1 ? Math.min(100, view.fov / Math.sqrt(camera.aspect)) : view.fov);
   const applyView = (v: View) => {
     viewDirty = true;
     view = clampView(v);
     camera.rotation.set(view.pitch, view.yaw, 0);
-    camera.fov = view.fov;
+    camera.fov = effFov();
     camera.updateProjectionMatrix();
     canvas.dataset.yaw = ((view.yaw * 180) / Math.PI).toFixed(1);
     canvas.dataset.pitch = ((view.pitch * 180) / Math.PI).toFixed(1);
@@ -322,6 +324,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     renderer.setSize(w, h, false);
     force = 3;
     camera.aspect = w / h;
+    camera.fov = effFov();
     camera.updateProjectionMatrix();
   };
   resize();

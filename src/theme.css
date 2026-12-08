@@ -239,3 +239,16 @@ button:active, a.btn:active { transform: scale(.97); }
 .tour-world .holo-viewer { position: absolute; pointer-events: auto; width: min(380px, 100%); z-index: 2; transition: opacity .2s; }
 .tour-world .holo-viewer.in-world { box-shadow: 0 0 40px rgba(95, 240, 255, .35); }
 @media (max-width: 900px), (orientation: portrait) { .tour-world { display: none; } }
+
+/* Dish pictures inside the digital menu: the rendered 3D dish sits on the plate area instead of a flat colour ellipse. */
+.holo-plate { background: radial-gradient(ellipse at 50% 70%, rgba(95, 240, 255, .28), transparent 70%) !important; padding: 0 !important; overflow: hidden; display: block; width: 100%; }
+.holo-plate .dish-stage { height: 100%; width: 100%; }
+.holo-plate .dish-img { width: 100%; height: 100%; object-fit: contain; }
+.holo-plate .dish-float { height: 100%; }
+.holo-plate .photo-fallback { font-size: .7rem; }
+.holo-items .holo-plate { height: 76px; }
+@media (max-width: 900px), (orientation: portrait) {
+  .tour-ui h2 { font-size: 1rem; }
+  .goto ul, .goto { overflow-x: auto; }
+  .holo-items { grid-template-columns: repeat(2, 1fr); max-height: none; }
+}

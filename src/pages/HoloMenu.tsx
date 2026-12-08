@@ -5,6 +5,7 @@ import { useCart } from '../cart';
 import { formatINR, paise } from '../domain/money';
 import { useMenuItems } from './useMenuItems';
 import { HoloDish } from './HoloDish';
+import { DishImage } from './DishImage';
 import { hasRecipe } from '../scene/food/recipes';
 
 // Holographic digital menu shown inside the 3D tour. It uses the same menu data and the same cart as the standard menu.
@@ -66,7 +67,7 @@ export function HoloMenu({ anchor = null, onInspect }: { anchor?: HoloAnchor | n
             {shown.slice(0, 12).map(it => (
               <li key={it.slug} style={{ ['--hue' as string]: hue(it.category) }}>
                 {hasRecipe(it.slug)
-                  ? <button type="button" className="holo-plate" aria-label={`Inspect ${it.name} in 3D`} aria-pressed={inspect === it.slug} onClick={() => { setInspect(it.slug); onInspect?.(); }} />
+                  ? <button type="button" className="holo-plate" aria-label={`Inspect ${it.name} in 3D`} aria-pressed={inspect === it.slug} onClick={() => { setInspect(it.slug); onInspect?.(); }}><DishImage slug={it.slug} size="thumb" /></button>
                   : <span className="holo-plate" aria-hidden="true" />}
                 <span className="holo-name">{it.name}</span>
                 <span className="holo-price">{formatINR(paise(it.pricePaise))}</span>
