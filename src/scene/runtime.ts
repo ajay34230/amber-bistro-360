@@ -38,7 +38,7 @@ export interface SceneHandle {
   onContextLost: (cb: () => void) => () => void;
   subscribe: (cb: (s: Snapshot) => void) => () => void;
   /** called with the table ID when a still click lands on a table or its hotspot marker */
-  onPick: (cb: (tableId: string) => void) => () => void; dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean }
+  onPick: (cb: (tableId: string) => void) => () => void; dispose: () => void; view: ViewApi; nav: NavApi; /** true when the last pointer gesture travelled past the click threshold */ wasDrag: () => boolean; /** screen position (px inside the canvas), distance and visibility of a world point */ projectPoint: (x: number, y: number, z: number) => { x: number; y: number; distance: number; visible: boolean } }
 
 let active = 0;
 export function activeRenderers(): number { return active; }
@@ -365,6 +365,14 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     view: { get: () => view, nudge: k => applyView(stepView(view, k)) },
     nav,
     wasDrag: () => travel > DRAG_THRESHOLD_PX,
+    projectPoint: (x, y, z) => {
+      camera.updateMatrixWorld();
+      const v = new THREE.Vector3(x, y, z);
+      const distance = v.distanceTo(camera.position);
+      v.project(camera);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, distance, visible: v.z > -1 && v.z < 1 && Math.abs(v.x) < 0.95 && Math.abs(v.y) < 0.95 };
+    },
     dispose: () => {
       if (stopped) return;
       stopped = true;

@@ -233,3 +233,9 @@ button:active, a.btn:active { transform: scale(.97); }
 .holo-lens { position: absolute; left: 50%; bottom: 10px; width: 34%; height: 4px; transform: translateX(-50%); border-radius: 4px; background: #9ff7ff; box-shadow: 0 0 14px 3px rgba(95, 240, 255, .8); animation: lens-pulse 3.2s ease-in-out infinite; }
 @keyframes lens-pulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .holo-lens { animation: none; } }
+
+/* World-anchored hologram: the viewer is positioned in the 3D view at the dish projector instead of floating at a fixed screen spot. */
+.tour-world { position: absolute; inset: 12px; pointer-events: none; }
+.tour-world .holo-viewer { position: absolute; pointer-events: auto; width: min(380px, 100%); z-index: 2; transition: opacity .2s; }
+.tour-world .holo-viewer.in-world { box-shadow: 0 0 40px rgba(95, 240, 255, .35); }
+@media (max-width: 900px) { .tour-world { display: none; } }

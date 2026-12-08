@@ -32,6 +32,7 @@ export function ExplorePage() {
   const viewport = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLElement>(null);
   const closeCard = () => { setSelected(null); viewport.current?.focus(); };
+  const wide = typeof window !== 'undefined' && window.matchMedia('(min-width: 901px)').matches;
   const nudge = (k: ViewKey) => handleRef.current?.view.nudge(k);
   const move = (d: MoveDir) => handleRef.current?.nav.move(d);
   const goTo = (id: string) => handleRef.current?.nav.goTo(id);
@@ -154,6 +155,7 @@ export function ExplorePage() {
             </div>
           </div>
           <div id="tour-center" className="tour-center" />
+          <div id="tour-world" className="tour-world" />
           <div className="tour-left">
             {selected && <TableCard tableId={selected} onClose={closeCard} onSit={id => handleRef.current?.nav.sit(id)} />}
             <section aria-label="Tables" className="holo holo-list">
@@ -174,7 +176,7 @@ export function ExplorePage() {
             </section>
           </div>
           <div className="tour-right">
-            <HoloMenu />
+            <HoloMenu anchor={wide && snap && handleRef.current ? handleRef.current.projectPoint(-11, 1.1, -4.95) : null} onInspect={() => goTo('HOLO_DISH')} />
           </div>
           <div className="tour-bottom">
             <div role="toolbar" aria-label="Move around" className="glass dpad">
