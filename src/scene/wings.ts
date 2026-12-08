@@ -9,6 +9,7 @@ import { createMaterialCache } from './food/materials';
 import { RECIPES } from './food/recipes';
 import { menuPanelTexture } from './textures2';
 import { applyPbr, pbrSet } from './pbr';
+import { glowTexture } from './textures';
 
 export interface Wings { group: T.Group; update: (t: number) => void; dispose: () => void }
 
@@ -34,7 +35,7 @@ export function buildWings(THREE: typeof T, opts: { motion: boolean }): Wings {
   const water = own(new THREE.MeshPhysicalMaterial({ color: 0x0a4a5c, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.82, clearcoat: 1, clearcoatRoughness: 0.04 }));
   const cyan = own(new THREE.MeshBasicMaterial({ color: 0x5ff0ff }));
   const amber = own(new THREE.MeshBasicMaterial({ color: 0xffd49a }));
-  const beamMat = own(new THREE.MeshBasicMaterial({ color: 0x5ff0ff, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  const beamMat = own(new THREE.MeshBasicMaterial({ color: 0x5ff0ff, transparent: true, opacity: 0.035, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
   const put = (geo: T.BufferGeometry, mat: T.Material, x: number, y: number, z: number, name = '') => {
     const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (name) m.name = name; group.add(m); return m;
   };
@@ -114,10 +115,13 @@ export function buildWings(THREE: typeof T, opts: { motion: boolean }): Wings {
       for (const slug of SHOW) {
         const d = buildDish(THREE, RECIPES[slug], cache, 'low');
         const h = holoize(THREE, d, { motion: opts.motion });
-        d.group.scale.setScalar(2); d.group.position.y = 1.2; d.group.visible = false; d.group.name = `${mc.id}-${slug}`;
+        d.group.scale.setScalar(2.7); d.group.position.y = 1.5; d.group.visible = false; d.group.name = `${mc.id}-${slug}`;
         g.add(d.group); dishes.push(d.group); holos.push(h); owned.push(d, h);
       }
       dishes[0].visible = true;
+      // Soft cyan halo behind the dish so the hologram reads clearly against the room and the city outside.
+      const gt = glowTexture(THREE);
+      if (gt) { owned.push(gt); const halo = new THREE.Sprite(own(new THREE.SpriteMaterial({ map: gt, color: 0x5ff0ff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }))); halo.scale.setScalar(2.2); halo.position.y = 1.5; halo.name = 'holo-halo'; g.add(halo); }
     } else {
       const tex = menuPanelTexture(THREE, 'Amber Bistro menu', MENU.slice(0, 8).map(i => ({ name: i.name, price: `Rs ${i.price}` })));
       const p = new THREE.Mesh(own(new THREE.PlaneGeometry(1.1, 1.375)), own(new THREE.MeshBasicMaterial({ map: tex ?? undefined, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false })));
@@ -137,9 +141,9 @@ export function buildWings(THREE: typeof T, opts: { motion: boolean }): Wings {
       if (!opts.motion) return;
       const i = Math.floor(t / 4) % dishes.length;
       if (i !== last) { dishes.forEach((d, k) => { d.visible = k === i; }); last = i; }
-      dishes.forEach(d => { d.rotation.y = t * 0.6; d.position.y = 1.2 + Math.sin(t * 1.2) * 0.05; });
+      dishes.forEach(d => { d.rotation.y = t * 0.6; d.position.y = 1.5 + Math.sin(t * 1.2) * 0.05; });
       if (panel) panel.position.y = 1.9 + Math.sin(t * 0.9) * 0.04;
-      beamMat.opacity = 0.07 + Math.sin(t * 3) * 0.015;
+      beamMat.opacity = 0.035 + Math.sin(t * 3) * 0.01;
     },
     dispose: () => owned.forEach(o => o.dispose()),
   };

@@ -64,7 +64,6 @@ export function buildFurniture(THREE: typeof T): FurnitureBuild {
   const brass = mat(new THREE.MeshStandardMaterial({ color: 0xc9964a, roughness: 0.3, metalness: 0.85 }));
   pbr(wood, 'wood'); pbr(darkWood, 'darkwood'); pbr(fabric, 'leather');
   const ceramic = mat(new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.25 }));
-  const candleMat = mat(new THREE.MeshBasicMaterial({ color: 0xffcf8a })); // glows without a light
   const lantern = mat(new THREE.MeshBasicMaterial({ color: 0xffc67a }));
   const glassCase = mat(new THREE.MeshStandardMaterial({ color: 0xcfe6ee, roughness: 0.1, transparent: true, opacity: 0.28, depthWrite: false }));
   const caseGlow = mat(new THREE.MeshBasicMaterial({ color: 0xffb35c }));
@@ -103,7 +102,6 @@ export function buildFurniture(THREE: typeof T): FurnitureBuild {
   const baseProfile = [[0.0, 0], [0.26, 0], [0.26, 0.02], [0.1, 0.06], [0.07, TABLE_TOP.height * 0.5], [0.09, TABLE_TOP.height - 0.04], [0, TABLE_TOP.height - 0.04]].map(([x, y]) => new THREE.Vector2(x, y));
   instanced('table-base', geo(new THREE.LatheGeometry(baseProfile, 20)), darkWood, tableIds, i => [TABLES[i].x, 0, TABLES[i].z]);
   instanced('table-foot', geo(new THREE.TorusGeometry(0.26, 0.012, 6, 24).rotateX(Math.PI / 2)), brass, tableIds, i => [TABLES[i].x, 0.03, TABLES[i].z]);
-  instanced('table-candle', geo(new THREE.CylinderGeometry(0.045, 0.045, 0.1, 12)), candleMat, tableIds.map(id => `${id}-CD`), i => [TABLES[i].x, TABLE_TOP.height + 0.08, TABLES[i].z]);
   const plateIds = TABLES.flatMap(t => [0, 1, 2, 3].map(k => `${t.id}-PL${k + 1}`));
   instanced('table-plate', geo(new THREE.CylinderGeometry(0.13, 0.1, 0.02, 20)), ceramic, plateIds, i => {
     const t = TABLES[Math.floor(i / 4)], a = ((i % 4) * Math.PI) / 2;
