@@ -29,8 +29,9 @@ function paint(kind: PbrKind, n: number, r: () => number, base: [number, number,
     return a * (1 - tx) * (1 - ty) + b * tx * (1 - ty) + c * (1 - tx) * ty + d * tx * ty;
   };
   const colStreak = Array.from({ length: n }, () => r()), rowStreak = Array.from({ length: n }, () => r());
-  // Pebble centres for leather.
-  const pebbles = Array.from({ length: 260 }, () => ({ x: r() * n, y: r() * n, rad: 6 + r() * 5 }));
+  // Pebble centres for leather: one jittered point per cell of a coarse grid, so each pixel checks only 9 cells.
+  const C = Math.max(8, Math.round(n / 12)), cell = n / C;
+  const pebbles = Array.from({ length: C * C }, (_, k) => ({ x: ((k % C) + 0.2 + r() * 0.6) * cell, y: (Math.floor(k / C) + 0.2 + r() * 0.6) * cell }));
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const i = y * n + x, t = tone(x, y), px = r();
     let height = 128, shade = 0, ro = 0;
@@ -42,7 +43,15 @@ function paint(kind: PbrKind, n: number, r: () => number, base: [number, number,
       ro = (fine - 0.5) * 0.18;
     } else if (kind === 'leather') {
       let m = 0;
-      for (const p of pebbles) { const d = Math.hypot(((x - p.x + n * 1.5) % n) - n / 2, ((y - p.y + n * 1.5) % n) - n / 2); if (d < p.rad) m = Math.max(m, 1 - d / p.rad); }
+      const cx = Math.floor(x / cell), cy = Math.floor(y / cell);
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const q = pebbles[((cy + oy + C) % C) * C + ((cx + ox + C) % C)];
+        let dx = x - q.x, dy = y - q.y;
+        if (dx > n / 2) dx -= n; else if (dx < -n / 2) dx += n;
+        if (dy > n / 2) dy -= n; else if (dy < -n / 2) dy += n;
+        const d = Math.hypot(dx, dy), rad = cell * 0.62;
+        if (d < rad) m = Math.max(m, 1 - d / rad);
+      }
       height = 90 + m * 120 + (px - 0.5) * 12;
       shade = (m - 0.5) * 38 + (t - 0.5) * 28;
       ro = (0.5 - m) * 0.14;
@@ -69,8 +78,13 @@ function paint(kind: PbrKind, n: number, r: () => number, base: [number, number,
 }
 
 /** Builds a tileable colour, normal and roughness set. Returns null without a 2D canvas (tests without DOM, very old browsers). */
-export function pbrSet(THREE: typeof T, kind: PbrKind, repeat: [number, number], size = 256): PbrSet | null {
+const CANVASES = new Map<string, { c: HTMLCanvasElement; n: HTMLCanvasElement; r: HTMLCanvasElement }>();
+
+export function pbrSet(THREE: typeof T, kind: PbrKind, repeat: [number, number], size = 128): PbrSet | null {
   if (typeof document === 'undefined') return null;
+  const key = `${kind}:${size}`;
+  const hit = CANVASES.get(key);
+  if (hit) return build(THREE, hit, repeat);
   const rec = RECIPES[kind];
   const mk = () => { const c = document.createElement('canvas'); c.width = c.height = size; return c; };
   const cCol = mk(), cNor = mk(), cRou = mk();
@@ -90,6 +104,13 @@ export function pbrSet(THREE: typeof T, kind: PbrKind, repeat: [number, number],
   }
   gN.putImageData(new ImageData(nor, size), 0, 0);
   gR.putImageData(new ImageData(rou, size), 0, 0);
+  const entry = { c: cCol, n: cNor, r: cRou };
+  CANVASES.set(key, entry);
+  return build(THREE, entry, repeat);
+}
+
+function build(THREE: typeof T, cv: { c: HTMLCanvasElement; n: HTMLCanvasElement; r: HTMLCanvasElement }, repeat: [number, number]): PbrSet {
+  const cCol = cv.c, cNor = cv.n, cRou = cv.r;
   const tex = (c: HTMLCanvasElement, srgb: boolean) => {
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;

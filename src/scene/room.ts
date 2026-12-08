@@ -55,8 +55,8 @@ export function buildRoom(THREE: typeof T): RoomBuild {
   const glowMat = mat(new THREE.MeshBasicMaterial({ map: maybe(glowTexture(THREE)) ?? undefined, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
 
   const sets: PbrSet[] = [];
-  const pbr = (m: T.MeshStandardMaterial, kind: Parameters<typeof pbrSet>[1], rep: [number, number], size = 256, opts: { tint?: boolean; normalScale?: number } = {}) => { const set = pbrSet(THREE, kind, rep, size); if (set) sets.push(set); applyPbr(m, set, opts); };
-  pbr(plaster, 'plaster', [3, 1]); pbr(walnut, 'darkwood', [W / 5, 1]); pbr(counterTop, 'stone', [3, 1], 256);
+  const pbr = (m: T.MeshStandardMaterial, kind: Parameters<typeof pbrSet>[1], rep: [number, number], size = 128, opts: { tint?: boolean; normalScale?: number } = {}) => { const set = pbrSet(THREE, kind, rep, size); if (set) sets.push(set); applyPbr(m, set, opts); };
+  pbr(plaster, 'plaster', [3, 1]); pbr(walnut, 'darkwood', [W / 5, 1]); pbr(counterTop, 'stone', [3, 1]);
   { const set = pbrSet(THREE, 'stone', [W / 3, D / 3]); if (set) { sets.push(set); floorMat.normalMap = set.normalMap; floorMat.normalScale.set(0.35, 0.35); floorMat.needsUpdate = true; } }
   const floor = new THREE.Mesh(geo(new THREE.PlaneGeometry(W, D)), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.name = 'floor';
