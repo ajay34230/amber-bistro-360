@@ -151,3 +151,6 @@ footer a { color: var(--fg); }
 }
 @media (max-width: 520px) { .path-steps { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .hero h1, .hero .lede, .hero nav, .hero .hours, .hero .fav { animation: none; } }
+
+/* The tour redraws a WebGL canvas every frame; a blurred header over it makes software rendering crawl (CI flaked). Keep the tour header opaque. */
+body:has(.tour-stage) .site-header { backdrop-filter: none; background: rgba(7, 13, 21, .94); }
