@@ -160,7 +160,7 @@ body:has(.tour-stage) .site-header { backdrop-filter: none; background: rgba(7, 
    and everything is off under prefers-reduced-motion and on the tour page (which already redraws a canvas every frame). */
 html { overflow-x: clip; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(16px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes cardIn { from { opacity: 0; transform: translateY(22px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes reveal { from { opacity: 0; transform: translateY(28px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
 @keyframes bump { 35% { transform: scale(1.2); box-shadow: 0 0 24px rgba(255, 180, 84, .75); } }
@@ -177,7 +177,7 @@ main:has(.tour-stage) { animation: none; }
 body::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 900px; z-index: -1; pointer-events: none;
   background: radial-gradient(500px 360px at 18% 30%, rgba(139, 107, 255, .2), transparent 70%), radial-gradient(520px 380px at 82% 18%, rgba(95, 240, 255, .15), transparent 70%), radial-gradient(460px 340px at 55% 62%, rgba(255, 180, 84, .09), transparent 70%);
   animation: drift 26s ease-in-out infinite alternate; }
-body:has(.tour-stage)::after { animation: none; }
+body:has(.tour-stage)::before, body:has(.tour-stage)::after { display: none; }
 
 /* Menu cards: staggered entrance, hue-tinted glow, floating 3D dish */
 .menu-grid li { animation: cardIn 560ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms + 120ms); }
