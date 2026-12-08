@@ -90,10 +90,85 @@ export function buildWorld(THREE: typeof T): World {
   cars.frustumCulled = false; group.add(cars);
   const dummy = new THREE.Object3D();
 
+
+  // ---- Solar system: a sun with orbiting planets in the distance. ----
+  const system = new THREE.Group(); system.position.set(170, 80, -260); system.rotation.x = 0.35; group.add(system);
+  const sun = new THREE.Mesh(own(new THREE.SphereGeometry(16, 24, 12)), own(new THREE.MeshBasicMaterial({ color: 0xffc46a, fog: false })));
+  sun.name = 'sun'; system.add(sun);
+  const glowCv = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+  if (glowCv) {
+    glowCv.width = glowCv.height = 128;
+    const g = glowCv.getContext('2d');
+    if (g) { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(255,200,110,0.9)'); gr.addColorStop(0.4, 'rgba(255,140,60,0.3)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+    const gt = maybe(new THREE.CanvasTexture(glowCv));
+    const halo = new THREE.Sprite(own(new THREE.SpriteMaterial({ map: gt, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })));
+    halo.scale.setScalar(110); system.add(halo);
+  }
+  const ptex = maybe(planetTexture(THREE));
+  const PLANETS = [{ r: 42, s: 4, w: 0.25, c: 0xff7a5c }, { r: 66, s: 6.5, w: 0.16, c: 0x6fd0ff }, { r: 96, s: 9, w: 0.1, c: 0xd6b56a }, { r: 128, s: 5, w: 0.06, c: 0xa68bff }];
+  const planetMeshes = PLANETS.map((p, i) => {
+    const m = new THREE.Mesh(own(new THREE.SphereGeometry(p.s, 20, 12)), own(new THREE.MeshBasicMaterial({ map: ptex ?? undefined, color: p.c, fog: false })));
+    m.name = `planet-${i}`; system.add(m);
+    const orbit = new THREE.Mesh(own(new THREE.RingGeometry(p.r - 0.25, p.r + 0.25, 96).rotateX(-Math.PI / 2)), own(new THREE.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.12, side: THREE.DoubleSide, fog: false, depthWrite: false })));
+    system.add(orbit);
+    return m;
+  });
+
+  // ---- Delivery: a cruiser with parcel pods crosses the sky; drones circle the building carrying glowing parcels. ----
+  const signCv = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+  let signTex: T.CanvasTexture | null = null;
+  if (signCv) {
+    signCv.width = 512; signCv.height = 128;
+    const g = signCv.getContext('2d');
+    if (g) {
+      g.fillStyle = 'rgba(6,14,24,0.85)'; g.fillRect(0, 0, 512, 128);
+      g.strokeStyle = '#5ff0ff'; g.lineWidth = 4; g.strokeRect(4, 4, 504, 120);
+      g.fillStyle = '#ffd49a'; g.font = '700 46px system-ui, sans-serif'; g.fillText('AMBER BISTRO', 28, 62);
+      g.fillStyle = '#9ff7ff'; g.font = '500 28px system-ui, sans-serif'; g.fillText('Sky delivery in 10 minutes', 28, 104);
+      signTex = maybe(new THREE.CanvasTexture(signCv));
+    }
+  }
+  const cruiser = new THREE.Group(); cruiser.name = 'delivery-cruiser';
+  const hullMat = own(new THREE.MeshBasicMaterial({ color: 0x28323f, fog: false }));
+  const hull = new THREE.Mesh(own(new THREE.BoxGeometry(14, 2.4, 3.2)), hullMat); cruiser.add(hull);
+  const nose = new THREE.Mesh(own(new THREE.ConeGeometry(1.7, 4, 8).rotateZ(-Math.PI / 2)), hullMat); nose.position.x = 9; cruiser.add(nose);
+  const pod = own(new THREE.BoxGeometry(2, 1.4, 2)), podMat = own(new THREE.MeshBasicMaterial({ color: 0xffb454, fog: false }));
+  [-4.5, -1.5, 1.5].forEach(x => { const m = new THREE.Mesh(pod, podMat); m.position.set(x, -1.9, 0); cruiser.add(m); });
+  const engine = new THREE.Mesh(own(new THREE.SphereGeometry(1.3, 12, 8)), own(new THREE.MeshBasicMaterial({ color: 0x5ff0ff, fog: false }))); engine.position.x = -7.4; cruiser.add(engine);
+  if (signTex) { const sign = new THREE.Mesh(own(new THREE.PlaneGeometry(10, 2.5)), own(new THREE.MeshBasicMaterial({ map: signTex, transparent: true, side: THREE.DoubleSide, fog: false }))); sign.position.set(-0.5, 2.6, 0); cruiser.add(sign); }
+  group.add(cruiser);
+  const DR = 14;
+  const drones = new THREE.InstancedMesh(own(new THREE.BoxGeometry(0.9, 0.18, 0.9)), own(new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false })), DR);
+  const parcels = new THREE.InstancedMesh(own(new THREE.BoxGeometry(0.5, 0.5, 0.5)), own(new THREE.MeshBasicMaterial({ color: 0xffb454, fog: false })), DR);
+  drones.name = 'drones'; drones.frustumCulled = false; parcels.frustumCulled = false; group.add(drones, parcels);
+  const lanes = Array.from({ length: DR }, (_, i) => ({ a0: (i / DR) * Math.PI * 2, w: (i % 2 ? 1 : -1) * (0.09 + (i % 5) * 0.012), y: 2.5 + (i % 4) * 1.6, rx: 19 + (i % 3) * 2.5, rz: 9 + (i % 3) * 1.8 }));
+  for (const [x, y, z, ry] of [[-62, 24, -92, 0.5], [74, 34, -70, -0.7]] as const) {
+    if (!signTex) break;
+    const b = new THREE.Mesh(own(new THREE.PlaneGeometry(22, 5.5)), own(new THREE.MeshBasicMaterial({ map: signTex, transparent: true, side: THREE.DoubleSide, fog: false })));
+    b.position.set(x, y, z); b.rotation.y = ry; b.name = 'billboard'; group.add(b);
+  }
+
+  const animate = (t: number) => {
+    PLANETS.forEach((p, i) => { const a = t * p.w + i * 1.7; planetMeshes[i].position.set(Math.cos(a) * p.r, 0, Math.sin(a) * p.r); });
+    sun.rotation.y = t * 0.05;
+    const k = (t % 40) / 40;
+    cruiser.position.set(-150 + k * 300, 26 + Math.sin(t * 0.6) * 1.5, -78);
+    engine.scale.setScalar(1 + Math.sin(t * 9) * 0.12);
+    lanes.forEach((l, i) => {
+      const a = l.a0 + l.w * t;
+      dummy.position.set(Math.cos(a) * l.rx, l.y + Math.sin(t * 2 + i) * 0.2, Math.sin(a) * l.rz);
+      dummy.rotation.set(0, -a, 0); dummy.updateMatrix(); drones.setMatrixAt(i, dummy.matrix);
+      dummy.position.y -= 0.5; dummy.updateMatrix(); parcels.setMatrixAt(i, dummy.matrix);
+    });
+    drones.instanceMatrix.needsUpdate = parcels.instanceMatrix.needsUpdate = true;
+  };
+  animate(0);
+
   return {
     group,
     fog: new THREE.FogExp2(0x0b1022, 0.0055),
     update(t) {
+      animate(t);
       auroraMat.uniforms.uTime.value = t;
       starMat.opacity = 0.75 + Math.sin(t * 1.3) * 0.2;
       bMat.opacity = 0.5 + Math.max(0, Math.sin(t * 2.4)) * 0.5;

@@ -32,7 +32,7 @@ export function ExplorePage() {
   const viewport = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLElement>(null);
   const closeCard = () => { setSelected(null); viewport.current?.focus(); };
-  const wide = typeof window !== 'undefined' && window.matchMedia('(min-width: 901px)').matches;
+  const wide = typeof window !== 'undefined' && window.matchMedia('(min-width: 901px) and (orientation: landscape)').matches;
   const nudge = (k: ViewKey) => handleRef.current?.view.nudge(k);
   const move = (d: MoveDir) => handleRef.current?.nav.move(d);
   const goTo = (id: string) => handleRef.current?.nav.goTo(id);

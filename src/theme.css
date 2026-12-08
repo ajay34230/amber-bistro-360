@@ -238,4 +238,4 @@ button:active, a.btn:active { transform: scale(.97); }
 .tour-world { position: absolute; inset: 12px; pointer-events: none; }
 .tour-world .holo-viewer { position: absolute; pointer-events: auto; width: min(380px, 100%); z-index: 2; transition: opacity .2s; }
 .tour-world .holo-viewer.in-world { box-shadow: 0 0 40px rgba(95, 240, 255, .35); }
-@media (max-width: 900px) { .tour-world { display: none; } }
+@media (max-width: 900px), (orientation: portrait) { .tour-world { display: none; } }

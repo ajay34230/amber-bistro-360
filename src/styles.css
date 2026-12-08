@@ -115,7 +115,7 @@ textarea { padding: 10px 12px; }
 .tour-left aside button { background: rgba(88, 220, 231, .14); color: #eaffff; box-shadow: inset 0 0 0 1px rgba(88, 220, 231, .5); }
 
 /* Tour stage: canvas with overlay panels. Wrappers ignore the mouse so dragging the room works in the gaps. */
-.tour-stage { position: relative; height: min(78vh, 780px); min-height: 600px; overflow: hidden; border-radius: 24px; border: 1px solid var(--glass-line); background: #0d0a08; box-shadow: 0 20px 60px -24px #000; }
+.tour-stage { position: relative; height: min(calc(100dvh - 110px), 980px); min-height: 560px; overflow: hidden; border-radius: 24px; border: 1px solid var(--glass-line); background: #0d0a08; box-shadow: 0 20px 60px -24px #000; }
 .tour-viewport { position: absolute; inset: 0; }
 .tour-canvas { height: 100%; }
 .tour-ui { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 330px); grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
@@ -143,9 +143,9 @@ textarea { padding: 10px 12px; }
 .cam .btn-icon { box-shadow: inset 0 0 0 1px rgba(88, 220, 231, .5); }
 
 /* Narrow screens: the tour panels move below the picture instead of floating over it. */
-@media (max-width: 900px) {
+@media (max-width: 900px), (orientation: portrait) {
   .tour-stage { height: auto; min-height: 0; overflow: visible; border: 0; background: none; box-shadow: none; }
-  .tour-viewport { position: relative; height: 56vh; min-height: 300px; border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-line); }
+  .tour-viewport { position: relative; height: calc(100dvh - 140px); min-height: 360px; border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-line); }
   .tour-ui { position: static; display: flex; flex-direction: column; pointer-events: auto; padding: 12px 0 0; }
   .tour-left, .tour-right { overflow: visible; max-height: none; }
   .tour-center { grid-column: auto; grid-row: auto; display: block; }
