@@ -5,6 +5,7 @@ import { buildRoom } from './room';
 import { buildFurniture } from './furniture';
 import { buildWorld } from './world';
 import { buildWings } from './wings';
+import { buildContactShadows } from './shadows';
 import { EYE_HEIGHT } from './layout';
 import { SEAT_EYE_HEIGHT, seatFor, TABLES } from './layout';
 import { ENTRY, NODES, START_POSITION, DESTINATIONS, route, neighborInDirection, forwardOf, yawToward, positionAlong, pathLength, dist, clampToRoom, type Pt } from './nav';
@@ -95,6 +96,16 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   scene.fog = world.fog;
   const wings = buildWings(THREE, { motion: ambientOn });
   scene.add(wings.group);
+  const shadows = buildContactShadows(THREE);
+  scene.add(shadows.group);
+  // Image-based light on every standard material at modest strength so wood, leather, brass and stone pick up believable reflections.
+  scene.traverse(o => {
+    const mesh = o as import('three').Mesh;
+    const mat = mesh.material as import('three').MeshStandardMaterial | undefined;
+    if (mesh.isMesh && mat && (mat as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial && !mat.envMap && mesh.name !== 'world') {
+      mat.envMap = envTarget.texture; mat.envMapIntensity = Math.min(mat.envMapIntensity, 0.45); mat.needsUpdate = true;
+    }
+  });
   const animators = [room.update, world.update, wings.update];
   let ambientFrames = 0, lastTick = -1;
   let measured = false;
@@ -373,6 +384,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       room.dispose();
       world.dispose();
       wings.dispose();
+      shadows.dispose();
       envTarget.dispose();
       furniture.dispose();
       renderer.dispose();
