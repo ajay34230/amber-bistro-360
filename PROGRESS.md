@@ -92,3 +92,12 @@ Known gaps:
 - Floating glass dock navigation, HUD panels with corner brackets, neon menu cards with glowing plates, glass receipts for cart, checkout and tracking, a four-step ordering path (a real sequence), and an "Order without 3D" link.
 - src/theme.css replaces the v2 block that was removed from src/styles.css. The tour page layout is unchanged; its header is opaque because a blurred header over the animated canvas slowed software rendering in CI.
 - Not done: no photo-quality dish images (plates are drawn), only Chromium tested, no contrast audit tool run, Contact, About, FAQ, account pages only get the global restyle, the reduced-motion setting is read at load (not live).
+
+## Design v4: 3D dishes, motion system, expanded restaurant (CI run 48077027806 green, 331 passed)
+- 3D dish images rendered from the procedural recipes (snapshot.ts) on menu and home favourites.
+- Motion system: page and card entrances, scroll reveals, float, cart bump; reduced-motion kill switch; tour page exempt.
+- Restaurant is now 28 x 11 m: glass barrel vault, sky lounge (left), garden terrace (right) with pool, trees, sofas, bar island; world outside (sky, planet, aurora, 170-tower city, flying traffic).
+- Two holographic machines (dish projector cycles 4 rotating hologram dishes; menu projector shows the real MENU). HTML digital menu and dish viewer got a projector base and beam.
+- Nav graph widened to 9 columns; new destinations Sky lounge, Garden terrace, Dish projector, Menu projector; map and 2D controls updated. Booth moved into the lounge, front planters moved.
+- Ambient animation runs at about 30 fps only when motion is allowed and the browser is not automated (or ?ambient=1). Budgets raised to <220 draw calls and <120000 triangles.
+- Not done / honest limits: no real photographs (all imagery is procedural); no shadow maps in the tour (cost); realism is limited by primitive geometry; Chromium only; the new tests were added together with the code, not red-first.

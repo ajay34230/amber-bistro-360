@@ -40,6 +40,7 @@ export function HoloMenu() {
                   : <button type="button" className="holo-cta-sm" aria-label={`Order ${inspected.name}`} onClick={() => addItem(inspected)}>Order</button>}
                 <button type="button" onClick={() => setInspect(null)}>Close hologram</button>
               </div>
+              <div className="holo-machine" aria-hidden="true"><span className="holo-lens" /></div>
             </div>,
     slot) : null;
 
@@ -78,6 +79,7 @@ export function HoloMenu() {
           <Link to="/cart" className="holo-cta">Order now ({count})</Link>
         </>
       )}
+      <div className="holo-machine" aria-hidden="true"><span className="holo-lens" /></div>
     </section>
   );
 }

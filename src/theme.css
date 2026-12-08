@@ -224,3 +224,12 @@ button:active, a.btn:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Holographic projector base: the digital menu and dish viewer read as light cast upward from a machine, not as flat panels. */
+.holo-menu, .holo-viewer { padding-bottom: 44px; }
+.holo-machine { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; pointer-events: none; z-index: 0; }
+.holo-machine::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: 0; height: 12px; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #2a3642, #0b1016); box-shadow: 0 -1px 0 rgba(95, 240, 255, .6), 0 0 18px rgba(95, 240, 255, .35); }
+.holo-machine::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 12px; height: 22px; background: linear-gradient(0deg, rgba(95, 240, 255, .35), transparent); clip-path: polygon(14% 100%, 86% 100%, 100% 0, 0 0); }
+.holo-lens { position: absolute; left: 50%; bottom: 10px; width: 34%; height: 4px; transform: translateX(-50%); border-radius: 4px; background: #9ff7ff; box-shadow: 0 0 14px 3px rgba(95, 240, 255, .8); animation: lens-pulse 3.2s ease-in-out infinite; }
+@keyframes lens-pulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .holo-lens { animation: none; } }
