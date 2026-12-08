@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useMenuItems } from './useMenuItems';
+import { HeroCanvas } from './HeroCanvas';
 import { formatINR, paise } from '../domain/money';
 import { ABOUT_COPY, FAQ_COPY, HOME_COPY, SEO } from '../data/content';
 
@@ -17,13 +18,13 @@ export function useDescription(text: string) {
   }, [text]);
 }
 
-// Tonight's favourites: a printed-menu card (name, dot leader, price) built from the same menu data as /menu.
-function MenuCard() {
+// Tonight's favourites: a HUD panel (name, leader line, price) built from the same menu data as /menu.
+function Favourites() {
   const { items } = useMenuItems();
   const picks = items.filter(i => !i.soldOut).slice(0, 6);
   if (picks.length === 0) return null;
   return (
-    <section className="paper menu-card" aria-labelledby="favourites">
+    <section className="hud fav" aria-labelledby="favourites">
       <h2 id="favourites">Tonight's favourites</h2>
       <ul>
         {picks.map(i => (
@@ -39,13 +40,21 @@ function MenuCard() {
   );
 }
 
+const STEPS = [
+  { title: 'Walk the room', text: 'Look around in 3D and tap any table.' },
+  { title: 'Pick dishes', text: 'Open a dish as a hologram, then choose size and extras.' },
+  { title: 'Choose pickup', text: 'Take the next free 15-minute slot. The demo payment is simulated.' },
+  { title: 'Follow it', text: 'A private link tracks the order until it is ready.' },
+];
+
 export function HomePage({ hours }: { hours: string }) {
   useDescription(SEO.home);
   return (
     <main id="main" className="home">
-      <section className="hero">
+      <section className="hero" aria-labelledby="hero-title">
+        <HeroCanvas />
         <div className="hero-copy">
-          <h1>Amber Bistro <span className="demo-tag">demo</span></h1>
+          <h1 id="hero-title">Amber Bistro <span className="demo-tag">demo</span></h1>
           <p className="lede">{HOME_COPY.intro}</p>
           <nav aria-label="Main actions">
             <ul className="cta-row">
@@ -54,7 +63,14 @@ export function HomePage({ hours }: { hours: string }) {
           </nav>
           <p className="hours">Hours: {hours}</p>
         </div>
-        <MenuCard />
+        <Favourites />
+      </section>
+      <section className="path" aria-labelledby="path-title">
+        <h2 id="path-title">From the door to your table</h2>
+        <ol className="path-steps" aria-label="How ordering works">
+          {STEPS.map(s => <li key={s.title}><strong>{s.title}</strong><span>{s.text}</span></li>)}
+        </ol>
+        <p className="no3d">No 3D needed: <Link to="/menu">Order without 3D</Link>. The menu, cart and checkout also work as plain pages.</p>
       </section>
       <p className="demo-note">Demo site. Payments are simulated. No real orders are taken.</p>
     </main>
