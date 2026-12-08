@@ -1,5 +1,7 @@
 // Room layout constants (D14/D15). Pure data so tests and the 2D map reuse the same numbers. Units: metres, y-up.
-export const ROOM = { width: 14, depth: 11, height: 3.6 } as const; // x -7..7, z -5.5..5.5
+export const ROOM = { width: 28, depth: 11, height: 6.6 } as const; // x -14..14, z -5.5..5.5: main hall in the middle, lounge wing left, terrace wing right
+export const WALL_HEIGHT = 3.6; // glass walls end here and the barrel vault rises to ROOM.height
+export const HALL_HALF_WIDTH = 7; // the original dining hall spans x -7..7
 export const EYE_HEIGHT = 1.55;
 export const TABLES: { id: string; x: number; z: number }[] = [
   { id: 'T01', x: -4.5, z: -2 }, { id: 'T02', x: 0, z: -2 }, { id: 'T03', x: 4.5, z: -2 },
@@ -19,6 +21,19 @@ export const SHELVES: { id: string; x: number; y: number; z: number; width: numb
   { id: 'SH1', x: 0, y: 1.7, z: -5.3, width: 5 }, { id: 'SH2', x: 0, y: 2.2, z: -5.3, width: 5 },
 ];
 export const BOOTH = { id: 'BO1', x: -6.55, z: 0, length: 2, depth: 0.8 } as const; // against the left wall
+
+// ---- Wings (D52 expansion). Solid pieces carry footprints so the camera graph and collision tests keep working. ----
+export const BAR_ISLAND = { id: 'BAR', x: -11, z: -1.9, width: 3.2, depth: 0.9, height: 1.05 } as const;
+export const STOOLS: { x: number; z: number }[] = [-12.2, -11.4, -10.6, -9.8].flatMap(x => [{ x, z: -2.9 }, { x, z: -0.9 }]);
+export const SOFAS: { id: string; x: number; z: number; w: number; d: number }[] = [
+  { id: 'SF1', x: -12.9, z: 2.4, w: 0.95, d: 2.4 }, { id: 'SF2', x: -9.5, z: 2.4, w: 0.95, d: 2.4 },
+];
+export const LOW_TABLE = { id: 'LT1', x: -11.2, z: 2.4, radius: 0.5 } as const;
+export const POOL = { id: 'POOL', x: 11, z: -1.9, radius: 1.3 } as const;
+export const TREES: { id: string; x: number; z: number }[] = [{ id: 'TR1', x: 12.9, z: 2.5 }, { id: 'TR2', x: 9.6, z: 2.9 }];
+export const MACHINES: { id: string; x: number; z: number; label: string }[] = [
+  { id: 'HOLO_DISH', x: -11, z: -4.95, label: 'Dish projector' }, { id: 'HOLO_MENU', x: 11, z: -4.95, label: 'Menu projector' },
+];
 
 export interface ChairSpot { id: string; tableId: string; x: number; z: number; rotY: number }
 
@@ -46,6 +61,12 @@ export function footprints(): Footprint[] {
     ...PLANTERS.map(p => box(p.id, p.x, p.z, 0.35, 0.35)),
     box(BOOTH.id, BOOTH.x, BOOTH.z, BOOTH.depth / 2, BOOTH.length / 2),
     box('COUNTER', COUNTER.x, COUNTER.z, COUNTER.width / 2, COUNTER.depth / 2),
+    box(BAR_ISLAND.id, BAR_ISLAND.x, BAR_ISLAND.z, BAR_ISLAND.width / 2, BAR_ISLAND.depth / 2),
+    ...SOFAS.map(f => box(f.id, f.x, f.z, f.w / 2, f.d / 2)),
+    box(LOW_TABLE.id, LOW_TABLE.x, LOW_TABLE.z, LOW_TABLE.radius, LOW_TABLE.radius),
+    box(POOL.id, POOL.x, POOL.z, POOL.radius, POOL.radius),
+    ...TREES.map(t => box(t.id, t.x, t.z, 0.3, 0.3)),
+    ...MACHINES.map(m => box(m.id, m.x, m.z, 0.4, 0.4)),
   ];
 }
 

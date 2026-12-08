@@ -1,8 +1,9 @@
 // Furniture factory (D15). Repeated pieces are InstancedMesh with a stable instance-index to application-ID map.
 // Geometry and materials are created once and reused. No external assets, no people.
 import type * as T from 'three';
-import { BOOTH, CHAIR, CHAIRS, COUNTER, PENDANT_Y, PLANTERS, ROOM, SHELVES, TABLES, TABLE_TOP } from './layout';
+import { BOOTH, CHAIR, CHAIRS, COUNTER, PENDANT_Y, PLANTERS, SHELVES, TABLES, TABLE_TOP } from './layout';
 
+const CABLE_TOP = 5.4; // below the vault at every pendant position
 export interface FurnitureBuild {
   group: T.Group;
   /** instanced mesh name -> application ID per instance index (stable, in layout order) */
@@ -141,8 +142,8 @@ export function buildFurniture(THREE: typeof T): FurnitureBuild {
     i => [TABLES[i].x, PENDANT_Y, TABLES[i].z]);
   instanced('pendant-cap', geo(new THREE.CylinderGeometry(0.1, 0.2, 0.06, 4)), brass, tableIds.map(id => `${id}-PK`),
     i => [TABLES[i].x, PENDANT_Y + 0.23, TABLES[i].z, Math.PI / 4]);
-  instanced('pendant-cable', geo(new THREE.CylinderGeometry(0.01, 0.01, ROOM.height - PENDANT_Y, 4)), metal, tableIds.map(id => `${id}-PC`),
-    i => [TABLES[i].x, PENDANT_Y + (ROOM.height - PENDANT_Y) / 2, TABLES[i].z]);
+  instanced('pendant-cable', geo(new THREE.CylinderGeometry(0.01, 0.01, CABLE_TOP - PENDANT_Y, 4)), metal, tableIds.map(id => `${id}-PC`),
+    i => [TABLES[i].x, PENDANT_Y + (CABLE_TOP - PENDANT_Y) / 2, TABLES[i].z]);
 
   // Planters: pot plus low-poly foliage.
   const planterIds = PLANTERS.map(p => p.id);

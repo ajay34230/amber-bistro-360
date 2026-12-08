@@ -3,6 +3,8 @@
 import { qualityFor, type QualityLevel } from './quality';
 import { buildRoom } from './room';
 import { buildFurniture } from './furniture';
+import { buildWorld } from './world';
+import { buildWings } from './wings';
 import { EYE_HEIGHT } from './layout';
 import { SEAT_EYE_HEIGHT, seatFor, TABLES } from './layout';
 import { ENTRY, NODES, START_POSITION, DESTINATIONS, route, neighborInDirection, forwardOf, yawToward, positionAlong, pathLength, dist, clampToRoom, type Pt } from './nav';
@@ -61,7 +63,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   container.appendChild(canvas);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x16110d);
+  scene.background = new THREE.Color(0x070a14);
   // Colour pipeline: linear lighting, ACES tone mapping, one sRGB conversion at output.
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -74,7 +76,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   const envTarget = pmrem.fromScene(envScene, 0.04);
   envScene.traverse(o => { const m = o as import('three').Mesh; if (m.geometry) m.geometry.dispose(); const mm = m.material as import('three').Material | undefined; if (mm) mm.dispose(); });
   pmrem.dispose();
-  const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 600);
   camera.position.set(START_POSITION.x, EYE_HEIGHT, START_POSITION.z);
   const room = buildRoom(THREE);
   scene.add(room.group);
@@ -86,6 +88,15 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   }
   const furniture = buildFurniture(THREE);
   scene.add(furniture.group);
+  // Ambient animation (world, floor lines, holograms) is off for reduced motion and for automation unless ?ambient=1, so tests stay deterministic.
+  const ambientOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && (!navigator.webdriver || new URLSearchParams(location.search).has('ambient'));
+  const world = buildWorld(THREE);
+  scene.add(world.group);
+  scene.fog = world.fog;
+  const wings = buildWings(THREE, { motion: ambientOn });
+  scene.add(wings.group);
+  const animators = [room.update, world.update, wings.update];
+  let ambientFrames = 0, lastTick = -1;
   let measured = false;
 
   // View state and look controls. touch-action pan-y keeps vertical page scrolling free on touch screens.
@@ -310,7 +321,10 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
     if (stopped) return;
     if (renderer.getContext().isContextLost()) { raf = requestAnimationFrame(frame); return; }
     advance();
-    const redraw = dirty || viewDirty || force > 0;
+    const nowS = performance.now() / 1000;
+    const tick = ambientOn && nowS - lastTick > 1 / 30;
+    if (tick) { lastTick = nowS; animators.forEach(a => a(nowS)); ambientFrames++; canvas.dataset.ambientFrames = String(ambientFrames); }
+    const redraw = dirty || viewDirty || force > 0 || tick;
     if (dirty || viewDirty) { dirty = false; viewDirty = false; projectHotspots(); const snap = snapshot(); listeners.forEach(cb => cb(snap)); }
     if (force > 0) force--;
     if (redraw || !measured) renderer.render(scene, camera);
@@ -357,6 +371,8 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
       ro.disconnect();
       scene.clear();
       room.dispose();
+      world.dispose();
+      wings.dispose();
       envTarget.dispose();
       furniture.dispose();
       renderer.dispose();

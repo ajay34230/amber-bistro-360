@@ -44,9 +44,9 @@ test('room renders real geometry within the triangle budget and has no people', 
   await expect.poll(async () => Number(await canvas.getAttribute('data-triangles') ?? 0)).toBeGreaterThan(20);
   const tris = Number(await canvas.getAttribute('data-triangles'));
   const calls = Number(await canvas.getAttribute('data-draw-calls'));
-  expect(tris).toBeLessThan(60000); // budget raised from 5000 for the premium redesign
+  expect(tris).toBeLessThan(120000); // budget raised for the glass dome, wings and city
   expect(calls).toBeGreaterThan(5);
-  expect(calls).toBeLessThan(60);
+  expect(calls).toBeLessThan(220);
 });
 
 test('furniture is instanced: 6 tables and 24 chairs, still within draw-call budget', async ({ page }) => {
@@ -54,8 +54,8 @@ test('furniture is instanced: 6 tables and 24 chairs, still within draw-call bud
   const canvas = page.locator('canvas');
   await expect.poll(async () => await canvas.getAttribute('data-chairs')).toBe('24');
   expect(await canvas.getAttribute('data-tables')).toBe('6');
-  expect(Number(await canvas.getAttribute('data-draw-calls'))).toBeLessThan(60);
-  expect(Number(await canvas.getAttribute('data-triangles'))).toBeLessThan(60000);
+  expect(Number(await canvas.getAttribute('data-draw-calls'))).toBeLessThan(220);
+  expect(Number(await canvas.getAttribute('data-triangles'))).toBeLessThan(120000);
 });
 
 const deg = async (page: import('@playwright/test').Page, attr: string) => Number(await page.locator('canvas').getAttribute(attr));
