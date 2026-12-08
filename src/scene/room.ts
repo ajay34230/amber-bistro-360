@@ -4,6 +4,7 @@ import type * as T from 'three';
 import { COUNTER, DOOR, ROOM, TABLES, WALL_HEIGHT } from './layout';
 import { glowTexture, plasterTexture, walnutTexture } from './textures';
 import { techFloorTexture } from './textures2';
+import { applyPbr, pbrSet, type PbrSet } from './pbr';
 
 export interface RoomBuild { group: T.Group; update: (t: number) => void; dispose: () => void }
 
@@ -53,6 +54,10 @@ export function buildRoom(THREE: typeof T): RoomBuild {
   const iceMat = mat(new THREE.MeshBasicMaterial({ color: 0x5ff0ff }));
   const glowMat = mat(new THREE.MeshBasicMaterial({ map: maybe(glowTexture(THREE)) ?? undefined, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
 
+  const sets: PbrSet[] = [];
+  const pbr = (m: T.MeshStandardMaterial, kind: Parameters<typeof pbrSet>[1], rep: [number, number], size = 256, opts: { tint?: boolean; normalScale?: number } = {}) => { const set = pbrSet(THREE, kind, rep, size); if (set) sets.push(set); applyPbr(m, set, opts); };
+  pbr(plaster, 'plaster', [3, 1]); pbr(walnut, 'darkwood', [W / 5, 1]); pbr(counterTop, 'stone', [3, 1], 256);
+  { const set = pbrSet(THREE, 'stone', [W / 3, D / 3]); if (set) { sets.push(set); floorMat.normalMap = set.normalMap; floorMat.normalScale.set(0.35, 0.35); floorMat.needsUpdate = true; } }
   const floor = new THREE.Mesh(geo(new THREE.PlaneGeometry(W, D)), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.name = 'floor';
   group.add(floor);
@@ -161,6 +166,6 @@ export function buildRoom(THREE: typeof T): RoomBuild {
   return {
     group,
     update: t => { uTime.value = t; },
-    dispose: () => { for (const g of geometries) g.dispose(); for (const m of materials) m.dispose(); for (const x of textures) x.dispose(); },
+    dispose: () => { for (const g of geometries) g.dispose(); for (const m of materials) m.dispose(); for (const x of textures) x.dispose(); sets.forEach(x => x.dispose()); },
   };
 }

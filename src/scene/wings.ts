@@ -8,6 +8,7 @@ import { holoize, type Holo } from './food/holo';
 import { createMaterialCache } from './food/materials';
 import { RECIPES } from './food/recipes';
 import { menuPanelTexture } from './textures2';
+import { applyPbr, pbrSet } from './pbr';
 
 export interface Wings { group: T.Group; update: (t: number) => void; dispose: () => void }
 
@@ -29,6 +30,7 @@ export function buildWings(THREE: typeof T, opts: { motion: boolean }): Wings {
   const wood = std({ color: 0x6b4a32, roughness: 0.6, metalness: 0 });
   const bark = std({ color: 0x4a3a2c, roughness: 0.9 });
   const leaf = std({ color: 0x2f6b3a, roughness: 0.8 });
+  for (const [m, k] of [[leather, 'leather'], [wood, 'wood'], [stone, 'stone'], [bark, 'darkwood'], [brass, 'metal']] as const) { const set = pbrSet(THREE, k, [1, 1], 128); if (set) owned.push(set); applyPbr(m, set, {}); }
   const water = own(new THREE.MeshPhysicalMaterial({ color: 0x0a4a5c, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.82, clearcoat: 1, clearcoatRoughness: 0.04 }));
   const cyan = own(new THREE.MeshBasicMaterial({ color: 0x5ff0ff }));
   const amber = own(new THREE.MeshBasicMaterial({ color: 0xffd49a }));

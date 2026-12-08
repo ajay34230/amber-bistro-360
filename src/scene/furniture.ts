@@ -1,6 +1,7 @@
 // Furniture factory (D15). Repeated pieces are InstancedMesh with a stable instance-index to application-ID map.
 // Geometry and materials are created once and reused. No external assets, no people.
 import type * as T from 'three';
+import { applyPbr, pbrSet, type PbrSet } from './pbr';
 import { BOOTH, CHAIR, CHAIRS, COUNTER, PENDANT_Y, PLANTERS, SHELVES, TABLES, TABLE_TOP } from './layout';
 
 const CABLE_TOP = 5.4; // below the vault at every pendant position
@@ -55,10 +56,13 @@ export function buildFurniture(THREE: typeof T): FurnitureBuild {
   const mat = <M extends T.Material>(m: M): M => { materials.push(m); return m; };
   const idMap: Record<string, string[]> = {};
 
+  const sets: PbrSet[] = [];
+  const pbr = (m: T.MeshStandardMaterial, kind: Parameters<typeof pbrSet>[1], rep: [number, number] = [1, 1], tint = false) => { const set = pbrSet(THREE, kind, rep); if (set) sets.push(set); applyPbr(m, set, { tint }); return m; };
   const wood = mat(new THREE.MeshStandardMaterial({ color: 0x9a6439, roughness: 0.38, metalness: 0.02 }));
   const darkWood = mat(new THREE.MeshStandardMaterial({ color: 0x5b3a22, roughness: 0.7 }));
   const fabric = mat(new THREE.MeshStandardMaterial({ color: 0xb4493c, roughness: 0.55, metalness: 0.02 })); // terracotta leather
   const brass = mat(new THREE.MeshStandardMaterial({ color: 0xc9964a, roughness: 0.3, metalness: 0.85 }));
+  pbr(wood, 'wood'); pbr(darkWood, 'darkwood'); pbr(fabric, 'leather');
   const ceramic = mat(new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.25 }));
   const candleMat = mat(new THREE.MeshBasicMaterial({ color: 0xffcf8a })); // glows without a light
   const lantern = mat(new THREE.MeshBasicMaterial({ color: 0xffc67a }));
@@ -196,6 +200,6 @@ export function buildFurniture(THREE: typeof T): FurnitureBuild {
     group,
     idMap,
     counts: { tables: tableIds.length, chairs: chairIds.length, pendants: tableIds.length, planters: planterIds.length, shelves: SHELVES.length },
-    dispose: () => { for (const g of geometries) g.dispose(); for (const x of materials) x.dispose(); },
+    dispose: () => { for (const g of geometries) g.dispose(); for (const x of materials) x.dispose(); sets.forEach(x => x.dispose()); },
   };
 }
