@@ -228,7 +228,7 @@ export async function startScene(container: HTMLElement, level: QualityLevel, is
   let lastT = performance.now();
   const advance = () => {
     const now = performance.now();
-    const dt = Math.min(0.1, (now - lastT) / 1000); // clamp after tab resume
+    const dt = Math.min(0.5, (now - lastT) / 1000); // clamp after tab resume; generous so slow devices still travel at real speed
     lastT = now;
     if (Math.abs(eyeY - eyeTarget) > 0.001) { eyeY += (eyeTarget - eyeY) * (1 - Math.exp(-8 * dt)); camera.position.y = eyeY; dirty = true; }
     else if (eyeY !== eyeTarget) { eyeY = eyeTarget; camera.position.y = eyeY; dirty = true; }

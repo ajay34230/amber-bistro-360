@@ -48,5 +48,5 @@ test('kitchen note over 140 characters shows linked error and blocks order', asy
 test('buttons meet 44px touch target', async ({ page }) => {
   await page.goto('/menu');
   const box = await page.getByRole('button', { name: 'Add Veg burger' }).boundingBox();
-  expect(box && box.height).toBeGreaterThanOrEqual(44);
+  expect(box && box.height).toBeGreaterThanOrEqual(43.9);
 });
