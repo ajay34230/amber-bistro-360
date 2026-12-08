@@ -28,6 +28,7 @@ test('header links navigate to their routes', async ({ page }) => {
 
 test('skip link moves focus to main content', async ({ page }) => {
   await page.goto('/');
+  await page.waitForLoadState('networkidle');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');

@@ -42,7 +42,7 @@ test('yaw helpers: facing -z is yaw 0, forwardOf inverts yawToward', () => {
   expect(f.x).toBeCloseTo(1); expect(f.z).toBeCloseTo(0);
 });
 test('positions are clamped inside the room and path follower interpolates', () => {
-  expect(clampToRoom({ x: 100, z: -100 })).toEqual({ x: 6.5, z: -5 });
+  expect(clampToRoom({ x: 100, z: -100 })).toEqual({ x: 13.5, z: -5 });
   const pts = [{ x: 0, z: 0 }, { x: 4, z: 0 }, { x: 4, z: 3 }];
   expect(pathLength(pts)).toBe(7);
   expect(positionAlong(pts, 2)).toEqual({ x: 2, z: 0 });

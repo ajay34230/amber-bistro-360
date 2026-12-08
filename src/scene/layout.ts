@@ -20,7 +20,7 @@ export const PLANTERS: { id: string; x: number; z: number }[] = [
 export const SHELVES: { id: string; x: number; y: number; z: number; width: number }[] = [
   { id: 'SH1', x: 0, y: 1.7, z: -5.3, width: 5 }, { id: 'SH2', x: 0, y: 2.2, z: -5.3, width: 5 },
 ];
-export const BOOTH = { id: 'BO1', x: -6.55, z: 0, length: 2, depth: 0.8 } as const; // against the left wall
+export const BOOTH = { id: 'BO1', x: -13.3, z: -3.6, length: 2, depth: 0.8 } as const; // against the lounge's left wall, clear of the walking aisles
 
 // ---- Wings (D52 expansion). Solid pieces carry footprints so the camera graph and collision tests keep working. ----
 export const BAR_ISLAND = { id: 'BAR', x: -11, z: -1.9, width: 3.2, depth: 0.9, height: 1.05 } as const;
