@@ -63,8 +63,8 @@ export function HomePage({ hours }: { hours: string }) {
           </nav>
           <p className="hours">Hours: {hours}</p>
         </div>
-        <Favourites />
       </section>
+      <Favourites />
       <section className="path" aria-labelledby="path-title">
         <h2 id="path-title">From the door to your table</h2>
         <ol className="path-steps" aria-label="How ordering works">

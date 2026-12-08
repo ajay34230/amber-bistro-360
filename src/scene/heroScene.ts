@@ -90,9 +90,9 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: { reduced: bool
   spin.add(halo);
 
   // Floor grid.
-  const grid = new THREE.GridHelper(30, 60, ICE, ICE);
+  const grid = new THREE.GridHelper(16, 32, ICE, ICE);
   const gm = grid.material as THREE.LineBasicMaterial;
-  gm.transparent = true; gm.opacity = 0.16; gm.depthWrite = false;
+  gm.transparent = true; gm.opacity = 0.09; gm.depthWrite = false;
   grid.position.y = -1.15;
   root.add(grid);
 
