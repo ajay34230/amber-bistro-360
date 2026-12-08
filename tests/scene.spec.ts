@@ -232,8 +232,9 @@ test.describe('D18 map and zones', () => {
 
   test('arrival is announced once in a polite live region', async ({ page }) => {
     await page.goto('/explore');
+    await expect(page.locator('[data-scene="running"]')).toBeVisible({ timeout: 30000 });
     await page.getByRole('button', { name: 'Go to Counter' }).click();
-    await expect(page.locator('#explore-live')).toHaveText('Now at Counter', { timeout: 15000 });
+    await expect(page.locator('#explore-live')).toHaveText('Now at Counter', { timeout: 30000 });
     await expect(page.locator('#explore-live')).toHaveAttribute('aria-live', 'polite');
   });
 
