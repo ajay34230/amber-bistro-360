@@ -89,6 +89,7 @@ test.describe('D16 camera', () => {
   test('mouse drag changes yaw and pitch; reset restores', async ({ page }) => {
     await page.goto('/explore');
     const canvas = page.locator('canvas');
+    await expect(canvas).toBeVisible();
     const b = (await canvas.boundingBox())!;
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
     await page.mouse.down();

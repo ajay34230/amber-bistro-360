@@ -15,7 +15,7 @@ export const TABLE_TOP = { radius: 0.55, height: 0.75 } as const;
 export const CHAIR = { size: 0.5, seatHeight: 0.46, backHeight: 0.5, ringRadius: 0.95 } as const;
 export const PENDANT_Y = 2.7;
 export const PLANTERS: { id: string; x: number; z: number }[] = [
-  { id: 'PL1', x: -6.3, z: -4.8 }, { id: 'PL2', x: 6.3, z: -4.8 }, { id: 'PL3', x: -6.3, z: 4.8 }, { id: 'PL4', x: 6.3, z: 4.8 },
+  { id: 'PL1', x: -6.3, z: -4.8 }, { id: 'PL2', x: 6.3, z: -4.8 }, { id: 'PL3', x: -6.3, z: 5.1 }, { id: 'PL4', x: 6.3, z: 5.1 },
 ];
 export const SHELVES: { id: string; x: number; y: number; z: number; width: number }[] = [
   { id: 'SH1', x: 0, y: 1.7, z: -5.3, width: 5 }, { id: 'SH2', x: 0, y: 2.2, z: -5.3, width: 5 },
