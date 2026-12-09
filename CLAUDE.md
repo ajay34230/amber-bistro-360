@@ -46,3 +46,11 @@ Load one skill per microtask, not all at once. See `SKILLS.md` for what is actua
 - Every control must work, or be marked display-only. No dead buttons.
 - Ordering must work without 3D (2D fallback).
 - Phases B00–B11 (blueprint) come before D00–D76 (build).
+
+## Code graph (graphify)
+
+A knowledge graph of the code is in `graphify-out/` (`graph.json`, `GRAPH_REPORT.md`, `graph.html`). Code only; docs and images are not in it.
+- Before reading or grepping source, query it: `graphify def NAME`, `graphify callers NAME`, `graphify callees NAME`, `graphify chain FROM TO`, `graphify importers FILE`, `graphify outline FILE`, or `graphify query "<question>"`.
+- Read `graphify-out/GRAPH_REPORT.md` for the god nodes and communities first.
+- After code changes, refresh it: `graphify update .` (code only, no LLM, changed files only), then commit `graphify-out/`.
+- Install if missing: `pip install graphifyy`.
